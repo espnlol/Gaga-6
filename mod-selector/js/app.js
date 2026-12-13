@@ -1,0 +1,627 @@
+import { loadData, appliesTo } from './data.js';
+import { STAT_KEYS, collectEffects, estimate, validation } from './stats.js';
+import { emptyBuild, listSaved, saveBuild, rememberLast, recallLast, sanitize, downloadJSON } from './build.js';
+
+const $ = (s, el = document) => el.querySelector(s);
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const money = (n) => (n === 0 ? 'Free' : '$' + Math.round(n).toLocaleString('en-US'));
+const moneyRange = (r) => (!r ? null : r[0] === r[1] ? money(r[0]) : `${money(r[0])}–${money(r[1])}`);
+const num1 = (n) => (Math.round(n * 10) / 10).toFixed(1);
+const signed = (n) => (n >= 0 ? '+' : '−') + Math.abs(n).toFixed(2);
+
+const TABS = [
+  ['pro', 'Pro Builds'], ['cosmetics', 'Cosmetics'], ['bodywork', 'Bodywork'], ['performance', 'Performance'],
+  ['wheels', 'Wheels'], ['interior', 'Interior'], ['install', 'Where to Install'], ['shops', 'All 14 shops'],
+];
+const DEFAULT_VEHICLE = 'standout-annis-yago-s-elegy';
+
+let D;            // data
+let V;            // current vehicle
+let B;            // current build
+let viewer = null;
+let tab = 'performance';
+let modelResult = null;
+
+/* ---------------- boot ---------------- */
+async function boot() {
+  const bootEl = $('#boot');
+  try {
+    D = await loadData();
+  } catch (err) {
+    bootEl.classList.add('err');
+    bootEl.innerHTML = `Couldn't load the data files (${esc(err.message)}).<br>Serve this folder over HTTP, e.g. <code>npx serve .</code> or VS Code Live Server, then open the URL it prints. Browsers block data files opened straight from disk.`;
+    return;
+  }
+  bootEl.hidden = true;
+  $('#app').hidden = false;
+
+  try {
+    const { Viewer } = await import('./viewer.js');
+    viewer = new Viewer($('#viewer'));
+  } catch (err) {
+    const note = $('#model-note');
+    note.hidden = false;
+    note.textContent = `3D viewer unavailable (${err.message}). WebGL may be off in this browser.`;
+  }
+
+  setupFilters();
+  setupTabs();
+  wireActions();
+  refreshSaved();
+
+  const fromHash = new URLSearchParams(location.hash.slice(1)).get('v');
+  const last = recallLast();
+  const startId = (fromHash && D.vehicleById.has(fromHash) && fromHash)
+    || (last && D.vehicleById.has(last.vehicleId) && last.vehicleId)
+    || (D.vehicleById.has(DEFAULT_VEHICLE) ? DEFAULT_VEHICLE : D.vehicles[0].id);
+  const startBuild = last && last.vehicleId === startId ? sanitize(last, D) : null;
+  selectVehicle(startId, startBuild);
+  renderList();
+  renderEstimateAbout();
+
+  window.addEventListener('hashchange', () => {
+    const id = new URLSearchParams(location.hash.slice(1)).get('v');
+    if (id && id !== V?.id && D.vehicleById.has(id)) selectVehicle(id);
+  });
+}
+
+/* ---------------- browser ---------------- */
+function setupFilters() {
+  const classes = [...new Set(D.vehicles.map((v) => v.class))].sort();
+  const makers = [...new Set(D.vehicles.map((v) => v.manufacturer).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+  $('#f-class').insertAdjacentHTML('beforeend', classes.map((c) => `<option>${esc(c)}</option>`).join(''));
+  $('#f-maker').insertAdjacentHTML('beforeend', makers.map((m) => `<option>${esc(m)}</option>`).join(''));
+  for (const id of ['#q', '#f-class', '#f-maker', '#f-kind', '#f-sort']) $(id).addEventListener('input', renderList);
+}
+
+function filtered() {
+  const q = $('#q').value.trim().toLowerCase();
+  const cls = $('#f-class').value, mk = $('#f-maker').value, kind = $('#f-kind').value, sort = $('#f-sort').value;
+  let list = D.vehicles.filter((v) => (!cls || v.class === cls) && (!mk || v.manufacturer === mk)
+    && (!kind || (kind === 'standout') === v.standout)
+    && (!q || `${v.name} ${v.manufacturer} ${v.class} ${v.standout_set || ''} ${v.bike_style || ''}`.toLowerCase().includes(q)));
+  if (sort === 'name') list.sort((a, b) => a.name.replace(/^'\d\d /, '').localeCompare(b.name.replace(/^'\d\d /, '')));
+  else list.sort((a, b) => (b.stats?.[sort] ?? -1) - (a.stats?.[sort] ?? -1));
+  return list;
+}
+
+function renderList() {
+  const list = filtered();
+  const sort = $('#f-sort').value;
+  const key = sort === 'name' ? 'speed' : sort;
+  const label = STAT_KEYS.find(([k]) => k === key)[1];
+  $('#count').textContent = `${list.length} of ${D.vehicles.length} registerable vehicles`;
+  $('#vlist').innerHTML = list.map((v) => `
+    <li class="vitem" role="option" data-id="${esc(v.id)}" aria-selected="${v.id === V?.id}" tabindex="0">
+      <span class="vn">${v.standout ? '<span class="star" title="Standout">★</span> ' : ''}${esc(v.name)}</span>
+      <span class="vm">${esc(v.class)}${v.standout_set ? ' · ' + esc(v.standout_set) : ''}${v.registration.status === 'confirmed' ? ' · reg. confirmed' : ''}</span>
+      <span class="vs">${v.stats?.[key] != null ? num1(v.stats[key]) : '–'}<small>${esc(label)}</small></span>
+    </li>`).join('') || '<li class="count" style="padding:12px">No vehicles match.</li>';
+}
+
+/* ---------------- select vehicle ---------------- */
+function selectVehicle(id, build = null) {
+  V = D.vehicleById.get(id);
+  if (build) B = build;
+  else {
+    // keep parts that still apply when switching vehicles
+    const prev = B;
+    B = emptyBuild(id);
+    if (prev) {
+      B.name = '';
+      for (const [c, o] of Object.entries(prev.selections)) if (appliesTo(D.categoryById.get(c), V)) B.selections[c] = o;
+      // Full Kits are per vehicle style, so they never carry over; wheel kits carry over car to car
+      const prevV = D.vehicleById.get(prev.vehicleId);
+      B.wheelKit = V.type === 'car' && prevV?.type === 'car' ? prev.wheelKit : null;
+    }
+  }
+  B.vehicleId = id;
+  $('#build-name').value = B.name || '';
+  history.replaceState(null, '', '#v=' + encodeURIComponent(id));
+  for (const li of document.querySelectorAll('.vitem')) li.setAttribute('aria-selected', String(li.dataset.id === id));
+  renderHud();
+  renderStats();
+  renderFacts();
+  renderTabs();
+  renderTab();
+  renderReceipt();
+  loadModel();
+}
+
+async function loadModel() {
+  const note = $('#model-note');
+  if (!viewer) return;
+  modelResult = null;
+  renderBadges();
+  const v = V;
+  const res = await viewer.show(v);
+  if (res.stale || v !== V) return;
+  modelResult = res;
+  renderBadges();
+  if (res.ok) { note.hidden = true; return; }
+  const pack = v.model.pack ? `LeonidaPedia pack <b>${esc(v.model.pack)}</b>` : 'a LeonidaPedia model pack';
+  const extra = v.model.status === 'base-model-fallback' ? ' This standout has no GLB of its own in the standout pack, so it maps to its base model.' : '';
+  note.hidden = false;
+  note.innerHTML = `Placeholder shown: no model at <code>${esc(v.model.file)}</code>. Unzip ${pack} into <code>models/</code>, or drop any GLB at <code>${esc(v.model.alt)}</code>.${extra} See models/README.md.`;
+}
+
+/* ---------------- HUD ---------------- */
+function renderHud() {
+  $('#v-name').textContent = V.name;
+  const bits = [V.class, V.manufacturer, V.bike_style].filter(Boolean);
+  $('#v-class').textContent = bits.join(' · ');
+  renderBadges();
+}
+
+function renderBadges() {
+  const r = V.registration;
+  const b = [];
+  b.push(r.status === 'confirmed'
+    ? `<span class="badge ok" title="${esc(r.detail)}">✓ Registerable${r.fee ? ' · ' + esc(money(r.fee)) : ''}</span>`
+    : `<span class="badge warn" title="${esc(r.detail)}">Registration expected, not confirmed</span>`);
+  if (V.standout) b.push(`<span class="badge sun">★ Standout · ${esc(V.standout_set)}</span>`);
+  if (modelResult) b.push(modelResult.ok ? '<span class="badge cyan">3D model loaded</span>' : '<span class="badge bad">Placeholder model</span>');
+  else if (viewer) b.push('<span class="badge">Loading model…</span>');
+  $('#v-badges').innerHTML = b.join('');
+}
+
+/* ---------------- stats ---------------- */
+function renderStats() {
+  const eff = collectEffects(B.selections, D.categoryById);
+  const est = eff.parts ? estimate(V, eff, D.statModel) : null;
+  const rows = STAT_KEYS.map(([k, label]) => {
+    const base = V.stats?.[k];
+    if (base == null) return `<div class="stat"><span class="sl">${label}</span><div class="bar"></div><span class="sv">n/a</span></div>`;
+    const d = est?.[k];
+    const lo = d ? Math.min(10, base + d[0]) : base, hi = d ? Math.min(10, base + d[1]) : base;
+    const pct = (x) => `${Math.max(0, Math.min(100, x * 10))}%`;
+    const val = d && (d[0] || d[1])
+      ? `${num1(base)} <span class="d">→ ${num1(lo)}${hi - lo > 0.05 ? '–' + num1(hi) : ''}</span>`
+      : num1(base);
+    const ticks = [2, 4, 6, 8].map((t) => `<span class="tick" style="left:${t * 10}%"></span>`).join('');
+    return `<div class="stat" title="${d ? `Estimated change ${signed(d[0])}${d[1] !== d[0] ? ' to ' + signed(d[1]) : ''}` : ''}">
+      <span class="sl">${label}</span>
+      <div class="bar" role="img" aria-label="${label} ${num1(base)} of 10${d ? ', estimated ' + num1(lo) + (hi > lo ? ' to ' + num1(hi) : '') : ''}">
+        <i class="r" style="width:${pct(hi)}"></i><i class="e" style="width:${pct(lo)}"></i><i class="b" style="width:${pct(base)}"></i>${ticks}
+      </div>
+      <span class="sv">${val}</span></div>`;
+  });
+  const notes = [];
+  if (!V.stats) notes.push('No menu ratings in the game data for this vehicle.');
+  else if (eff.parts && !est) notes.push('No handling data for this vehicle, so part effects cannot be estimated.');
+  if (eff.parts) notes.push('Bars in orange are estimates from reported part effects, not game readings. Handling and Strength changes are not modelled.');
+  if (eff.temporary) notes.push('Nitrous raises the meters only while active; not included.');
+  if (B.fullKit || B.wheelKit) notes.push('Pro Build stat changes are not confirmed per vehicle, so kits are not in the estimate.');
+  if (V.handling_note) notes.push(V.handling_note);
+  $('#stats').innerHTML = rows.join('') + notes.map((n) => `<p class="stat-note">${esc(n)}</p>`).join('');
+}
+
+function renderEstimateAbout() {
+  const f = D.statModel.fits;
+  const rows = validation(D.vehicleById, D.statModel);
+  const fmt = (r) => (Math.abs(r[1] - r[0]) < 0.005 ? signed(r[0]) : `${signed(r[0])} to ${signed(r[1])}`);
+  $('#est-about').innerHTML = `
+    <p>The game files give each vehicle's gearbox top speed, torque and mass. Across ${f.car.speed_vs_gearbox_kmh.n} stock cars, the Speed meter tracks gearbox top speed (r = ${f.car.speed_vs_gearbox_kmh.r}) and the Acceleration meter tracks ln(power ÷ mass) (r = ${f.car.accel_vs_ln_kw_per_kg.r}); bikes fit even tighter. Reported part effects (Engine Stage n: +40n N·m torque and +4n% top speed; Transmission L2/L3: +2/+4% top speed; intake +15 to +20 N·m; induction +10 to +35% torque) are pushed through those fits.</p>
+    <p>Checks against published menu readings:</p>
+    <ul>${rows.map((r) => `<li>${esc(r.label)}: estimate Speed ${fmt(r.est[0])}, Accel ${fmt(r.est[1])}; reported ${signed(r.reported[0])} / ${signed(r.reported[1])} (${esc(D.sources[r.src]?.site || r.src)})</li>`).join('')}</ul>
+    <p>Treat the orange bars as a guide to direction and rough size. The game's own preview in the shop is the real number.</p>`;
+}
+
+function renderFacts() {
+  const h = V.handling || {};
+  const facts = [
+    ['List price', V.price?.list_cash ? money(V.price.list_cash) : 'Not in data'],
+    ['Gearbox top speed', h.gearbox_top_mph ? `${Math.round(h.gearbox_top_mph)} mph` : '—'],
+    ['Peak power (inferred)', h.peak_power_hp ? `${h.peak_power_hp} hp` : '—'],
+    ['Mass', h.mass_kg ? `${Math.round(h.mass_kg).toLocaleString('en-US')} kg` : '—'],
+    ['Drive', [h.drivetrain, h.gears ? h.gears + '-speed' : null].filter(Boolean).join(' · ') || '—'],
+    ['How to get it', V.unlock?.detail || V.unlock?.how || '—'],
+  ];
+  $('#facts').innerHTML = facts.map(([t, d]) => `<div><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join('');
+}
+
+/* ---------------- tabs ---------------- */
+function setupTabs() {
+  $('#tabs').innerHTML = TABS.map(([id, name]) =>
+    `<button class="tab" role="tab" id="tab-${id}" data-tab="${id}" aria-selected="${id === tab}">${esc(name)}<span class="n"></span></button>`).join('');
+  $('#tabs').addEventListener('click', (e) => {
+    const b = e.target.closest('.tab');
+    if (b) { tab = b.dataset.tab; renderTabs(); renderTab(); }
+  });
+  $('#tabs').addEventListener('keydown', (e) => {
+    if (!['ArrowLeft', 'ArrowRight'].includes(e.key)) return;
+    const i = TABS.findIndex(([id]) => id === tab);
+    tab = TABS[(i + (e.key === 'ArrowRight' ? 1 : TABS.length - 1)) % TABS.length][0];
+    renderTabs(); renderTab(); $(`#tab-${tab}`).focus();
+  });
+}
+
+function countFor(tabId) {
+  if (tabId === 'pro') return (B.fullKit ? 1 : 0) + (B.wheelKit ? 1 : 0);
+  return Object.keys(B.selections).filter((c) => D.categoryById.get(c)?.tab === tabId).length;
+}
+
+function renderTabs() {
+  for (const [id] of TABS) {
+    const b = $(`#tab-${id}`);
+    b.setAttribute('aria-selected', String(id === tab));
+    const n = ['install', 'shops'].includes(id) ? 0 : countFor(id);
+    b.querySelector('.n').textContent = n ? n : '';
+  }
+  $('#tab-panel').setAttribute('aria-labelledby', `tab-${tab}`);
+}
+
+function renderTab() {
+  const el = $('#tab-panel');
+  if (tab === 'pro') el.innerHTML = proBuildsHTML();
+  else if (tab === 'install') el.innerHTML = installHTML();
+  else if (tab === 'shops') el.innerHTML = shopsHTML();
+  else {
+    const t = D.mods.tabs.find((x) => x.id === tab);
+    const cats = t.categories.filter((c) => appliesTo(c, V));
+    el.innerHTML = (t.note ? `<p class="panel-intro">${esc(t.note)}</p>` : '')
+      + `<div class="cards">${cats.map(categoryHTML).join('')}</div>`;
+  }
+}
+
+/* ---------------- sources + availability ---------------- */
+function sourcesHTML(ids) {
+  const list = [...new Set(ids || [])].map((id) => D.sources[id]).filter(Boolean);
+  if (!list.length) return '';
+  return `<div class="srcs">Sources: ${list.map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a> <span class="src-site">${esc(s.site)}</span>`).join(' · ')}</div>`;
+}
+
+function shopChip(id, exclusive) {
+  const s = D.shopById.get(id);
+  if (!s) return '';
+  return `<button type="button" class="shopchip${exclusive ? ' ex' : ''}${s.edition === 'ultimate' ? ' ue' : ''}" data-shop="${esc(id)}" title="${esc(s.area + ', ' + s.county)}">${esc(s.name)}${exclusive ? ' <span class="x">Exclusive</span>' : ''}</button>`;
+}
+
+const carShops = () => D.shops.filter((s) => s.kind === 'car');
+const bikeShops = () => D.shops.filter((s) => s.kind === 'motorcycle');
+
+/** Sources about named car shops don't cover motorcycles: don't carry those claims over. */
+function forVehicle(a) {
+  if (a && a.scope === 'shops' && V.type !== 'car' && a.shops.every((id) => D.shopById.get(id)?.kind === 'car')) {
+    return { scope: 'not-confirmed', note: `The source names ${a.shops.map((id) => D.shopById.get(id)?.name).join(' / ')} for cars; not confirmed for ${V.type === 'atv' ? 'ATVs' : 'motorcycles'}.` };
+  }
+  return a;
+}
+
+/** One "Where to get it" block for an availability object. */
+function availabilityHTML(a) {
+  a = forVehicle(a);
+  if (!a) return '';
+  const st = a.status ? `<span class="st ${esc(a.status)}">${esc(a.status === 'game-data' ? 'Game data' : a.status === 'reported' ? 'Reported' : 'Not confirmed')}</span>` : '';
+  let body = '';
+  if (a.scope === 'every-shop') {
+    if (V.type === 'car') body = `<span>Standard part: any car mod shop (${carShops().length}).</span> ${st}`;
+    else if (V.type === 'motorcycle') body = `<span>Standard part: the motorcycle mod shops.</span> ${st}<div class="shopchips">${bikeShops().map((s) => shopChip(s.id)).join('')}</div>`;
+    else body = '<span class="nc">Shop not confirmed</span> <span>Which shop type works on ATVs is not confirmed.</span>';
+  } else if (a.scope === 'motorcycle-shops') {
+    body = `<span>Motorcycle mod shops.</span> ${st}<div class="shopchips">${bikeShops().map((s) => shopChip(s.id)).join('')}</div>`;
+  } else if (a.scope === 'shops') {
+    body = `<div class="shopchips">${a.shops.map((id) => shopChip(id, a.exclusive)).join('')}</div> ${st}`;
+  } else if (a.scope === 'specialist') {
+    body = `<span>Your vehicle's specialist shop (blue wrench on the map icon). Not named per vehicle in any source.</span> ${st}`;
+  } else {
+    body = '<span class="nc">Shop not confirmed</span>';
+  }
+  return `${body}${a.note ? `<p class="note">${esc(a.note)}</p>` : ''}`;
+}
+
+/* ---------------- category cards ---------------- */
+function optionPrice(o) {
+  if (o.price != null) return money(o.price);
+  if (o.price_range) return moneyRange(o.price_range);
+  return null;
+}
+
+function categoryHTML(c) {
+  const sel = B.selections[c.id] || c.options[0].id;
+  const chosen = sel !== c.options[0].id;
+  const selOpt = c.options.find((o) => o.id === sel);
+  const opts = c.options.map((o) => {
+    const p = optionPrice(o);
+    return `<label class="opt${o.id === sel ? ' on' : ''}">
+      <input type="radio" name="c-${esc(c.id)}" value="${esc(o.id)}" ${o.id === sel ? 'checked' : ''} data-cat="${esc(c.id)}">
+      <span>${esc(o.name)}${o.status === 'incomplete' ? ' <span class="st incomplete">names vary</span>' : ''}</span>
+      <span class="p${p ? '' : ' na'}">${p || 'price n/c'}</span></label>`;
+  }).join('');
+  const a = (chosen && selOpt?.availability) || c.availability;
+  const optNote = chosen && selOpt?.note ? `<p class="note">${esc(selOpt.note)}</p>` : '';
+  const optSrc = chosen ? (selOpt?.sources || []) : [];
+  return `<article class="card${c.kind === 'special' ? ' special' : ''}${chosen ? ' chosen' : ''}">
+    <div class="card-head"><h4>${esc(c.name)}</h4>${c.kind === 'special' ? '<span class="badge sun">Special</span>' : '<span class="badge">Standard</span>'}</div>
+    <p class="path">${esc(c.menu_path)}</p>
+    <div class="opts">${opts}</div>
+    ${c.note ? `<p class="note">${esc(c.note)}</p>` : ''}${optNote}
+    <div class="where"><b>Where to get it${chosen ? ': ' + esc(selOpt.name) : ''}</b>${availabilityHTML(a)}</div>
+    ${sourcesHTML([...c.sources, ...(a?.sources || []), ...optSrc])}
+  </article>`;
+}
+
+/* ---------------- Pro Builds ---------------- */
+function kitShopsHTML(k) {
+  if (!k.shops?.length) return '<span class="nc">Shop not confirmed</span>';
+  return `<div class="shopchips">${k.shops.map((id) => shopChip(id, k.exclusive)).join('')}</div>`;
+}
+
+function proBuildsHTML() {
+  const pb = D.proBuilds;
+  const isCar = V.type === 'car';
+  const fk = pb.full_kits.map((k) => {
+    const on = B.fullKit?.id === k.id;
+    const tiers = (k.tiers || []).map((t) => `<button type="button" data-kit="${esc(k.id)}" data-tier="${esc(t)}" aria-pressed="${on && B.fullKit.tier === t}">${esc(t)}</button>`).join('');
+    return `<article class="card${on ? ' chosen' : ''}${k.status === 'not-confirmed' ? '' : ' special'}">
+      <div class="card-head"><h4>${esc(k.name)}</h4><span class="st ${esc(k.status)}">${k.status === 'reported' ? 'Reported' : 'Not confirmed'}</span></div>
+      <p class="path">Pro Builds > Full Kits · ${esc(k.style)}${k.edition === 'ultimate' ? ' · Ultimate Edition' : ''}</p>
+      ${k.price_range ? `<p class="price-big">${esc(moneyRange(k.price_range))}</p><p class="note">Range across vehicles and tiers; the exact price shows in the shop.</p>` : ''}
+      ${tiers ? `<div class="kit-tiers" aria-label="Tier">${tiers}${on ? `<button type="button" data-kit-clear="1">Remove</button>` : ''}</div>` : ''}
+      ${k.note ? `<p class="note">${esc(k.note)}</p>` : ''}${k.shop_note ? `<p class="note">${esc(k.shop_note)}</p>` : ''}
+      <div class="where"><b>Where to get it</b>${kitShopsHTML(k)}</div>
+      ${sourcesHTML(k.sources)}
+    </article>`;
+  }).join('');
+  const wk = pb.wheel_kits.map((k) => {
+    const on = B.wheelKit === k.id;
+    return `<article class="card${on ? ' chosen' : ''}">
+      <div class="card-head"><h4>${esc(k.name)}</h4><span class="st ${esc(k.status)}">${k.status === 'reported' ? 'Reported' : 'Shop not confirmed'}</span></div>
+      <p class="path">Pro Builds > Wheel Kits · ${esc(k.use)}</p>
+      <p class="price-big">${esc(moneyRange(k.price_range) || 'Price n/c')}</p>
+      <label class="opt${on ? ' on' : ''}"><input type="checkbox" data-wheelkit="${esc(k.id)}" ${on ? 'checked' : ''} ${isCar ? '' : 'disabled'}><span>${isCar ? 'Fit this wheel kit' : 'Car wheel kit'}</span><span></span></label>
+      ${k.note ? `<p class="note">${esc(k.note)}</p>` : ''}
+      <div class="where"><b>Where to get it</b>${kitShopsHTML(k)}</div>
+      ${sourcesHTML(k.sources)}
+    </article>`;
+  }).join('');
+  return `
+    <div class="callout warn">Which Full Kits a vehicle offers is not in the game data. In the shop, a kit only appears for vehicles of its style, and each kit is sold only at its specialist shop (reported). Kits are listed here so you can plan; check the shop menu for your vehicle.</div>
+    <ul class="rules">${pb.notes.map((n) => `<li>${esc(n.text)} ${sourcesHTML(n.sources)}</li>`).join('')}</ul>
+    <h3 class="sub">Full Kits</h3>
+    <div class="cards">${fk}</div>
+    <h3 class="sub" style="margin-top:18px">Wheel Kits</h3>
+    <p class="panel-intro">Wheel kits change rims, tyres and suspension together; ride height lives here, not under Performance.</p>
+    <div class="cards">${wk}</div>`;
+}
+
+/* ---------------- Where to Install ---------------- */
+function chosenItems() {
+  const items = [];
+  for (const [cid, oid] of Object.entries(B.selections)) {
+    const c = D.categoryById.get(cid); const o = c?.options.find((x) => x.id === oid);
+    if (!c || !o) continue;
+    items.push({ label: `${c.name}: ${o.name}`, price: o.price, range: o.price_range, avail: o.availability || c.availability, key: 'c:' + cid });
+  }
+  if (B.fullKit) {
+    const k = D.kitById.get(B.fullKit.id);
+    items.push({ label: `Full Kit: ${k.name} (${B.fullKit.tier})`, price: null, range: k.price_range,
+      avail: k.shops.length ? { scope: 'shops', shops: k.shops, exclusive: k.exclusive, status: k.status } : { scope: 'not-confirmed' }, key: 'fk' });
+  }
+  if (B.wheelKit) {
+    const k = D.kitById.get(B.wheelKit);
+    items.push({ label: `Wheel Kit: ${k.name}`, price: null, range: k.price_range,
+      avail: k.shops.length ? { scope: 'shops', shops: k.shops, exclusive: false, status: k.status } : { scope: 'not-confirmed' }, key: 'wk' });
+  }
+  return items;
+}
+
+function installHTML() {
+  const items = chosenItems();
+  const reg = V.registration;
+  const regCallout = `<div class="callout${reg.status === 'confirmed' ? '' : ' warn'}"><b>Register first.</b> ${esc(reg.detail)} Stolen cars with no tracker can be registered with Moses from Chapter 2; standard trackers at Pay 'n' Spray from Chapter 3; advanced trackers later (Chapter 4, after Randy's '64 Mamba GT job, per one guide). ${sourcesHTML(reg.sources.concat(['outputlag']))}</div>`;
+  const typeLine = V.type === 'car'
+    ? `<p class="panel-intro">Cars are worked on at the ${carShops().length} car mod shops (${carShops().filter((s) => s.edition === 'ultimate').length} of them Ultimate Edition only). A blue wrench on a shop's map icon marks the specialist for the car you're driving.</p>`
+    : V.type === 'motorcycle'
+      ? '<p class="panel-intro">Motorcycles are worked on at the three motorcycle mod shops (game data). Whether car shops also take bikes is not confirmed.</p>'
+      : '<p class="panel-intro">ATVs sit in the game\'s Bikes class. Which shop type modifies them is not confirmed.</p>';
+  if (!items.length) {
+    const list = V.type === 'car' ? carShops() : V.type === 'motorcycle' ? bikeShops() : D.shops;
+    return regCallout + typeLine + '<p class="panel-intro">Pick parts in the other tabs and this page groups them into shop stops.</p>'
+      + `<div class="install-grid">${list.map((s) => `<div class="stop${s.edition === 'ultimate' ? ' ex' : ''}"><h4>${esc(s.name)}</h4><p class="loc">${esc(s.area)}, ${esc(s.county)} · ${esc(s.specialty)}${s.edition === 'ultimate' ? ' · Ultimate Edition' : ''}</p></div>`).join('')}</div>`;
+  }
+  // group into stops
+  const stops = new Map();
+  const add = (key, meta, item) => { if (!stops.has(key)) stops.set(key, { ...meta, items: [] }); stops.get(key).items.push(item); };
+  for (const it of items) {
+    const a = forVehicle(it.avail) || { scope: 'not-confirmed' };
+    if (a.scope === 'shops' && a.shops.length === 1) {
+      const s = D.shopById.get(a.shops[0]);
+      add('s:' + s.id, { title: s.name, loc: `${s.area}, ${s.county}`, cls: a.exclusive ? 'ex' : '', tag: a.exclusive ? 'Exclusive' : 'Named shop', ue: s.edition === 'ultimate' }, it);
+    } else if (a.scope === 'shops') {
+      add('m:' + a.shops.join(','), { title: 'Any of: ' + a.shops.map((id) => D.shopById.get(id)?.name).join(' / '), loc: a.shops.map((id) => D.shopById.get(id)?.area).join(' / '), cls: a.exclusive ? 'ex' : '', tag: a.exclusive ? 'Exclusive to these shops' : 'Named shops' }, it);
+    } else if (a.scope === 'every-shop' && V.type === 'car') {
+      add('every', { title: 'Any car mod shop', loc: 'Standard parts, general rule (reported)', tag: 'Standard' }, it);
+    } else if ((a.scope === 'every-shop' && V.type === 'motorcycle') || a.scope === 'motorcycle-shops') {
+      add('bike', { title: 'Any motorcycle mod shop', loc: bikeShops().map((s) => s.name).join(' · '), tag: 'Standard' }, it);
+    } else if (a.scope === 'specialist') {
+      add('spec', { title: "Your vehicle's specialist shop", loc: 'Look for the blue wrench on the map icon; not named per vehicle', tag: 'Specialist' }, it);
+    } else {
+      add('nc', { title: 'Shop not confirmed', loc: 'No reliable source names the shop for these', cls: 'nc', tag: 'Not confirmed' }, it);
+    }
+  }
+  const order = (k) => (k.startsWith('s:') ? 0 : k.startsWith('m:') ? 1 : k === 'spec' ? 2 : k === 'every' || k === 'bike' ? 3 : 4);
+  const sorted = [...stops.entries()].sort((a, b) => order(a[0]) - order(b[0]));
+  const named = sorted.filter(([k]) => k.startsWith('s:')).length;
+  return regCallout + typeLine
+    + `<p class="panel-intro">${items.length} part${items.length > 1 ? 's' : ''} in ${sorted.length} stop${sorted.length > 1 ? 's' : ''}${named ? `, ${named} at a named shop` : ''}. Do the named and exclusive shops first; standard parts can be fitted at any of them on the way.</p>`
+    + `<div class="install-grid">${sorted.map(([, s]) => `<div class="stop ${s.cls || ''}"><h4>${esc(s.title)}${s.ue ? ' <span class="badge sun">Ultimate Edition</span>' : ''}</h4><p class="loc">${esc(s.tag)} · ${esc(s.loc)}</p><ul>${s.items.map((i) => `<li>${esc(i.label)}${(i.price ?? null) !== null ? ' · ' + esc(money(i.price)) : i.range ? ' · ' + esc(moneyRange(i.range)) : ''}</li>`).join('')}</ul></div>`).join('')}</div>`;
+}
+
+/* ---------------- shop directory ---------------- */
+function shopsHTML() {
+  const card = (s) => {
+    const kits = (s.pro_builds || []).map((id) => D.kitById.get(id)?.name).filter(Boolean);
+    return `<article class="shop" id="shop-${esc(s.id)}">
+      <span class="kind">${s.kind === 'car' ? 'Mod shop' : 'Motorcycle mod shop'}${s.edition === 'ultimate' ? ' · Ultimate Edition · Exclusive' : ''}</span>
+      <h4>${esc(s.name)}</h4>
+      <p><b>${esc(s.area)}</b>, ${esc(s.county)} · game data: ${esc(s.game_data_area)}</p>
+      ${s.area_conflict ? `<p class="conf">${esc(s.area_conflict)}</p>` : ''}
+      <p>Specialty: ${esc(s.specialty)}</p>
+      <p>Pro Builds sold here: ${kits.length ? esc(kits.join(', ')) : '<span class="nc">none confirmed</span>'}</p>
+      ${s.notes ? `<p>${esc(s.notes)}</p>` : ''}
+      ${sourcesHTML(s.sources)}
+    </article>`;
+  };
+  return `<ul class="rules">${D.shopRules.map((r) => `<li>${esc(r.text)} <span class="st ${esc(r.status === 'confirmed' ? 'game-data' : r.status)}">${r.status === 'confirmed' ? 'Game data' : 'Reported'}</span> ${sourcesHTML(r.sources)}</li>`).join('')}</ul>
+    <h3 class="sub">Car mod shops (${carShops().length})</h3>
+    <div class="shop-dir">${carShops().map(card).join('')}</div>
+    <h3 class="sub" style="margin-top:18px">Motorcycle mod shops (${bikeShops().length})</h3>
+    <div class="shop-dir">${bikeShops().map(card).join('')}</div>`;
+}
+
+/* ---------------- receipt ---------------- */
+function renderReceipt() {
+  const items = chosenItems();
+  $('#r-veh').textContent = V.name;
+  let lo = 0, hi = 0, unknown = 0;
+  for (const i of items) {
+    if (i.price != null) { lo += i.price; hi += i.price; }
+    else if (i.range) { lo += i.range[0]; hi += i.range[1]; }
+    else unknown++;
+  }
+  $('#r-list').innerHTML = items.length ? items.map((i) => `<li><span class="rn">${esc(i.label)}</span>
+    <span class="rp">${esc(i.price != null ? money(i.price) : i.range ? moneyRange(i.range) : 'n/c')}</span>
+    <button class="rx" type="button" data-remove="${esc(i.key)}" aria-label="Remove ${esc(i.label)}">×</button></li>`).join('')
+    : '<li class="empty">Stock. Pick parts in the tabs below.</li>';
+  $('#r-total').textContent = lo === hi ? money(lo) : `${money(lo)}–${money(hi)}`;
+  $('#r-note').textContent = [
+    unknown ? `${unknown} part${unknown > 1 ? 's have' : ' has'} no confirmed price.` : '',
+    items.some((i) => i.range && i.price == null) ? 'Ranges: the exact price depends on the vehicle.' : '',
+    'Prices before any GTA+ or BuckMe discounts.',
+  ].filter(Boolean).join(' ');
+}
+
+/* ---------------- actions ---------------- */
+function changed() {
+  renderStats(); renderTabs(); renderTab(); renderReceipt(); rememberLast(B);
+}
+
+function flash(msg, ok = true) {
+  const el = $('#r-msg');
+  el.style.color = ok ? '' : 'var(--bad)';
+  el.textContent = msg;
+  clearTimeout(flash.t); flash.t = setTimeout(() => { el.textContent = ''; }, 4000);
+}
+
+function refreshSaved() {
+  const list = listSaved();
+  $('#saved-builds').innerHTML = `<option value="">${list.length ? `Saved builds (${list.length})` : 'No saved builds'}</option>`
+    + list.map((b, i) => `<option value="${i}">${esc(b.name)} · ${esc(D.vehicleById.get(b.vehicleId)?.name || b.vehicleId)}</option>`).join('');
+}
+
+function exportBuild() {
+  const items = chosenItems();
+  const out = {
+    app: 'Leonida Mod Selector', exported: new Date().toISOString(), build: B,
+    vehicle: { id: V.id, name: V.name, class: V.class, registration: V.registration.label },
+    parts: items.map((i) => ({ part: i.label, price: i.price ?? null, price_range: i.range ?? null,
+      where: i.avail?.scope === 'shops' ? i.avail.shops.map((id) => D.shopById.get(id)?.name) : i.avail?.scope || 'not-confirmed' })),
+  };
+  const name = (B.name || V.name).replace(/[^\w\- ']+/g, '').trim() || 'build';
+  downloadJSON(`${name}.json`, out);
+  flash('Exported as a JSON file.');
+}
+
+function wireActions() {
+  $('#vlist').addEventListener('click', (e) => {
+    const li = e.target.closest('.vitem');
+    if (li) { selectVehicle(li.dataset.id); closeDrawer(); }
+  });
+  $('#vlist').addEventListener('keydown', (e) => {
+    const li = e.target.closest('.vitem');
+    if (!li) return;
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectVehicle(li.dataset.id); closeDrawer(); }
+    if (e.key === 'ArrowDown') { e.preventDefault(); li.nextElementSibling?.focus(); }
+    if (e.key === 'ArrowUp') { e.preventDefault(); li.previousElementSibling?.focus(); }
+  });
+
+  $('#tab-panel').addEventListener('change', (e) => {
+    const t = e.target;
+    if (t.dataset.cat) {
+      const c = D.categoryById.get(t.dataset.cat);
+      if (t.value === c.options[0].id) delete B.selections[c.id]; else B.selections[c.id] = t.value;
+      changed();
+    } else if (t.dataset.wheelkit) {
+      B.wheelKit = t.checked ? t.dataset.wheelkit : null;
+      changed();
+    }
+  });
+  $('#tab-panel').addEventListener('click', (e) => {
+    const t = e.target.closest('button');
+    if (!t) return;
+    if (t.dataset.kit) {
+      const same = B.fullKit?.id === t.dataset.kit && B.fullKit.tier === t.dataset.tier;
+      B.fullKit = same ? null : { id: t.dataset.kit, tier: t.dataset.tier };
+      changed();
+    } else if (t.dataset.kitClear) { B.fullKit = null; changed(); }
+    else if (t.dataset.shop) gotoShop(t.dataset.shop);
+  });
+  $('#r-list').addEventListener('click', (e) => {
+    const k = e.target.closest('[data-remove]')?.dataset.remove;
+    if (!k) return;
+    if (k === 'fk') B.fullKit = null; else if (k === 'wk') B.wheelKit = null; else delete B.selections[k.slice(2)];
+    changed();
+  });
+  $('#btn-clear').addEventListener('click', () => {
+    B.selections = {}; B.fullKit = null; B.wheelKit = null; changed(); flash('Parts cleared.');
+  });
+  $('#build-name').addEventListener('input', (e) => { B.name = e.target.value; rememberLast(B); });
+
+  $('#btn-save').addEventListener('click', () => {
+    if (!B.name?.trim()) B.name = `${V.name} build`;
+    $('#build-name').value = B.name;
+    const rec = saveBuild(B);
+    if (rec) { refreshSaved(); flash(`Saved "${rec.name}" in this browser.`); }
+    else flash('This browser blocked local storage, so the build could not be saved. Use Export instead.', false);
+  });
+  $('#saved-builds').addEventListener('change', (e) => {
+    const i = e.target.value;
+    if (i === '') return;
+    const b = sanitize(listSaved()[Number(i)], D);
+    e.target.value = '';
+    if (!b) { flash('That saved build no longer matches the data.', false); return; }
+    selectVehicle(b.vehicleId, b); renderList(); rememberLast(B); flash(`Loaded "${b.name}".`);
+  });
+  $('#btn-export').addEventListener('click', exportBuild);
+  $('#btn-import').addEventListener('click', () => $('#import-file').click());
+  $('#import-file').addEventListener('change', async (e) => {
+    const f = e.target.files?.[0];
+    e.target.value = '';
+    if (!f) return;
+    try {
+      const obj = JSON.parse(await f.text());
+      const b = sanitize(obj.build || obj, D);
+      if (!b) throw new Error('not a build file');
+      selectVehicle(b.vehicleId, b); renderList(); rememberLast(B); flash(`Imported "${b.name || 'build'}".`);
+    } catch (err) { flash(`Couldn't import: ${err.message}.`, false); }
+  });
+
+  $('#btn-spin').addEventListener('click', (e) => {
+    const on = e.currentTarget.getAttribute('aria-pressed') !== 'true';
+    e.currentTarget.setAttribute('aria-pressed', String(on));
+    viewer?.setAutoSpin(on);
+  });
+  $('#btn-reset').addEventListener('click', () => viewer?.resetView());
+
+  $('#btn-vehicles').addEventListener('click', () => {
+    const open = !$('#browser').classList.contains('open');
+    $('#browser').classList.toggle('open', open);
+    $('#btn-vehicles').setAttribute('aria-expanded', String(open));
+    if (open) $('#q').focus();
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDrawer(); });
+}
+
+function closeDrawer() {
+  $('#browser').classList.remove('open');
+  $('#btn-vehicles').setAttribute('aria-expanded', 'false');
+}
+
+function gotoShop(id) {
+  tab = 'shops'; renderTabs(); renderTab();
+  const el = document.getElementById('shop-' + id);
+  if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); el.classList.add('flash'); setTimeout(() => el.classList.remove('flash'), 1300); }
+}
+
+boot();

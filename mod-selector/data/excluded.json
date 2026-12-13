@@ -1,0 +1,170 @@
+{
+ "_about": "Vehicles left out of the selector, with the reason. Boats, aircraft, emergency, service, utility, vans and trucks are out of scope by class.",
+ "items": [
+  {
+   "id": "tribike",
+   "name": "Endurex Aerobike",
+   "reason": "Bicycle (not a motorcycle)"
+  },
+  {
+   "id": "mobility",
+   "name": "Maibatsu Boomazoom",
+   "reason": "Mobility scooter (not a motorcycle)"
+  },
+  {
+   "id": "bmx",
+   "name": "Tuff BMX",
+   "reason": "Bicycle (not a motorcycle)"
+  },
+  {
+   "id": "cruiser",
+   "name": "Walter Cruiser",
+   "reason": "Bicycle (not a motorcycle)"
+  },
+  {
+   "id": "crusher",
+   "name": "Walter Crusher",
+   "reason": "Bicycle (not a motorcycle)"
+  },
+  {
+   "id": "eboost",
+   "name": "Shift-E FAN-E",
+   "reason": "Electric kick scooter (not a motorcycle)"
+  },
+  {
+   "id": "erode",
+   "name": "Del Perro Erode",
+   "reason": "Bicycle (not a motorcycle)"
+  },
+  {
+   "id": "lombike",
+   "name": "Walter Lombike",
+   "reason": "Rental bicycle (not a motorcycle)"
+  },
+  {
+   "id": "scorcher",
+   "name": "Del Perro Scorcher",
+   "reason": "Bicycle (not a motorcycle)"
+  },
+  {
+   "id": "maibatsu-cellerica-caddy",
+   "name": "Maibatsu Cellerica Caddy",
+   "reason": "Standout recorded as Register: No (GTABase)"
+  },
+  {
+   "id": "nagasaki-rudolph-tao",
+   "name": "Nagasaki Rudolph Tao",
+   "reason": "Standout recorded as Register: No (GTABase)"
+  },
+  {
+   "id": "seashark-westbound-azure",
+   "name": "Seashark Westbound Azure",
+   "reason": "Standout recorded as Register: No (GTABase)"
+  },
+  {
+   "id": "buckingham-avalanche-supervolito",
+   "name": "Buckingham Avalanche Supervolito",
+   "reason": "Standout recorded as Register: No (GTABase)"
+  },
+  {
+   "id": "calder-mosaic-dibnah",
+   "name": "Calder Mosaic Dibnah",
+   "reason": "Standout recorded as Register: No (GTABase)"
+  },
+  {
+   "id": "shitzu-typhoon-squalo",
+   "name": "Shitzu Typhoon Squalo",
+   "reason": "Standout recorded as Register: No (GTABase)"
+  },
+  {
+   "id": "calder-dot-matrix-dibnah",
+   "name": "Calder Dot Matrix Dibnah",
+   "reason": "Standout recorded as Register: No (GTABase)"
+  },
+  {
+   "id": "shitzu-street-art-squalo",
+   "name": "Shitzu Street Art Squalo",
+   "reason": "Standout recorded as Register: No (GTABase)"
+  },
+  {
+   "id": "calder-ocean-pearl-cb69",
+   "name": "Calder Ocean Pearl CB69",
+   "reason": "Standout recorded as Register: No (GTABase)"
+  },
+  {
+   "id": "calder-ambergris-torlan",
+   "name": "Calder Ambergris Torlan",
+   "reason": "Standout recorded as Register: No (GTABase)"
+  },
+  {
+   "id": "rugger-henshaw-rhode",
+   "name": "Rugger Henshaw Rhode",
+   "reason": "Standout recorded as Register: No (GTABase)"
+  },
+  {
+   "id": "seashark-revolutionary-azure",
+   "name": "Seashark Revolutionary Azure",
+   "reason": "Standout recorded as Register: No (GTABase)"
+  },
+  {
+   "id": "shitzu-shining-sea-squalo",
+   "name": "Shitzu Shining Sea Squalo",
+   "reason": "Standout recorded as Register: No (GTABase)"
+  },
+  {
+   "id": "airgator-big-game-airboat",
+   "name": "Airgator Big Game Airboat",
+   "reason": "Standout recorded as Register: No (GTABase)"
+  },
+  {
+   "id": "airgator-dr-sheehan-s-airboat",
+   "name": "Airgator Dr Sheehan's Airboat",
+   "reason": "Standout recorded as Register: No (GTABase)"
+  },
+  {
+   "id": "airgator-kowaachobee-airboat",
+   "name": "Airgator Kowaachobee Airboat",
+   "reason": "Standout recorded as Register: No (GTABase)"
+  },
+  {
+   "id": "airgator-naughty-boy-airboat",
+   "name": "Airgator Naughty Boy Airboat",
+   "reason": "Standout recorded as Register: No (GTABase)"
+  },
+  {
+   "id": "airgator-will-o-the-wisp-airboat",
+   "name": "Airgator Will O' The Wisp Airboat",
+   "reason": "Standout recorded as Register: No (GTABase)"
+  },
+  {
+   "id": "lure-predator-rainbow-ripple-l20s",
+   "name": "Lure Predator Rainbow Ripple L20S",
+   "reason": "Standout recorded as Register: No (GTABase)"
+  },
+  {
+   "id": "del-perro-glacier-erode",
+   "name": "Del Perro Glacier Erode",
+   "reason": "Bicycles"
+  },
+  {
+   "id": "del-perro-midsummer-erode",
+   "name": "Del Perro Midsummer Erode",
+   "reason": "Bicycles"
+  },
+  {
+   "id": "buckingham-lacewing-maverick",
+   "name": "Buckingham Lacewing Maverick",
+   "reason": "Standout recorded as Register: No (GTABase)"
+  },
+  {
+   "id": "lure-predator-cold-case-l35p",
+   "name": "Lure Predator Cold Case L35P",
+   "reason": "Standout recorded as Register: No (GTABase)"
+  },
+  {
+   "id": "pegassi-valiant-tempesta",
+   "name": "Pegassi Valiant Tempesta",
+   "reason": "Standout recorded as Register: No (GTABase)"
+  }
+ ]
+}

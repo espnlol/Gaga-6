@@ -1,0 +1,1595 @@
+{
+ "_about": "Vehicle id -> GLB path. Paths follow the LeonidaPedia stock-configuration packs, so unzipping a pack into models/ fills them. Edit \"file\" to point a vehicle at any other GLB.",
+ "packs": {
+  "gta6-models-vehicles-cars.zip": "https://leonidapedia.wiki/downloads/3d-models#models-vehicles-cars",
+  "gta6-models-vehicles-bikes.zip": "https://leonidapedia.wiki/downloads/3d-models#models-vehicles-bikes",
+  "gta6-models-vehicles-standout.zip": "https://leonidapedia.wiki/downloads/3d-models#models-vehicles-standout"
+ },
+ "map": {
+  "enduro": {
+   "file": "models/Bikes/'72 Dinka Enduro (enduro).glb",
+   "alt": "models/enduro.glb",
+   "status": "in-pack"
+  },
+  "cliffhanger": {
+   "file": "models/Bikes/'72 Western Cliffhanger (cliffhanger).glb",
+   "alt": "models/cliffhanger.glb",
+   "status": "in-pack"
+  },
+  "aphid": {
+   "file": "models/Bikes/Bravado Aphid (aphid).glb",
+   "alt": "models/aphid.glb",
+   "status": "in-pack"
+  },
+  "double": {
+   "file": "models/Bikes/Dinka Double-T (double).glb",
+   "alt": "models/double.glb",
+   "status": "in-pack"
+  },
+  "verus": {
+   "file": "models/Leonida Man/Donk Verus (verus).glb",
+   "alt": "models/verus.glb",
+   "status": "in-pack"
+  },
+  "avarus": {
+   "file": "models/Bikes/LCC Avarus (avarus).glb",
+   "alt": "models/avarus.glb",
+   "status": "in-pack"
+  },
+  "manchez": {
+   "file": "models/Bikes/Maibatsu Manchez (manchez).glb",
+   "alt": "models/manchez.glb",
+   "status": "in-pack"
+  },
+  "sanchez": {
+   "file": "models/Bikes/Maibatsu Sanchez (sanchez).glb",
+   "alt": "models/sanchez.glb",
+   "status": "in-pack"
+  },
+  "carbonrs": {
+   "file": "models/Bikes/Nagasaki Carbon RS (carbonrs).glb",
+   "alt": "models/carbonrs.glb",
+   "status": "in-pack"
+  },
+  "nimbe": {
+   "file": "models/Bikes/Nagasaki Nimbe (nimbe).glb",
+   "alt": "models/nimbe.glb",
+   "status": "in-pack"
+  },
+  "sfb1000": {
+   "file": "models/Bikes/Nagasaki SFB 1000 (sfb1000).glb",
+   "alt": "models/sfb1000.glb",
+   "status": "in-pack"
+  },
+  "blazer4": {
+   "file": "models/blazer4.glb",
+   "alt": "models/blazer4.glb",
+   "status": "not-in-pack"
+  },
+  "alvinov1": {
+   "file": "models/Bikes/Principe Alvino V1 (alvinov1).glb",
+   "alt": "models/alvinov1.glb",
+   "status": "in-pack"
+  },
+  "esskey": {
+   "file": "models/Bikes/Principe Esskey (esskey).glb",
+   "alt": "models/esskey.glb",
+   "status": "in-pack"
+  },
+  "lectro": {
+   "file": "models/Bikes/Principe Lectro (lectro).glb",
+   "alt": "models/lectro.glb",
+   "status": "in-pack"
+  },
+  "ragno": {
+   "file": "models/Bikes/Taci Ragno (ragno).glb",
+   "alt": "models/ragno.glb",
+   "status": "in-pack"
+  },
+  "nightblade2": {
+   "file": "models/Bikes/Western Nightblade (nightblade2).glb",
+   "alt": "models/nightblade2.glb",
+   "status": "in-pack"
+  },
+  "sovereign107": {
+   "file": "models/Bikes/Western Sovereign 107 (sovereign107).glb",
+   "alt": "models/sovereign107.glb",
+   "status": "in-pack"
+  },
+  "zombieb": {
+   "file": "models/Chopper/Searing Zombie Bobber (zombieb).glb",
+   "alt": "models/zombieb.glb",
+   "status": "in-pack"
+  },
+  "fcr": {
+   "file": "models/Bikes/Übermacht FCR 1000 (fcr).glb",
+   "alt": "models/fcr.glb",
+   "status": "in-pack"
+  },
+  "hustler": {
+   "file": "models/Coupes/'32 Vapid Hustler (hustler).glb",
+   "alt": "models/hustler.glb",
+   "status": "in-pack"
+  },
+  "ruiner": {
+   "file": "models/Coupes/'82 Imponte Ruiner (ruiner).glb",
+   "alt": "models/ruiner.glb",
+   "status": "in-pack"
+  },
+  "blista2": {
+   "file": "models/Coupes/'85 Dinka Blista (blista2).glb",
+   "alt": "models/blista2.glb",
+   "status": "in-pack"
+  },
+  "futo": {
+   "file": "models/Coupes/'85 Karin Futo (futo).glb",
+   "alt": "models/futo.glb",
+   "status": "in-pack"
+  },
+  "elegy": {
+   "file": "models/Coupes/'90 Annis Elegy (elegy).glb",
+   "alt": "models/elegy.glb",
+   "status": "in-pack"
+  },
+  "lasso": {
+   "file": "models/Coupes/'90 Willard Lasso (lasso).glb",
+   "alt": "models/lasso.glb",
+   "status": "in-pack"
+  },
+  "arcturus": {
+   "file": "models/Coupes/'93 Dundreary Arcturus (arcturus).glb",
+   "alt": "models/arcturus.glb",
+   "status": "in-pack"
+  },
+  "penumbraff": {
+   "file": "models/Coupes/'97 Maibatsu Penumbra FF (penumbraff).glb",
+   "alt": "models/penumbraff.glb",
+   "status": "in-pack"
+  },
+  "paragon": {
+   "file": "models/Coupes/Ascot Paragon (paragon).glb",
+   "alt": "models/paragon.glb",
+   "status": "in-pack"
+  },
+  "schutzen": {
+   "file": "models/Coupes/Benefactor Schutzen (schutzen).glb",
+   "alt": "models/schutzen.glb",
+   "status": "in-pack"
+  },
+  "windsor2": {
+   "file": "models/Girlypop/GILF Windsor (windsor2).glb",
+   "alt": "models/windsor2.glb",
+   "status": "in-pack"
+  },
+  "akane": {
+   "file": "models/Coupes/Declasse Akane (akane).glb",
+   "alt": "models/akane.glb",
+   "status": "in-pack"
+  },
+  "vectre": {
+   "file": "models/Coupes/Emperor Vectre (vectre).glb",
+   "alt": "models/vectre.glb",
+   "status": "in-pack"
+  },
+  "fr36": {
+   "file": "models/Coupes/Fathom FR36 (fr36).glb",
+   "alt": "models/fr36.glb",
+   "status": "in-pack"
+  },
+  "penumbra": {
+   "file": "models/Coupes/Maibatsu Penumbra (penumbra).glb",
+   "alt": "models/penumbra.glb",
+   "status": "in-pack"
+  },
+  "drafter": {
+   "file": "models/Coupes/Obey 8F Drafter (drafter).glb",
+   "alt": "models/drafter.glb",
+   "status": "in-pack"
+  },
+  "zion2": {
+   "file": "models/Girlypop/Glitterbomb APOC (zion2).glb",
+   "alt": "models/zion2.glb",
+   "status": "in-pack"
+  },
+  "cypher": {
+   "file": "models/Coupes/Übermacht Cypher (cypher).glb",
+   "alt": "models/cypher.glb",
+   "status": "in-pack"
+  },
+  "hermes": {
+   "file": "models/Muscle Cars/'50 Albany Hermes (hermes).glb",
+   "alt": "models/hermes.glb",
+   "status": "in-pack"
+  },
+  "declasse500": {
+   "file": "models/Muscle Cars/'55 Declasse Bobcat 500 (declasse500).glb",
+   "alt": "models/declasse500.glb",
+   "status": "in-pack"
+  },
+  "slamvan": {
+   "file": "models/Muscle Cars/'56 Vapid Slamvan (slamvan).glb",
+   "alt": "models/slamvan.glb",
+   "status": "in-pack"
+  },
+  "devanity": {
+   "file": "models/Muscle Cars/'59 Albany Devanity (devanity).glb",
+   "alt": "models/devanity.glb",
+   "status": "in-pack"
+  },
+  "coquette2": {
+   "file": "models/Muscle Cars/'64 Invetero Coquette (coquette2).glb",
+   "alt": "models/coquette2.glb",
+   "status": "in-pack"
+  },
+  "buccaneer": {
+   "file": "models/Muscle Cars/'65 Albany Buccaneer (buccaneer).glb",
+   "alt": "models/buccaneer.glb",
+   "status": "in-pack"
+  },
+  "chino": {
+   "file": "models/Muscle Cars/'65 Dundreary Chino (chino).glb",
+   "alt": "models/chino.glb",
+   "status": "in-pack"
+  },
+  "dominatorclassic": {
+   "file": "models/Muscle Cars/'65 Vapid Dominator (dominatorclassic).glb",
+   "alt": "models/dominatorclassic.glb",
+   "status": "in-pack"
+  },
+  "yosemite": {
+   "file": "models/All-Terrain/Mountain Yosemite (yosemite).glb",
+   "alt": "models/yosemite.glb",
+   "status": "in-pack"
+  },
+  "stallion": {
+   "file": "models/Muscle Cars/'68 Classique Stallion (stallion).glb",
+   "alt": "models/stallion.glb",
+   "status": "in-pack"
+  },
+  "gauntlet5": {
+   "file": "models/Muscle Cars/'69 Bravado Gauntlet Custom (gauntlet5).glb",
+   "alt": "models/gauntlet5.glb",
+   "status": "in-pack"
+  },
+  "ganado": {
+   "file": "models/Muscle Cars/'70 Vapid Ganado (ganado).glb",
+   "alt": "models/ganado.glb",
+   "status": "in-pack"
+  },
+  "picador": {
+   "file": "models/Muscle Cars/'72 Declasse Picador (picador).glb",
+   "alt": "models/picador.glb",
+   "status": "in-pack"
+  },
+  "tulip": {
+   "file": "models/Muscle Cars/'72 Declasse Tulip (tulip).glb",
+   "alt": "models/tulip.glb",
+   "status": "in-pack"
+  },
+  "vamos": {
+   "file": "models/Muscle Cars/'74 Declasse Vamos (vamos).glb",
+   "alt": "models/vamos.glb",
+   "status": "in-pack"
+  },
+  "manana": {
+   "file": "models/Muscle Cars/'77 Albany Manana (manana).glb",
+   "alt": "models/manana.glb",
+   "status": "in-pack"
+  },
+  "phoenix": {
+   "file": "models/Muscle Cars/'77 Imponte Phoenix (phoenix).glb",
+   "alt": "models/phoenix.glb",
+   "status": "in-pack"
+  },
+  "tulip2": {
+   "file": "models/Muscle Cars/'78 Declasse Tulip M-100 (tulip2).glb",
+   "alt": "models/tulip2.glb",
+   "status": "in-pack"
+  },
+  "gauntlet4": {
+   "file": "models/Muscle Cars/Bravado Gauntlet Hellfire (gauntlet4).glb",
+   "alt": "models/gauntlet4.glb",
+   "status": "in-pack"
+  },
+  "vigero3": {
+   "file": "models/Street Racer/Twinstripe Vigero (vigero3).glb",
+   "alt": "models/vigero3.glb",
+   "status": "in-pack"
+  },
+  "dominator": {
+   "file": "models/Muscle Cars/Vapid Dominator (dominator).glb",
+   "alt": "models/dominator.glb",
+   "status": "in-pack"
+  },
+  "dominator7": {
+   "file": "models/Muscle Cars/Vapid Dominator ASP (dominator7).glb",
+   "alt": "models/dominator7.glb",
+   "status": "in-pack"
+  },
+  "dominator9": {
+   "file": "models/Muscle Cars/Vapid Dominator GT (dominator9).glb",
+   "alt": "models/dominator9.glb",
+   "status": "in-pack"
+  },
+  "dominatorbu": {
+   "file": "models/Off-Road Vehicles/'67 Vapid Dominator Buggy (dominatorbuggy).glb",
+   "alt": "models/dominatorbu.glb",
+   "status": "in-pack"
+  },
+  "bfinjection4": {
+   "file": "models/Off-Road Vehicles/'73 BF Injection (bfinjection4).glb",
+   "alt": "models/bfinjection4.glb",
+   "status": "in-pack"
+  },
+  "bandito": {
+   "file": "models/Off-Road Vehicles/'77 BF Bandito (bandito).glb",
+   "alt": "models/bandito.glb",
+   "status": "in-pack"
+  },
+  "swampblaster": {
+   "file": "models/Off-Road Vehicles/Bravado Swamp Blaster (swamp).glb",
+   "alt": "models/swampblaster.glb",
+   "status": "in-pack"
+  },
+  "wastelander": {
+   "file": "models/Off-Road Vehicles/HVY Wastelander (wastelander).glb",
+   "alt": "models/wastelander.glb",
+   "status": "in-pack"
+  },
+  "blast": {
+   "file": "models/Off-Road Vehicles/Mer-Can Blast (blast).glb",
+   "alt": "models/blast.glb",
+   "status": "in-pack"
+  },
+  "outlaw": {
+   "file": "models/Off-Road Vehicles/Mer-Can Outlaw (outlaw).glb",
+   "alt": "models/outlaw.glb",
+   "status": "in-pack"
+  },
+  "marshall": {
+   "file": "models/Off-Road Vehicles/Vapid Marshall (marshall).glb",
+   "alt": "models/marshall.glb",
+   "status": "in-pack"
+  },
+  "reclaimerclassic": {
+   "file": "models/Pickups/'70 Vapid Reclaimer (reclaimerclassic).glb",
+   "alt": "models/reclaimerclassic.glb",
+   "status": "in-pack"
+  },
+  "walton": {
+   "file": "models/Demolition Derby/Gravekeeper Walton (walton).glb",
+   "alt": "models/walton.glb",
+   "status": "in-pack"
+  },
+  "bobcatxl": {
+   "file": "models/Pickups/'84 Declasse Bobcat XL (bobcatxl).glb",
+   "alt": "models/bobcatxl.glb",
+   "status": "in-pack"
+  },
+  "rebel": {
+   "file": "models/Pickups/'84 Karin Rebel (rebel).glb",
+   "alt": "models/rebel.glb",
+   "status": "in-pack"
+  },
+  "rancher": {
+   "file": "models/Pickups/'86 Declasse Rancher (rancher).glb",
+   "alt": "models/rancher.glb",
+   "status": "in-pack"
+  },
+  "bison900": {
+   "file": "models/Pickups/'95 Bravado Bison 900 (bison900).glb",
+   "alt": "models/bison900.glb",
+   "status": "in-pack"
+  },
+  "bison": {
+   "file": "models/Pickups/Bravado Bison (bison).glb",
+   "alt": "models/bison.glb",
+   "status": "in-pack"
+  },
+  "bison1800": {
+   "file": "models/Pickups/Bravado Bison 1800 (bison1800).glb",
+   "alt": "models/bison1800.glb",
+   "status": "in-pack"
+  },
+  "bison3800": {
+   "file": "models/Pickups/Bravado Bison 3800 (bison3800).glb",
+   "alt": "models/bison3800.glb",
+   "status": "in-pack"
+  },
+  "yosemite1500": {
+   "file": "models/Leonida Man/Beer Nuts Yosemite (yosemite1500).glb",
+   "alt": "models/yosemite1500.glb",
+   "status": "in-pack"
+  },
+  "contender": {
+   "file": "models/Pickups/Karin Contender (contender).glb",
+   "alt": "models/contender.glb",
+   "status": "in-pack"
+  },
+  "caracara4x4": {
+   "file": "models/Pickups/Vapid Caracara 4x4 (caracara4x4).glb",
+   "alt": "models/caracara4x4.glb",
+   "status": "in-pack"
+  },
+  "montagnepu": {
+   "file": "models/Pickups/Vapid Montagne Pickup (montagnepu).glb",
+   "alt": "models/montagnepu.glb",
+   "status": "in-pack"
+  },
+  "reclaimer": {
+   "file": "models/Pickups/Vapid Reclaimer (reclaimer).glb",
+   "alt": "models/reclaimer.glb",
+   "status": "in-pack"
+  },
+  "riata": {
+   "file": "models/Pickups/Vapid Riata (riata).glb",
+   "alt": "models/riata.glb",
+   "status": "in-pack"
+  },
+  "sandking_4dr": {
+   "file": "models/Pickups/Vapid Sandking XL (sandking_4dr).glb",
+   "alt": "models/sandking_4dr.glb",
+   "status": "in-pack"
+  },
+  "sandkingxt": {
+   "file": "models/Pickups/Vapid Sandking XT (sandkingxt).glb",
+   "alt": "models/sandkingxt.glb",
+   "status": "in-pack"
+  },
+  "crawler": {
+   "file": "models/SUVs/'82 Canis Crawler (crawler).glb",
+   "alt": "models/crawler.glb",
+   "status": "in-pack"
+  },
+  "hellion": {
+   "file": "models/SUVs/'95 Annis Hellion (hellion).glb",
+   "alt": "models/hellion.glb",
+   "status": "in-pack"
+  },
+  "cavalcade3": {
+   "file": "models/SUVs/Albany Cavalcade XL (cavalcade3).glb",
+   "alt": "models/cavalcade3.glb",
+   "status": "in-pack"
+  },
+  "dubsta": {
+   "file": "models/SUVs/Benefactor Dubsta (dubsta).glb",
+   "alt": "models/dubsta.glb",
+   "status": "in-pack"
+  },
+  "xls": {
+   "file": "models/SUVs/Benefactor XLS (xls).glb",
+   "alt": "models/xls.glb",
+   "status": "in-pack"
+  },
+  "dorado": {
+   "file": "models/SUVs/Bravado Dorado (dorado).glb",
+   "alt": "models/dorado.glb",
+   "status": "in-pack"
+  },
+  "gresleyxt": {
+   "file": "models/SUVs/Bravado Gresley XT (gresleyxt).glb",
+   "alt": "models/gresleyxt.glb",
+   "status": "in-pack"
+  },
+  "jubilee": {
+   "file": "models/SUVs/Buckingham Jubilee (jubilee).glb",
+   "alt": "models/jubilee.glb",
+   "status": "in-pack"
+  },
+  "kamacho": {
+   "file": "models/SUVs/Canis Kamacho (kamacho).glb",
+   "alt": "models/kamacho.glb",
+   "status": "in-pack"
+  },
+  "mesa": {
+   "file": "models/SUVs/Canis Mesa (mesa).glb",
+   "alt": "models/mesa.glb",
+   "status": "in-pack"
+  },
+  "granger": {
+   "file": "models/SUVs/Declasse Granger (granger).glb",
+   "alt": "models/granger.glb",
+   "status": "in-pack"
+  },
+  "granger3600lx": {
+   "file": "models/SUVs/Declasse Granger 3600LX (granger3600lx).glb",
+   "alt": "models/granger3600lx.glb",
+   "status": "in-pack"
+  },
+  "landstalker2": {
+   "file": "models/SUVs/Dundreary Landstalker XL (landstalker2).glb",
+   "alt": "models/landstalker2.glb",
+   "status": "in-pack"
+  },
+  "baller2": {
+   "file": "models/SUVs/Gallivanter Baller (baller2).glb",
+   "alt": "models/baller2.glb",
+   "status": "in-pack"
+  },
+  "baller8": {
+   "file": "models/SUVs/Gallivanter Baller ST-D (baller8).glb",
+   "alt": "models/baller8.glb",
+   "status": "in-pack"
+  },
+  "allander": {
+   "file": "models/SUVs/Karin Allander (allander).glb",
+   "alt": "models/allander.glb",
+   "status": "in-pack"
+  },
+  "toros": {
+   "file": "models/SUVs/Pegassi Toros (toros).glb",
+   "alt": "models/toros.glb",
+   "status": "in-pack"
+  },
+  "astron": {
+   "file": "models/SUVs/Pfister Astron (astron).glb",
+   "alt": "models/astron.glb",
+   "status": "in-pack"
+  },
+  "aleutian": {
+   "file": "models/SUVs/Vapid Aleutian (aleutian).glb",
+   "alt": "models/aleutian.glb",
+   "status": "in-pack"
+  },
+  "montagne": {
+   "file": "models/SUVs/Vapid Montagne (montagne).glb",
+   "alt": "models/montagne.glb",
+   "status": "in-pack"
+  },
+  "montagnexl": {
+   "file": "models/SUVs/Vapid Montagne XL (montagnexl).glb",
+   "alt": "models/montagnexl.glb",
+   "status": "in-pack"
+  },
+  "reblagts": {
+   "file": "models/SUVs/Übermacht Rebla GTS (reblagts).glb",
+   "alt": "models/reblagts.glb",
+   "status": "in-pack"
+  },
+  "buffalo": {
+   "file": "models/Sedans/'07 Bravado Buffalo (buffalo).glb",
+   "alt": "models/buffalo.glb",
+   "status": "in-pack"
+  },
+  "buffalo6": {
+   "file": "models/Sedans/'19 Bravado Buffalo (buffalo6).glb",
+   "alt": "models/buffalo6.glb",
+   "status": "in-pack"
+  },
+  "meritlx": {
+   "file": "models/Sedans/'20 Declasse Impaler (meritlx).glb",
+   "alt": "models/meritlx.glb",
+   "status": "in-pack"
+  },
+  "sungrazer": {
+   "file": "models/Sedans/'61 Sirius Sungrazer (sungrazer).glb",
+   "alt": "models/sungrazer.glb",
+   "status": "in-pack"
+  },
+  "parkland": {
+   "file": "models/Sedans/'71 Declasse Parkland (parkland).glb",
+   "alt": "models/parkland.glb",
+   "status": "in-pack"
+  },
+  "impaler6": {
+   "file": "models/Sedans/'80 Declasse Impaler (impaler6).glb",
+   "alt": "models/impaler6.glb",
+   "status": "in-pack"
+  },
+  "emperor": {
+   "file": "models/Sedans/'85 Albany Emperor (emperor).glb",
+   "alt": "models/emperor.glb",
+   "status": "in-pack"
+  },
+  "woodland": {
+   "file": "models/Fine Art/Flower Child Woodland (woodland).glb",
+   "alt": "models/woodland.glb",
+   "status": "in-pack"
+  },
+  "grouse": {
+   "file": "models/Sedans/'92 Willard Grouse (grouse).glb",
+   "alt": "models/grouse.glb",
+   "status": "in-pack"
+  },
+  "impaler5": {
+   "file": "models/Sedans/'95 Declasse Impaler SZ (impaler5).glb",
+   "alt": "models/impaler5.glb",
+   "status": "in-pack"
+  },
+  "feroci": {
+   "file": "models/Sedans/'98 Karin Feroci (feroci).glb",
+   "alt": "models/feroci.glb",
+   "status": "in-pack"
+  },
+  "stanier": {
+   "file": "models/Sedans/'98 Vapid Stanier (stanier).glb",
+   "alt": "models/stanier.glb",
+   "status": "in-pack"
+  },
+  "primo": {
+   "file": "models/Sedans/Albany Primo (primo).glb",
+   "alt": "models/primo.glb",
+   "status": "in-pack"
+  },
+  "vstr": {
+   "file": "models/Sedans/Albany V-STR (vstr).glb",
+   "alt": "models/vstr.glb",
+   "status": "in-pack"
+  },
+  "greta": {
+   "file": "models/Sedans/BF Greta (greta).glb",
+   "alt": "models/greta.glb",
+   "status": "in-pack"
+  },
+  "schafters": {
+   "file": "models/Sedans/Benefactor Schafter S (schafters).glb",
+   "alt": "models/schafters.glb",
+   "status": "in-pack"
+  },
+  "bogan": {
+   "file": "models/Sedans/Bravado Bogan (bogan).glb",
+   "alt": "models/bogan.glb",
+   "status": "in-pack"
+  },
+  "raiden": {
+   "file": "models/Sedans/Coil Raiden (raiden).glb",
+   "alt": "models/raiden.glb",
+   "status": "in-pack"
+  },
+  "chavosxs": {
+   "file": "models/Sedans/Dinka Chavos XS (chavosxs).glb",
+   "alt": "models/chavosxs.glb",
+   "status": "in-pack"
+  },
+  "sugoi": {
+   "file": "models/Sedans/Dinka Sugoi (sugoi).glb",
+   "alt": "models/sugoi.glb",
+   "status": "in-pack"
+  },
+  "asterope2": {
+   "file": "models/Sedans/Karin Asterope GZ (asterope2).glb",
+   "alt": "models/asterope2.glb",
+   "status": "in-pack"
+  },
+  "intruder": {
+   "file": "models/Sedans/Karin Intruder (intruder).glb",
+   "alt": "models/intruder.glb",
+   "status": "in-pack"
+  },
+  "animus": {
+   "file": "models/Sedans/Obey Animus (animus).glb",
+   "alt": "models/animus.glb",
+   "status": "in-pack"
+  },
+  "tailgater2": {
+   "file": "models/Sedans/Obey Tailgater S (tailgater2).glb",
+   "alt": "models/tailgater2.glb",
+   "status": "in-pack"
+  },
+  "jugular": {
+   "file": "models/Sedans/Ocelot Jugular (jugular).glb",
+   "alt": "models/jugular.glb",
+   "status": "in-pack"
+  },
+  "pmp700": {
+   "file": "models/Sedans/Schyster PMP 700 (pmp700).glb",
+   "alt": "models/pmp700.glb",
+   "status": "in-pack"
+  },
+  "lowline": {
+   "file": "models/Sedans/Vapid Lowline (lowline).glb",
+   "alt": "models/lowline.glb",
+   "status": "in-pack"
+  },
+  "stanierg2": {
+   "file": "models/Sedans/Vapid Stanier G2 (stanierg2).glb",
+   "alt": "models/stanierg2.glb",
+   "status": "in-pack"
+  },
+  "transient": {
+   "file": "models/Sedans/Willard Transient (willard).glb",
+   "alt": "models/transient.glb",
+   "status": "in-pack"
+  },
+  "mambagt": {
+   "file": "models/Sports Cars/'64 Declasse Mamba GT (mambagt).glb",
+   "alt": "models/mambagt.glb",
+   "status": "in-pack"
+  },
+  "sentinelclassic2": {
+   "file": "models/Sports Cars/'85 Übermacht Sentinel (sentinelclassic2).glb",
+   "alt": "models/sentinelclassic2.glb",
+   "status": "in-pack"
+  },
+  "cometretro": {
+   "file": "models/Sports Cars/'88 Pfister Comet (cometretro).glb",
+   "alt": "models/cometretro.glb",
+   "status": "in-pack"
+  },
+  "schafter3": {
+   "file": "models/Sports Cars/Benefactor Schafter V12 (schafter3).glb",
+   "alt": "models/schafter3.glb",
+   "status": "in-pack"
+  },
+  "banshee": {
+   "file": "models/Sports Cars/Bravado Banshee (banshee).glb",
+   "alt": "models/banshee.glb",
+   "status": "in-pack"
+  },
+  "sultan": {
+   "file": "models/Sports Cars/Emperor Sultan (sultan).glb",
+   "alt": "models/sultan.glb",
+   "status": "in-pack"
+  },
+  "carbonizzare": {
+   "file": "models/Sports Cars/Grotti Carbonizzare (carbonizzare).glb",
+   "alt": "models/carbonizzare.glb",
+   "status": "in-pack"
+  },
+  "coquette": {
+   "file": "models/Sports Cars/Invetero Coquette (coquette).glb",
+   "alt": "models/coquette.glb",
+   "status": "in-pack"
+  },
+  "coquette4": {
+   "file": "models/Sports Cars/Invetero Coquette D10 (coquette4).glb",
+   "alt": "models/coquette4.glb",
+   "status": "in-pack"
+  },
+  "comet7": {
+   "file": "models/Sports Cars/Pfister Comet S2 (comet7).glb",
+   "alt": "models/comet7.glb",
+   "status": "in-pack"
+  },
+  "growler": {
+   "file": "models/Sports Cars/Pfister Growler (growler).glb",
+   "alt": "models/growler.glb",
+   "status": "in-pack"
+  },
+  "neon": {
+   "file": "models/Sports Cars/Pfister Neon (neon).glb",
+   "alt": "models/neon.glb",
+   "status": "in-pack"
+  },
+  "cheetah2": {
+   "file": "models/Supercars/'95 Grotti Cheetah (cheetah2).glb",
+   "alt": "models/cheetah2.glb",
+   "status": "in-pack"
+  },
+  "infernus2": {
+   "file": "models/Supercars/'96 Pegassi Infernus (infernus2).glb",
+   "alt": "models/infernus2.glb",
+   "status": "in-pack"
+  },
+  "zorrusso": {
+   "file": "models/Street Racer/Tsunami Zorrusso (zorrusso).glb",
+   "alt": "models/zorrusso.glb",
+   "status": "in-pack"
+  },
+  "italirsx": {
+   "file": "models/Supercars/Grotti Itali RSX (italirsx).glb",
+   "alt": "models/italirsx.glb",
+   "status": "in-pack"
+  },
+  "tempesta": {
+   "file": "models/Supercars/Pegassi Tempesta (tempesta).glb",
+   "alt": "models/tempesta.glb",
+   "status": "in-pack"
+  },
+  "vitello": {
+   "file": "models/Girlypop/Lipgloss Vitello (vitello).glb",
+   "alt": "models/vitello.glb",
+   "status": "in-pack"
+  },
+  "furia": {
+   "file": "models/Supercars/Piccia Furia (furia).glb",
+   "alt": "models/furia.glb",
+   "status": "in-pack"
+  },
+  "emerus": {
+   "file": "models/Supercars/Progen Emerus (emerus).glb",
+   "alt": "models/emerus.glb",
+   "status": "in-pack"
+  },
+  "thrax": {
+   "file": "models/Supercars/Truffade Thrax (thrax).glb",
+   "alt": "models/thrax.glb",
+   "status": "in-pack"
+  },
+  "standout-dinka-crushed-velvet-double-t": {
+   "file": "models/Bikes/Dinka Double-T (double).glb",
+   "alt": "models/double.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-dinka-flipside-enduro": {
+   "file": "models/Bikes/'72 Dinka Enduro (enduro).glb",
+   "alt": "models/enduro.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-donk-verus": {
+   "file": "models/Leonida Man/Donk Verus (verus).glb",
+   "alt": "models/verus.glb",
+   "status": "in-pack"
+  },
+  "standout-lcc-final-chapter-avarus": {
+   "file": "models/Bikes/LCC Avarus (avarus).glb",
+   "alt": "models/avarus.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-lcc-hellraiser-avarus": {
+   "file": "models/Bikes/LCC Avarus (avarus).glb",
+   "alt": "models/avarus.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-lcc-midnight-sun-avarus": {
+   "file": "models/Bikes/LCC Avarus (avarus).glb",
+   "alt": "models/avarus.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-lcc-monarch-avarus": {
+   "file": "models/Bikes/LCC Avarus (avarus).glb",
+   "alt": "models/avarus.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-maibatsu-audacity-sanchez": {
+   "file": "models/Bikes/Maibatsu Sanchez (sanchez).glb",
+   "alt": "models/sanchez.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-maibatsu-berserker-sanchez": {
+   "file": "models/Bikes/Maibatsu Sanchez (sanchez).glb",
+   "alt": "models/sanchez.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-maibatsu-highwayman-sanchez": {
+   "file": "models/Bikes/Maibatsu Sanchez (sanchez).glb",
+   "alt": "models/sanchez.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-maibatsu-jackals-sanchez": {
+   "file": "models/Bikes/Maibatsu Sanchez (sanchez).glb",
+   "alt": "models/sanchez.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-maibatsu-memorial-sanchez": {
+   "file": "models/Bikes/Maibatsu Sanchez (sanchez).glb",
+   "alt": "models/sanchez.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-maibatsu-myways-manchez": {
+   "file": "models/Bikes/Maibatsu Manchez (manchez).glb",
+   "alt": "models/manchez.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-maibatsu-pacific-manchez": {
+   "file": "models/Bikes/Maibatsu Manchez (manchez).glb",
+   "alt": "models/manchez.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-maibatsu-pharaoh-sanchez": {
+   "file": "models/Bikes/Maibatsu Sanchez (sanchez).glb",
+   "alt": "models/sanchez.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-maibatsu-royal-sanchez": {
+   "file": "models/Bikes/Maibatsu Sanchez (sanchez).glb",
+   "alt": "models/sanchez.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-maibatsu-sunset-sanchez": {
+   "file": "models/Bikes/Maibatsu Sanchez (sanchez).glb",
+   "alt": "models/sanchez.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-nagasaki-azalea-street-blazer": {
+   "file": "models/blazer4.glb",
+   "alt": "models/blazer4.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-nagasaki-chrome-street-blazer": {
+   "file": "models/blazer4.glb",
+   "alt": "models/blazer4.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-nagasaki-hung-carbon-rs": {
+   "file": "models/Bikes/Nagasaki Carbon RS (carbonrs).glb",
+   "alt": "models/carbonrs.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-nagasaki-kd-s-sfb-1000": {
+   "file": "models/Bikes/Übermacht FCR 1000 (fcr).glb",
+   "alt": "models/fcr.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-nagasaki-smokescreen-carbon-rs": {
+   "file": "models/Bikes/Nagasaki Carbon RS (carbonrs).glb",
+   "alt": "models/carbonrs.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-nagasaki-tormentor-street-blazer": {
+   "file": "models/blazer4.glb",
+   "alt": "models/blazer4.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-principe-emilio-s-lectro": {
+   "file": "models/Bikes/Principe Lectro (lectro).glb",
+   "alt": "models/lectro.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-principe-thicc-esskey": {
+   "file": "models/Bikes/Principe Esskey (esskey).glb",
+   "alt": "models/esskey.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-western-cultist-nightblade": {
+   "file": "models/Bikes/Western Nightblade (nightblade2).glb",
+   "alt": "models/nightblade2.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-western-dirt-rocket-zombie-bobber": {
+   "file": "models/Chopper/Searing Zombie Bobber (zombieb).glb",
+   "alt": "models/zombieb.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-western-emerald-zombie-bobber": {
+   "file": "models/Chopper/Searing Zombie Bobber (zombieb).glb",
+   "alt": "models/zombieb.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-western-magma-cliffhanger": {
+   "file": "models/Bikes/'72 Western Cliffhanger (cliffhanger).glb",
+   "alt": "models/cliffhanger.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-western-malibu-zombie-bobber": {
+   "file": "models/Chopper/Searing Zombie Bobber (zombieb).glb",
+   "alt": "models/zombieb.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-western-oxygen-zombie-bobber": {
+   "file": "models/Chopper/Searing Zombie Bobber (zombieb).glb",
+   "alt": "models/zombieb.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-western-sandblasted-cliffhanger": {
+   "file": "models/Bikes/'72 Western Cliffhanger (cliffhanger).glb",
+   "alt": "models/cliffhanger.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-western-searing-zombie-bobber": {
+   "file": "models/Chopper/Searing Zombie Bobber (zombieb).glb",
+   "alt": "models/zombieb.glb",
+   "status": "in-pack"
+  },
+  "standout-ubermacht-booty-fcr-1000": {
+   "file": "models/Bikes/Übermacht FCR 1000 (fcr).glb",
+   "alt": "models/fcr.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-annis-chameleon-elegy": {
+   "file": "models/Coupes/'90 Annis Elegy (elegy).glb",
+   "alt": "models/elegy.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-annis-drifter-elegy": {
+   "file": "models/Coupes/'90 Annis Elegy (elegy).glb",
+   "alt": "models/elegy.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-annis-pixel-elegy": {
+   "file": "models/Coupes/'90 Annis Elegy (elegy).glb",
+   "alt": "models/elegy.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-annis-yago-s-elegy": {
+   "file": "models/Coupes/'90 Annis Elegy (elegy).glb",
+   "alt": "models/elegy.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-ascot-queen-bee-paragon": {
+   "file": "models/Coupes/Ascot Paragon (paragon).glb",
+   "alt": "models/paragon.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-benefactor-dwnply-s-schutzen": {
+   "file": "models/Coupes/Benefactor Schutzen (schutzen).glb",
+   "alt": "models/schutzen.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-declasse-cousin-carlo-s-akane": {
+   "file": "models/Coupes/Declasse Akane (akane).glb",
+   "alt": "models/akane.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-dinka-ahol-blista": {
+   "file": "models/Coupes/'85 Dinka Blista (blista2).glb",
+   "alt": "models/blista2.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-dinka-she-s-all-that-blista": {
+   "file": "models/Coupes/'85 Dinka Blista (blista2).glb",
+   "alt": "models/blista2.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-imponte-turbo-ruiner": {
+   "file": "models/Coupes/'82 Imponte Ruiner (ruiner).glb",
+   "alt": "models/ruiner.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-karin-monster-futo": {
+   "file": "models/Coupes/'85 Karin Futo (futo).glb",
+   "alt": "models/futo.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-maibatsu-blue-drake-penumbra": {
+   "file": "models/Coupes/Maibatsu Penumbra (penumbra).glb",
+   "alt": "models/penumbra.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-maibatsu-party-girl-penumbra": {
+   "file": "models/Coupes/Maibatsu Penumbra (penumbra).glb",
+   "alt": "models/penumbra.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-vapid-driveshaft-hustler": {
+   "file": "models/Coupes/'32 Vapid Hustler (hustler).glb",
+   "alt": "models/hustler.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-vapid-red-hot-hustler": {
+   "file": "models/Coupes/'32 Vapid Hustler (hustler).glb",
+   "alt": "models/hustler.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-ubermacht-bareback-cypher": {
+   "file": "models/Coupes/Übermacht Cypher (cypher).glb",
+   "alt": "models/cypher.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-ubermacht-burning-cypher": {
+   "file": "models/Coupes/Übermacht Cypher (cypher).glb",
+   "alt": "models/cypher.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-ubermacht-glitterbomb-apoc": {
+   "file": "models/Girlypop/Glitterbomb APOC (zion2).glb",
+   "alt": "models/zion2.glb",
+   "status": "in-pack"
+  },
+  "standout-ubermacht-pop-art-cypher": {
+   "file": "models/Coupes/Übermacht Cypher (cypher).glb",
+   "alt": "models/cypher.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-albany-cereza-manana": {
+   "file": "models/Muscle Cars/'77 Albany Manana (manana).glb",
+   "alt": "models/manana.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-albany-cotton-candy-devanity": {
+   "file": "models/Muscle Cars/'59 Albany Devanity (devanity).glb",
+   "alt": "models/devanity.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-albany-cuban-hermes": {
+   "file": "models/Muscle Cars/'50 Albany Hermes (hermes).glb",
+   "alt": "models/hermes.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-albany-driveshaft-devanity": {
+   "file": "models/Muscle Cars/'59 Albany Devanity (devanity).glb",
+   "alt": "models/devanity.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-albany-teniente-manana": {
+   "file": "models/Muscle Cars/'77 Albany Manana (manana).glb",
+   "alt": "models/manana.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-albany-verdant-buccaneer": {
+   "file": "models/Muscle Cars/'65 Albany Buccaneer (buccaneer).glb",
+   "alt": "models/buccaneer.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-classique-apocalypse-stallion": {
+   "file": "models/Muscle Cars/'68 Classique Stallion (stallion).glb",
+   "alt": "models/stallion.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-classique-emancipator-stallion": {
+   "file": "models/Muscle Cars/'68 Classique Stallion (stallion).glb",
+   "alt": "models/stallion.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-classique-rampant-stallion": {
+   "file": "models/Muscle Cars/'68 Classique Stallion (stallion).glb",
+   "alt": "models/stallion.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-declasse-battler-picador": {
+   "file": "models/Muscle Cars/'72 Declasse Picador (picador).glb",
+   "alt": "models/picador.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-declasse-beer-nuts-yosemite": {
+   "file": "models/Leonida Man/Beer Nuts Yosemite (yosemite1500).glb",
+   "alt": "models/yosemite.glb",
+   "status": "in-pack"
+  },
+  "standout-declasse-caliente-picador": {
+   "file": "models/Muscle Cars/'72 Declasse Picador (picador).glb",
+   "alt": "models/picador.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-declasse-martha-s-vamos": {
+   "file": "models/Muscle Cars/'74 Declasse Vamos (vamos).glb",
+   "alt": "models/vamos.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-declasse-mountain-yosemite": {
+   "file": "models/All-Terrain/Mountain Yosemite (yosemite).glb",
+   "alt": "models/yosemite.glb",
+   "status": "in-pack"
+  },
+  "standout-declasse-pink-gin-tulip": {
+   "file": "models/Muscle Cars/'72 Declasse Tulip (tulip).glb",
+   "alt": "models/tulip.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-declasse-seafoam-picador": {
+   "file": "models/Muscle Cars/'72 Declasse Picador (picador).glb",
+   "alt": "models/picador.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-declasse-trippin-picador": {
+   "file": "models/Muscle Cars/'72 Declasse Picador (picador).glb",
+   "alt": "models/picador.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-dundreary-beast-chino": {
+   "file": "models/Muscle Cars/'65 Dundreary Chino (chino).glb",
+   "alt": "models/chino.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-dundreary-cherry-bomb-chino": {
+   "file": "models/Muscle Cars/'65 Dundreary Chino (chino).glb",
+   "alt": "models/chino.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-dundreary-sal-s-chino": {
+   "file": "models/Muscle Cars/'65 Dundreary Chino (chino).glb",
+   "alt": "models/chino.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-imponte-blazin-phoenix": {
+   "file": "models/Muscle Cars/'77 Imponte Phoenix (phoenix).glb",
+   "alt": "models/phoenix.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-imponte-bloodbath-phoenix": {
+   "file": "models/Muscle Cars/'77 Imponte Phoenix (phoenix).glb",
+   "alt": "models/phoenix.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-imponte-soaring-phoenix": {
+   "file": "models/Muscle Cars/'77 Imponte Phoenix (phoenix).glb",
+   "alt": "models/phoenix.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-invetero-enforcer-coquette": {
+   "file": "models/Muscle Cars/'64 Invetero Coquette (coquette2).glb",
+   "alt": "models/coquette2.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-invetero-oubliette-coquette": {
+   "file": "models/Muscle Cars/'64 Invetero Coquette (coquette2).glb",
+   "alt": "models/coquette2.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-invetero-spiderweb-coquette": {
+   "file": "models/Muscle Cars/'64 Invetero Coquette (coquette2).glb",
+   "alt": "models/coquette2.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-invetero-vice-vinyl-coquette": {
+   "file": "models/Muscle Cars/'64 Invetero Coquette (coquette2).glb",
+   "alt": "models/coquette2.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-vapid-anarchist-dominator": {
+   "file": "models/Muscle Cars/Vapid Dominator (dominator).glb",
+   "alt": "models/dominator.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-vapid-citrus-ganado": {
+   "file": "models/Muscle Cars/'70 Vapid Ganado (ganado).glb",
+   "alt": "models/ganado.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-vapid-darkling-dominator": {
+   "file": "models/Muscle Cars/Vapid Dominator (dominator).glb",
+   "alt": "models/dominator.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-vapid-firebug-dominator": {
+   "file": "models/Muscle Cars/Vapid Dominator (dominator).glb",
+   "alt": "models/dominator.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-vapid-grady-s-slamvan": {
+   "file": "models/Muscle Cars/'56 Vapid Slamvan (slamvan).glb",
+   "alt": "models/slamvan.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-vapid-kinetic-dominator": {
+   "file": "models/Muscle Cars/Vapid Dominator (dominator).glb",
+   "alt": "models/dominator.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-vapid-murica-dominator": {
+   "file": "models/Muscle Cars/Vapid Dominator (dominator).glb",
+   "alt": "models/dominator.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-vapid-rocket-slamvan": {
+   "file": "models/Muscle Cars/'56 Vapid Slamvan (slamvan).glb",
+   "alt": "models/slamvan.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-vapid-smush-ganado": {
+   "file": "models/Muscle Cars/'70 Vapid Ganado (ganado).glb",
+   "alt": "models/ganado.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-bf-beer-buggy-bandito": {
+   "file": "models/Off-Road Vehicles/'77 BF Bandito (bandito).glb",
+   "alt": "models/bandito.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-bf-blood-moon-bandito": {
+   "file": "models/Off-Road Vehicles/'77 BF Bandito (bandito).glb",
+   "alt": "models/bandito.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-bf-muckspreader-bandito": {
+   "file": "models/Off-Road Vehicles/'77 BF Bandito (bandito).glb",
+   "alt": "models/bandito.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-bf-sludge-wraith-injection": {
+   "file": "models/Off-Road Vehicles/'73 BF Injection (bfinjection4).glb",
+   "alt": "models/bfinjection4.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-mer-can-love-buggy-outlaw": {
+   "file": "models/Off-Road Vehicles/Mer-Can Outlaw (outlaw).glb",
+   "alt": "models/outlaw.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-vapid-beer-monster-marshall": {
+   "file": "models/Off-Road Vehicles/Vapid Marshall (marshall).glb",
+   "alt": "models/marshall.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-vapid-driveshaft-marshall": {
+   "file": "models/Off-Road Vehicles/Vapid Marshall (marshall).glb",
+   "alt": "models/marshall.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-vapid-venomous-marshall": {
+   "file": "models/Off-Road Vehicles/Vapid Marshall (marshall).glb",
+   "alt": "models/marshall.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-bravado-alpha-bison": {
+   "file": "models/Pickups/Bravado Bison (bison).glb",
+   "alt": "models/bison.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-bravado-gator-shack-bison": {
+   "file": "models/Pickups/Bravado Bison (bison).glb",
+   "alt": "models/bison.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-declasse-blue-silk-walton": {
+   "file": "models/Demolition Derby/Gravekeeper Walton (walton).glb",
+   "alt": "models/walton.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-declasse-flower-powered-rancher": {
+   "file": "models/Pickups/'86 Declasse Rancher (rancher).glb",
+   "alt": "models/rancher.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-declasse-fruit-outlet-walton": {
+   "file": "models/Demolition Derby/Gravekeeper Walton (walton).glb",
+   "alt": "models/walton.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-declasse-gravekeeper-walton": {
+   "file": "models/Demolition Derby/Gravekeeper Walton (walton).glb",
+   "alt": "models/walton.glb",
+   "status": "in-pack"
+  },
+  "standout-declasse-mud-crasher-rancher": {
+   "file": "models/Pickups/'86 Declasse Rancher (rancher).glb",
+   "alt": "models/rancher.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-declasse-red-apple-orchard-rancher": {
+   "file": "models/Pickups/'86 Declasse Rancher (rancher).glb",
+   "alt": "models/rancher.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-declasse-tap-tap-walton": {
+   "file": "models/Demolition Derby/Gravekeeper Walton (walton).glb",
+   "alt": "models/walton.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-karin-bret-s-rebel": {
+   "file": "models/Pickups/'84 Karin Rebel (rebel).glb",
+   "alt": "models/rebel.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-karin-busted-cheater-rebel": {
+   "file": "models/Pickups/'84 Karin Rebel (rebel).glb",
+   "alt": "models/rebel.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-karin-cheshire-rebel": {
+   "file": "models/Pickups/'84 Karin Rebel (rebel).glb",
+   "alt": "models/rebel.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-karin-trash-rebel": {
+   "file": "models/Pickups/'84 Karin Rebel (rebel).glb",
+   "alt": "models/rebel.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-vapid-finns-reclaimer": {
+   "file": "models/Pickups/Vapid Reclaimer (reclaimer).glb",
+   "alt": "models/reclaimer.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-benefactor-fatstaks-dubsta": {
+   "file": "models/SUVs/Benefactor Dubsta (dubsta).glb",
+   "alt": "models/dubsta.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-benefactor-freddie-s-dubsta": {
+   "file": "models/SUVs/Benefactor Dubsta (dubsta).glb",
+   "alt": "models/dubsta.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-benefactor-gilded-dubsta": {
+   "file": "models/SUVs/Benefactor Dubsta (dubsta).glb",
+   "alt": "models/dubsta.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-benefactor-red-queen-dubsta": {
+   "file": "models/SUVs/Benefactor Dubsta (dubsta).glb",
+   "alt": "models/dubsta.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-bravado-allegiance-dorado": {
+   "file": "models/SUVs/Bravado Dorado (dorado).glb",
+   "alt": "models/dorado.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-buckingham-diamond-jubilee": {
+   "file": "models/SUVs/Buckingham Jubilee (jubilee).glb",
+   "alt": "models/jubilee.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-buckingham-princess-jubilee": {
+   "file": "models/SUVs/Buckingham Jubilee (jubilee).glb",
+   "alt": "models/jubilee.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-canis-black-moth-kamacho": {
+   "file": "models/SUVs/Canis Kamacho (kamacho).glb",
+   "alt": "models/kamacho.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-canis-gunrunner-kamacho": {
+   "file": "models/SUVs/Canis Kamacho (kamacho).glb",
+   "alt": "models/kamacho.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-canis-nancy-s-crawler": {
+   "file": "models/SUVs/'82 Canis Crawler (crawler).glb",
+   "alt": "models/crawler.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-gallivanter-pink-sunset-baller": {
+   "file": "models/SUVs/Gallivanter Baller (baller2).glb",
+   "alt": "models/baller2.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-pegassi-charred-toros": {
+   "file": "models/SUVs/Pegassi Toros (toros).glb",
+   "alt": "models/toros.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-pegassi-lustrous-toros": {
+   "file": "models/SUVs/Pegassi Toros (toros).glb",
+   "alt": "models/toros.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-pfister-pink-licorice-astron": {
+   "file": "models/SUVs/Pfister Astron (astron).glb",
+   "alt": "models/astron.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-albany-sunrise-emperor": {
+   "file": "models/Sedans/'85 Albany Emperor (emperor).glb",
+   "alt": "models/emperor.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-declasse-ghosts-exposed-parkland": {
+   "file": "models/Sedans/'71 Declasse Parkland (parkland).glb",
+   "alt": "models/parkland.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-ocelot-bloodless-jugular": {
+   "file": "models/Sedans/Ocelot Jugular (jugular).glb",
+   "alt": "models/jugular.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-schyster-flower-child-woodland": {
+   "file": "models/Fine Art/Flower Child Woodland (woodland).glb",
+   "alt": "models/woodland.glb",
+   "status": "in-pack"
+  },
+  "standout-sirius-holdout-sungrazer": {
+   "file": "models/Sedans/'61 Sirius Sungrazer (sungrazer).glb",
+   "alt": "models/sungrazer.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-sirius-springtime-sungrazer": {
+   "file": "models/Sedans/'61 Sirius Sungrazer (sungrazer).glb",
+   "alt": "models/sungrazer.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-vapid-peppermint-stanier": {
+   "file": "models/Sedans/'98 Vapid Stanier (stanier).glb",
+   "alt": "models/stanier.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-willard-getaway-grouse": {
+   "file": "models/Sedans/'92 Willard Grouse (grouse).glb",
+   "alt": "models/grouse.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-willard-thirsty-grouse": {
+   "file": "models/Sedans/'92 Willard Grouse (grouse).glb",
+   "alt": "models/grouse.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-bravado-driveshaft-banshee": {
+   "file": "models/Sports Cars/Bravado Banshee (banshee).glb",
+   "alt": "models/banshee.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-emperor-moses-sultan": {
+   "file": "models/Sports Cars/Emperor Sultan (sultan).glb",
+   "alt": "models/sultan.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-pfister-bubblegum-growler": {
+   "file": "models/Sports Cars/Pfister Growler (growler).glb",
+   "alt": "models/growler.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-pfister-class-act-comet": {
+   "file": "models/Sports Cars/'88 Pfister Comet (cometretro).glb",
+   "alt": "models/cometretro.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-pfister-gentrifier-comet": {
+   "file": "models/Sports Cars/'88 Pfister Comet (cometretro).glb",
+   "alt": "models/cometretro.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-pfister-hornet-growler": {
+   "file": "models/Sports Cars/Pfister Growler (growler).glb",
+   "alt": "models/growler.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-pfister-vanessa-s-growler": {
+   "file": "models/Sports Cars/Pfister Growler (growler).glb",
+   "alt": "models/growler.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-granforma-tsunami-zorrusso": {
+   "file": "models/Street Racer/Tsunami Zorrusso (zorrusso).glb",
+   "alt": "models/zorrusso.glb",
+   "status": "in-pack"
+  },
+  "standout-grotti-dolce-vita-rsx": {
+   "file": "models/Supercars/Grotti Itali RSX (italirsx).glb",
+   "alt": "models/italirsx.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-grotti-status-rsx": {
+   "file": "models/Supercars/Grotti Itali RSX (italirsx).glb",
+   "alt": "models/italirsx.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-pegassi-dante-s-vitello": {
+   "file": "models/Girlypop/Lipgloss Vitello (vitello).glb",
+   "alt": "models/vitello.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-pegassi-gold-rope-infernus": {
+   "file": "models/Supercars/'96 Pegassi Infernus (infernus2).glb",
+   "alt": "models/infernus2.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-pegassi-gold-rush-tempesta": {
+   "file": "models/Supercars/Pegassi Tempesta (tempesta).glb",
+   "alt": "models/tempesta.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-pegassi-lipgloss-vitello": {
+   "file": "models/Girlypop/Lipgloss Vitello (vitello).glb",
+   "alt": "models/vitello.glb",
+   "status": "in-pack"
+  },
+  "standout-pegassi-mojito-tempesta": {
+   "file": "models/Supercars/Pegassi Tempesta (tempesta).glb",
+   "alt": "models/tempesta.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-pegassi-raul-s-tempesta": {
+   "file": "models/Supercars/Pegassi Tempesta (tempesta).glb",
+   "alt": "models/tempesta.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-pegassi-splattered-vitello": {
+   "file": "models/Girlypop/Lipgloss Vitello (vitello).glb",
+   "alt": "models/vitello.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-piccia-big-cat-furia": {
+   "file": "models/Supercars/Piccia Furia (furia).glb",
+   "alt": "models/furia.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-piccia-dragon-gate-furia": {
+   "file": "models/Supercars/Piccia Furia (furia).glb",
+   "alt": "models/furia.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-progen-black-widow-emerus": {
+   "file": "models/Supercars/Progen Emerus (emerus).glb",
+   "alt": "models/emerus.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-progen-honeycomb-emerus": {
+   "file": "models/Supercars/Progen Emerus (emerus).glb",
+   "alt": "models/emerus.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-progen-purple-drank-emerus": {
+   "file": "models/Supercars/Progen Emerus (emerus).glb",
+   "alt": "models/emerus.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-progen-royal-ruby-emerus": {
+   "file": "models/Supercars/Progen Emerus (emerus).glb",
+   "alt": "models/emerus.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-progen-seaspray-emerus": {
+   "file": "models/Supercars/Progen Emerus (emerus).glb",
+   "alt": "models/emerus.glb",
+   "status": "base-model-fallback"
+  },
+  "standout-truffade-andrew-node-s-thrax": {
+   "file": "models/Supercars/Truffade Thrax (thrax).glb",
+   "alt": "models/thrax.glb",
+   "status": "base-model-fallback"
+  }
+ }
+}

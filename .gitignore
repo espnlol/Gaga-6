@@ -1,0 +1,5 @@
+# LeonidaPedia models are extracted game assets: download them yourself, never commit them
+mod-selector/models/**/*.glb
+mod-selector/models/**/*.gltf
+.playwright-mcp/
+__pycache__/

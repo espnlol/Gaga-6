@@ -1,0 +1,1704 @@
+{
+ "_about": "Standout registration flags (Register: Yes/No and fee) as recorded in the Leonida Field Notes guide, which took them from GTABase vehicle pages (checked 13 Dec 2026). Used only to mark registration as confirmed for standouts.",
+ "source": "gtabase-vehicles",
+ "items": [
+  {
+   "name": "Buckingham Black Dragon Maverick",
+   "set": "Leonida Man",
+   "register": null,
+   "register_fee": null
+  },
+  {
+   "name": "Declasse Beer Nuts Yosemite",
+   "set": "Leonida Man",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Declasse Flamingo Bobcat",
+   "set": "Leonida Man",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Declasse Ghosts Exposed Parkland",
+   "set": "Leonida Man",
+   "register": "Yes",
+   "register_fee": 10500
+  },
+  {
+   "name": "Declasse Truther Burrito",
+   "set": "Leonida Man",
+   "register": "Yes",
+   "register_fee": 2400
+  },
+  {
+   "name": "Dinka DIY Chavos",
+   "set": "Leonida Man",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Donk Verus (Leonida Man)",
+   "set": "Leonida Man",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Karin Busted Cheater Rebel",
+   "set": "Leonida Man",
+   "register": "Yes",
+   "register_fee": 6750
+  },
+  {
+   "name": "Karin Monster Futo",
+   "set": "Leonida Man",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Lapwing Black Dragon Mallard",
+   "set": "Leonida Man",
+   "register": null,
+   "register_fee": null
+  },
+  {
+   "name": "Maibatsu AudaCity Sanchez",
+   "set": "Leonida Man",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Maibatsu Berserker Sanchez",
+   "set": "Leonida Man",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Maibatsu Celebration Caddy",
+   "set": "Leonida Man",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Maibatsu Cellerica Caddy",
+   "set": "Leonida Man",
+   "register": "No",
+   "register_fee": null
+  },
+  {
+   "name": "Maibatsu Donk Boomazoom",
+   "set": "Leonida Man",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Maibatsu Donk Caddy",
+   "set": "Leonida Man",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Maibatsu Lowrider Boomazoom",
+   "set": "Leonida Man",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Maibatsu Lowrider Caddy",
+   "set": "Leonida Man",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Maibatsu MyWays Manchez",
+   "set": "Leonida Man",
+   "register": "Yes",
+   "register_fee": 2700
+  },
+  {
+   "name": "Maibatsu Partytime Caddy",
+   "set": "Leonida Man",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Maibatsu Punk Putter Caddy",
+   "set": "Leonida Man",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Maibatsu Speedy Boomazoom",
+   "set": "Leonida Man",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Maibatsu Yesteryear Boomazoom",
+   "set": "Leonida Man",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Nagasaki Rudolph Tao",
+   "set": "Leonida Man",
+   "register": "No",
+   "register_fee": null
+  },
+  {
+   "name": "Osprey Erotic Journey",
+   "set": "Leonida Man",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Piccia Big Cat Furia",
+   "set": "Leonida Man",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Seashark Westbound Azure",
+   "set": "Leonida Man",
+   "register": "No",
+   "register_fee": null
+  },
+  {
+   "name": "Vapid AudaCity Sandking",
+   "set": "Leonida Man",
+   "register": "Yes",
+   "register_fee": 4400
+  },
+  {
+   "name": "Vapid Finns Reclaimer",
+   "set": "Leonida Man",
+   "register": "Yes",
+   "register_fee": 7500
+  },
+  {
+   "name": "Willard Preacher's Moocher",
+   "set": "Leonida Man",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Übermacht Dogfight FCR",
+   "set": "Retro",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Bottcher Meteor Duster",
+   "set": "Retro",
+   "register": null,
+   "register_fee": null
+  },
+  {
+   "name": "Declasse Applesauce Bobcat",
+   "set": "Retro",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Declasse Endurance Mamba GT",
+   "set": "Retro",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Dundreary Beast Chino",
+   "set": "Retro",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Dundreary Sal's Chino",
+   "set": "Retro",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Invetero Raul's Coquette Classic",
+   "set": "Retro",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Invetero Oubliette Coquette",
+   "set": "Retro",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Invetero Spiderweb Coquette",
+   "set": "Retro",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Lapwing Kyle's Mallard",
+   "set": "Retro",
+   "register": null,
+   "register_fee": null
+  },
+  {
+   "name": "Lapwing Silver Bullet Mallard",
+   "set": "Retro",
+   "register": null,
+   "register_fee": null
+  },
+  {
+   "name": "Lapwing Stolen Valor 300-H",
+   "set": "Retro",
+   "register": null,
+   "register_fee": null
+  },
+  {
+   "name": "Pfister Class Act Comet",
+   "set": "Retro",
+   "register": "Yes",
+   "register_fee": 34250
+  },
+  {
+   "name": "Reynolds Revival Kit Car",
+   "set": "Retro",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Sirius Holdout Sungrazer",
+   "set": "Retro",
+   "register": "Yes",
+   "register_fee": 15500
+  },
+  {
+   "name": "Sirius Springtime Sungrazer",
+   "set": "Retro",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Vapid Grady's Slamvan",
+   "set": "Retro",
+   "register": "Yes",
+   "register_fee": 17500
+  },
+  {
+   "name": "Western Magma Cliffhanger",
+   "set": "Retro",
+   "register": "Yes",
+   "register_fee": 9400
+  },
+  {
+   "name": "Western Obsidian Sovereign",
+   "set": "Retro",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Western Peacock Sovereign",
+   "set": "Retro",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Benefactor Fatstaks Dubsta",
+   "set": "Ultra-Luxe",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Buckingham Atlantic Volatus",
+   "set": "Ultra-Luxe",
+   "register": null,
+   "register_fee": null
+  },
+  {
+   "name": "Buckingham Avalanche Supervolito",
+   "set": "Ultra-Luxe",
+   "register": "No",
+   "register_fee": null
+  },
+  {
+   "name": "Buckingham Cellerica Shamal",
+   "set": "Ultra-Luxe",
+   "register": null,
+   "register_fee": null
+  },
+  {
+   "name": "Buckingham Diamond Jubilee",
+   "set": "Ultra-Luxe",
+   "register": "Yes",
+   "register_fee": 34900
+  },
+  {
+   "name": "Buckingham Dragonfly Volatus",
+   "set": "Ultra-Luxe",
+   "register": null,
+   "register_fee": null
+  },
+  {
+   "name": "Calder Mosaic Dibnah",
+   "set": "Ultra-Luxe",
+   "register": "No",
+   "register_fee": null
+  },
+  {
+   "name": "Grotti Cheetah 1010",
+   "set": "Ultra-Luxe",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Grotti Dolce Vita RSX",
+   "set": "Ultra-Luxe",
+   "register": "Yes",
+   "register_fee": 40650
+  },
+  {
+   "name": "Grotti Preziosa Cheetah",
+   "set": "Ultra-Luxe",
+   "register": "Yes",
+   "register_fee": 32750
+  },
+  {
+   "name": "Pegassi Dante's Vitello",
+   "set": "Ultra-Luxe",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Pegassi Raul's Tempesta",
+   "set": "Ultra-Luxe",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Pfister Gentrifier Comet",
+   "set": "Ultra-Luxe",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Piccia Dragon Gate Furia",
+   "set": "Ultra-Luxe",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Progen Honeycomb Emerus",
+   "set": "Ultra-Luxe",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Progen Purple Drank Emerus",
+   "set": "Ultra-Luxe",
+   "register": "Yes",
+   "register_fee": 29900
+  },
+  {
+   "name": "Progen Royal Ruby Emerus",
+   "set": "Ultra-Luxe",
+   "register": "Yes",
+   "register_fee": 29900
+  },
+  {
+   "name": "Shitzu Typhoon Squalo",
+   "set": "Ultra-Luxe",
+   "register": "No",
+   "register_fee": null
+  },
+  {
+   "name": "Truffade Andrew Node's Thrax",
+   "set": "Ultra-Luxe",
+   "register": "Yes",
+   "register_fee": 70000
+  },
+  {
+   "name": "BF Blood Moon Bandito",
+   "set": "All-Terrain",
+   "register": "Yes",
+   "register_fee": 4750
+  },
+  {
+   "name": "BF Muckspreader Bandito",
+   "set": "All-Terrain",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "BF Sludge Wraith Injection",
+   "set": "All-Terrain",
+   "register": "Yes",
+   "register_fee": 4650
+  },
+  {
+   "name": "Canis Black Moth Kamacho",
+   "set": "All-Terrain",
+   "register": "Yes",
+   "register_fee": 6700
+  },
+  {
+   "name": "Canis Gunrunner Kamacho",
+   "set": "All-Terrain",
+   "register": "Yes",
+   "register_fee": 6700
+  },
+  {
+   "name": "Canis Nancy's Crawler",
+   "set": "All-Terrain",
+   "register": "Yes",
+   "register_fee": 2350
+  },
+  {
+   "name": "Declasse Mountain Yosemite",
+   "set": "All-Terrain",
+   "register": "Yes",
+   "register_fee": 6250
+  },
+  {
+   "name": "Karin Bret's Rebel",
+   "set": "All-Terrain",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Maibatsu Tactical Caddy",
+   "set": "All-Terrain",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Nagasaki Chrome Street Blazer",
+   "set": "All-Terrain",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Principe Thicc Esskey",
+   "set": "All-Terrain",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Vapid Cultivator Sandking",
+   "set": "All-Terrain",
+   "register": "Yes",
+   "register_fee": 6300
+  },
+  {
+   "name": "Vapid Smuggler Caracara",
+   "set": "All-Terrain",
+   "register": "Yes",
+   "register_fee": 5550
+  },
+  {
+   "name": "Vapid Survivor Riata",
+   "set": "All-Terrain",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Western Dirt Rocket Zombie Bobber",
+   "set": "All-Terrain",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Dinka Flipside Enduro",
+   "set": "All-Terrain",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Western Sandblasted Cliffhanger",
+   "set": "All-Terrain",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Bravado Acid Youga",
+   "set": "Fine Art",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Bravado Circles of Hell Youga",
+   "set": "Fine Art",
+   "register": "Yes",
+   "register_fee": 3200
+  },
+  {
+   "name": "Bravado Elven Queen Youga",
+   "set": "Fine Art",
+   "register": "Yes",
+   "register_fee": 3200
+  },
+  {
+   "name": "Bravado Interdimensional Youga",
+   "set": "Fine Art",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Bravado King of Swing Youga",
+   "set": "Fine Art",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Bravado Third Eye Youga",
+   "set": "Fine Art",
+   "register": "Yes",
+   "register_fee": 5400
+  },
+  {
+   "name": "Bravado Tropic Dawn Youga",
+   "set": "Fine Art",
+   "register": "Yes",
+   "register_fee": 3200
+  },
+  {
+   "name": "Calder Dot Matrix Dibnah",
+   "set": "Fine Art",
+   "register": "No",
+   "register_fee": null
+  },
+  {
+   "name": "Declasse Flower Powered Rancher",
+   "set": "Fine Art",
+   "register": "Yes",
+   "register_fee": 1400
+  },
+  {
+   "name": "Declasse Tap-Tap Walton",
+   "set": "Fine Art",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Declasse Trippin' Picador",
+   "set": "Fine Art",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Dinka Ahol Blista",
+   "set": "Fine Art",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Nagasaki Hung Carbon RS",
+   "set": "Fine Art",
+   "register": "Yes",
+   "register_fee": 2600
+  },
+  {
+   "name": "Pegassi Splattered Vitello",
+   "set": "Fine Art",
+   "register": "Yes",
+   "register_fee": 43750
+  },
+  {
+   "name": "Schyster Flower Child Woodland",
+   "set": "Fine Art",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Shitzu Street Art Squalo",
+   "set": "Fine Art",
+   "register": "No",
+   "register_fee": null
+  },
+  {
+   "name": "Übermacht Pop Art Cypher",
+   "set": "Fine Art",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Annis Chameleon Elegy",
+   "set": "Street Racer",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Annis Drifter Elegy",
+   "set": "Street Racer",
+   "register": "Yes",
+   "register_fee": 14250
+  },
+  {
+   "name": "Annis Pixel Elegy",
+   "set": "Street Racer",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Annis Venturas BLVD Elegy",
+   "set": "Street Racer",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Annis Yago's Elegy",
+   "set": "Street Racer",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Benefactor Lagoon Schafter",
+   "set": "Street Racer",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Benefactor Nightlight Schafter",
+   "set": "Street Racer",
+   "register": "Yes",
+   "register_fee": 3650
+  },
+  {
+   "name": "Declasse Twinstripe Vigero",
+   "set": "Street Racer",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Emperor Moses' Sultan",
+   "set": "Street Racer",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Granforma Tsunami Zorrusso",
+   "set": "Street Racer",
+   "register": "Yes",
+   "register_fee": 87400
+  },
+  {
+   "name": "Invetero Vice Vinyl Coquette",
+   "set": "Street Racer",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Ocelot Bloodless Jugular",
+   "set": "Street Racer",
+   "register": "Yes",
+   "register_fee": 28550
+  },
+  {
+   "name": "Pegassi Mojito Tempesta",
+   "set": "Street Racer",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Pfister Hornet Growler",
+   "set": "Street Racer",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Progen Black Widow Emerus",
+   "set": "Street Racer",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Vapid Kinetic Dominator",
+   "set": "Street Racer",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Übermacht Bareback Cypher",
+   "set": "Street Racer",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Albany Cotton Candy Devanity",
+   "set": "Girlypop",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Buckingham GILF Windsor",
+   "set": "Girlypop",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Buckingham Princess Jubilee",
+   "set": "Girlypop",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Calder Ocean Pearl CB69",
+   "set": "Girlypop",
+   "register": "No",
+   "register_fee": null
+  },
+  {
+   "name": "Declasse Beach Candy Bobcat",
+   "set": "Girlypop",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Dinka She's All That Blista",
+   "set": "Girlypop",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Lapwing Pussycat Mammatus",
+   "set": "Girlypop",
+   "register": null,
+   "register_fee": null
+  },
+  {
+   "name": "Maibatsu Party Girl Penumbra",
+   "set": "Girlypop",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Maibatsu Pink Champagne Caddy",
+   "set": "Girlypop",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Maibatsu Seashell Boomazoom",
+   "set": "Girlypop",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Nagasaki Azalea Street Blazer",
+   "set": "Girlypop",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Pegassi Lipgloss Vitello",
+   "set": "Girlypop",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Pfister Bubblegum Growler",
+   "set": "Girlypop",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Pfister Pink Licorice Astron",
+   "set": "Girlypop",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Pfister Vanessa's Growler",
+   "set": "Girlypop",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Übermacht Glitterbomb APOC",
+   "set": "Girlypop",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Ascot Queen Bee Paragon",
+   "set": "Blinged Up",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Benefactor Freddie's Dubsta",
+   "set": "Blinged Up",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Benefactor Gilded Dubsta",
+   "set": "Blinged Up",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Benefactor Red Queen Dubsta",
+   "set": "Blinged Up",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Buckingham Gold Scarab Windsor",
+   "set": "Blinged Up",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Calder Ambergris Torlan",
+   "set": "Blinged Up",
+   "register": "No",
+   "register_fee": null
+  },
+  {
+   "name": "Gallivanter Big Shot Baller-STD",
+   "set": "Blinged Up",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Gallivanter Pink Sunset Baller",
+   "set": "Blinged Up",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Maibatsu Glamor Caddy",
+   "set": "Blinged Up",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Maibatsu Nugget Boomazoom",
+   "set": "Blinged Up",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Pegassi Gold Rope Infernus",
+   "set": "Blinged Up",
+   "register": "Yes",
+   "register_fee": 34750
+  },
+  {
+   "name": "Pegassi Gold Rush Tempesta",
+   "set": "Blinged Up",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Pegassi Lustrous Toros",
+   "set": "Blinged Up",
+   "register": "Yes",
+   "register_fee": 29900
+  },
+  {
+   "name": "Pfister Buttermilk Comet Retro",
+   "set": "Blinged Up",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Übermacht Booty FCR 1000",
+   "set": "Blinged Up",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Bravado Bullion Gauntlet",
+   "set": "Ripped &amp; Shredded",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Bravado Devil's Rope Gauntlet",
+   "set": "Ripped &amp; Shredded",
+   "register": "Yes",
+   "register_fee": 8500
+  },
+  {
+   "name": "Bravado Revenant Gauntlet",
+   "set": "Ripped &amp; Shredded",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Classique Emancipator Stallion",
+   "set": "Ripped &amp; Shredded",
+   "register": "Yes",
+   "register_fee": 10650
+  },
+  {
+   "name": "Declasse Martha's Vamos",
+   "set": "Ripped &amp; Shredded",
+   "register": "Yes",
+   "register_fee": 1800
+  },
+  {
+   "name": "Dundreary Cherry Bomb Chino",
+   "set": "Ripped &amp; Shredded",
+   "register": "Yes",
+   "register_fee": 5300
+  },
+  {
+   "name": "Imponte Blazin' Phoenix",
+   "set": "Ripped &amp; Shredded",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Imponte Bloodbath Phoenix",
+   "set": "Ripped &amp; Shredded",
+   "register": "Yes",
+   "register_fee": 3550
+  },
+  {
+   "name": "Imponte Soaring Phoenix",
+   "set": "Ripped &amp; Shredded",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Sirius Axanthic Transgressor",
+   "set": "Ripped &amp; Shredded",
+   "register": "Yes",
+   "register_fee": 21500
+  },
+  {
+   "name": "Vapid Anarchist Dominator",
+   "set": "Ripped &amp; Shredded",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Vapid Citrus Ganado",
+   "set": "Ripped &amp; Shredded",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Vapid Firebug Dominator",
+   "set": "Ripped &amp; Shredded",
+   "register": "Yes",
+   "register_fee": 2950
+  },
+  {
+   "name": "BF Beer Buggy Bandito",
+   "set": "Patriot",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Bravado Allegiance Dorado",
+   "set": "Patriot",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "JoBuilt 1776 Phantom",
+   "set": "Patriot",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Maibatsu Sweet Land Caddy",
+   "set": "Patriot",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Rugger Henshaw Rhode",
+   "set": "Patriot",
+   "register": "No",
+   "register_fee": null
+  },
+  {
+   "name": "Schyster Born Free Deviant",
+   "set": "Patriot",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Seashark Revolutionary Azure",
+   "set": "Patriot",
+   "register": "No",
+   "register_fee": null
+  },
+  {
+   "name": "Shitzu Shining Sea Squalo",
+   "set": "Patriot",
+   "register": "No",
+   "register_fee": null
+  },
+  {
+   "name": "Vapid Beer Monster Marshall",
+   "set": "Patriot",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Vapid Old Glory Caracara",
+   "set": "Patriot",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Vapid Truth & Justice Caracara",
+   "set": "Patriot",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Maibatsu Independence Boomazoom",
+   "set": "Patriot",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Dinka Crushed Velvet Double-T",
+   "set": "Race Bikes",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Maibatsu Highwayman Sanchez",
+   "set": "Race Bikes",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Maibatsu Memorial Sanchez",
+   "set": "Race Bikes",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Maibatsu Pacific Manchez",
+   "set": "Race Bikes",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Maibatsu Pharaoh Sanchez",
+   "set": "Race Bikes",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Maibatsu Royal Sanchez",
+   "set": "Race Bikes",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Maibatsu Tropical Manchez",
+   "set": "Race Bikes",
+   "register": "Yes",
+   "register_fee": 800
+  },
+  {
+   "name": "Nagasaki KD's SFB 1000",
+   "set": "Race Bikes",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Nagasaki Smokescreen Carbon RS",
+   "set": "Race Bikes",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Principe Burnished Alvino",
+   "set": "Race Bikes",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Principe Emilio's Lectro",
+   "set": "Race Bikes",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Classique Rampant Stallion",
+   "set": "Hot Rods",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Declasse Broken Oak Bobcat",
+   "set": "Hot Rods",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Declasse Caliente Picador",
+   "set": "Hot Rods",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Imponte Turbo Ruiner",
+   "set": "Hot Rods",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Lapwing Blazing Mallard",
+   "set": "Hot Rods",
+   "register": null,
+   "register_fee": null
+  },
+  {
+   "name": "Vapid Brimstone Golfer",
+   "set": "Hot Rods",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Vapid Red Hot Hustler",
+   "set": "Hot Rods",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Vapid Rocket Slamvan",
+   "set": "Hot Rods",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Western Blood Fever Sovereign",
+   "set": "Hot Rods",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Western Oxygen Zombie Bobber",
+   "set": "Hot Rods",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Airgator Big Game Airboat",
+   "set": "Swamp Style",
+   "register": "No",
+   "register_fee": null
+  },
+  {
+   "name": "Airgator Dr Sheehan's Airboat",
+   "set": "Swamp Style",
+   "register": "No",
+   "register_fee": null
+  },
+  {
+   "name": "Airgator Kowaachobee Airboat",
+   "set": "Swamp Style",
+   "register": "No",
+   "register_fee": null
+  },
+  {
+   "name": "Airgator Naughty Boy Airboat",
+   "set": "Swamp Style",
+   "register": "No",
+   "register_fee": null
+  },
+  {
+   "name": "Airgator Will O' The Wisp Airboat",
+   "set": "Swamp Style",
+   "register": "No",
+   "register_fee": null
+  },
+  {
+   "name": "Bravado Gator Shack Bison",
+   "set": "Swamp Style",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Maibatsu Camo Caddy",
+   "set": "Swamp Style",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Maibatsu Spec Ops Boomazoom",
+   "set": "Swamp Style",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Maibatsu Swampy Sal's Caddy",
+   "set": "Swamp Style",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Nagasaki Bogskimmer Sea Sparrow",
+   "set": "Swamp Style",
+   "register": null,
+   "register_fee": null
+  },
+  {
+   "name": "Albany DriveShaft Devanity",
+   "set": "DriveShaft Famous",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Bravado DriveShaft Banshee",
+   "set": "DriveShaft Famous",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Bravado DriveShaft Gauntlet",
+   "set": "DriveShaft Famous",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Bravado DriveShaft Youga",
+   "set": "DriveShaft Famous",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Osprey DriveShaft Journey",
+   "set": "DriveShaft Famous",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Vapid DriveShaft Hustler",
+   "set": "DriveShaft Famous",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Vapid DriveShaft Marshall",
+   "set": "DriveShaft Famous",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Western DriveShaft Sovereign",
+   "set": "DriveShaft Famous",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Albany Booty Bang Cavalcade",
+   "set": "Clout Chaser",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Albany Narcos Cavalcade",
+   "set": "Clout Chaser",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Benefactor DWNPLY's Schutzen",
+   "set": "Clout Chaser",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Bravado Copperheads Gauntlet",
+   "set": "Clout Chaser",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Lapwing Booty Bang Nimbus",
+   "set": "Clout Chaser",
+   "register": null,
+   "register_fee": null
+  },
+  {
+   "name": "Lure Predator Rainbow Ripple L20S",
+   "set": "Clout Chaser",
+   "register": "No",
+   "register_fee": null
+  },
+  {
+   "name": "Maibatsu Jackals Sanchez",
+   "set": "Clout Chaser",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Vapid Jackals Caracara",
+   "set": "Clout Chaser",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Übermacht Burning Cypher",
+   "set": "Stock Car",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Declasse Battler Picador",
+   "set": "Stock Car",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Grotti Status RSX",
+   "set": "Stock Car",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Maibatsu Blue Drake Penumbra",
+   "set": "Stock Car",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Progen Seaspray Emerus",
+   "set": "Stock Car",
+   "register": "Yes",
+   "register_fee": 59900
+  },
+  {
+   "name": "Vapid Darkling Dominator",
+   "set": "Stock Car",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Vapid Murica Dominator",
+   "set": "Stock Car",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "LCC Final Chapter Avarus",
+   "set": "Chopper",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "LCC Hellraiser Avarus",
+   "set": "Chopper",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "LCC Midnight Sun Avarus",
+   "set": "Chopper",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "LCC Monarch Avarus",
+   "set": "Chopper",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Western Cultist Nightblade",
+   "set": "Chopper",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Western Emerald Zombie Bobber",
+   "set": "Chopper",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Western Searing Zombie Bobber",
+   "set": "Chopper",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Classique Apocalypse Stallion",
+   "set": "Demolition Derby",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Declasse Gravekeeper Walton",
+   "set": "Demolition Derby",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Karin Cheshire Rebel",
+   "set": "Demolition Derby",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Karin Trash Rebel",
+   "set": "Demolition Derby",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Willard Getaway Grouse",
+   "set": "Demolition Derby",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Willard Thirsty Grouse",
+   "set": "Demolition Derby",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Declasse Mud Crasher Rancher",
+   "set": "Mudder",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Maibatsu Sunset Sanchez",
+   "set": "Mudder",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Mer-Can Love Buggy Outlaw",
+   "set": "Mudder",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Nagasaki Tormentor Street Blazer",
+   "set": "Mudder",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Vapid Venomous Marshall",
+   "set": "Mudder",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Vapid Wyman's '67 Dominator Buggy",
+   "set": "Mudder",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Brute Cherry Popper Boxville",
+   "set": "Topper",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Declasse Cousin Carlo's Akane",
+   "set": "Topper",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Declasse Fruit Outlet Walton",
+   "set": "Topper",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Declasse Red Apple Orchard Rancher",
+   "set": "Topper",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Vapid Shrimp and Save Shifter",
+   "set": "Topper",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Vapid Smush! Ganado",
+   "set": "Topper",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Del Perro Candyman Scorcher",
+   "set": "Pedal Power",
+   "register": null,
+   "register_fee": null
+  },
+  {
+   "name": "Del Perro Glacier Erode",
+   "set": "Pedal Power",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Del Perro Midsummer Erode",
+   "set": "Pedal Power",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Tuff Immortal BMX",
+   "set": "Pedal Power",
+   "register": null,
+   "register_fee": null
+  },
+  {
+   "name": "Tuff Millionaire BMX",
+   "set": "Pedal Power",
+   "register": null,
+   "register_fee": null
+  },
+  {
+   "name": "Walter Ghost Cruiser",
+   "set": "Pedal Power",
+   "register": null,
+   "register_fee": null
+  },
+  {
+   "name": "Buckingham Bourbon Windsor",
+   "set": "Donks",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Declasse Blue Silk Walton",
+   "set": "Donks",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Declasse Pink Gin Tulip",
+   "set": "Donks",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Pegassi Charred Toros",
+   "set": "Donks",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Vapid Peppermint Stanier",
+   "set": "Donks",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Albany Cereza Manana",
+   "set": "Lowriders",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Albany Sunrise Emperor",
+   "set": "Lowriders",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Albany Teniente Manana",
+   "set": "Lowriders",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Albany Verdant Buccaneer",
+   "set": "Lowriders",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Declasse Seafoam Picador",
+   "set": "Lowriders",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Bravado Alpha Bison",
+   "set": "Law &amp; Order",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Buckingham Lacewing Maverick",
+   "set": "Law &amp; Order",
+   "register": "No",
+   "register_fee": null
+  },
+  {
+   "name": "Invetero Enforcer Coquette",
+   "set": "Law &amp; Order",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Lure Predator Cold Case L35P",
+   "set": "Law &amp; Order",
+   "register": "No",
+   "register_fee": null
+  },
+  {
+   "name": "Pegassi Valiant Tempesta",
+   "set": "Law &amp; Order",
+   "register": "No",
+   "register_fee": null
+  },
+  {
+   "name": "Albany Cuban Hermes",
+   "set": "Throwback",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Bravado Love Fist Youga",
+   "set": "Throwback",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Buckingham Love Fist Shamal",
+   "set": "Throwback",
+   "register": null,
+   "register_fee": null
+  },
+  {
+   "name": "Declasse Bugstars Burrito",
+   "set": "Throwback",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Western Malibu Zombie Bobber",
+   "set": "Throwback",
+   "register": "Yes",
+   "register_fee": null
+  },
+  {
+   "name": "Declasse Akane (Anime wrap)",
+   "set": "Not in a collection / reward 2",
+   "register": null,
+   "register_fee": null
+  },
+  {
+   "name": "Pegassi Vitello",
+   "set": "Not in a collection / reward 2",
+   "register": null,
+   "register_fee": null
+  }
+ ]
+}

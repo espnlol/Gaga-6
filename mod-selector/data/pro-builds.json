@@ -1,0 +1,48 @@
+{
+ "_about": "Pro Builds tab: Full Kits (whole-car style builds) and Wheel Kits (rims, tyres and suspension together). Full Kits come in tiers (Standard, Advanced, Elite); the dearer tier raises ratings more. Each Full Kit is sold only at its specialist shop (reported). Per-vehicle kit availability is not in the game data: a kit only shows for vehicles of its style.",
+ "notes": [
+  {"text": "Pre-modded standout vehicles: replacing their unique livery or signature parts can lose them permanently, so think before fitting a Full Kit.", "status": "reported", "sources": ["gtaboss"]},
+  {"text": "Example: Emperor Sultan with the Street Racing Build: Speed +0.2 (Standard), +0.7 (Advanced), +3.5 (Elite).", "status": "reported", "sources": ["gta6pocket"]},
+  {"text": "Full Kits can trade one stat for another, e.g. Off-Road Full Kits on a Western '72 Cliffhanger drop Road Handling by 0.2.", "status": "reported", "sources": ["gtaboss"]}
+ ],
+ "full_kits": [
+  {"id": "street-racing-build", "name": "Street Racing Build", "style": "Tuner / street racing", "tiers": ["Standard", "Advanced", "Elite"],
+   "price_range": [1955, 27695], "shops": ["vice-auto-customs"], "exclusive": true, "status": "reported", "sources": ["gta6pocket"]},
+  {"id": "luxury-build", "name": "Luxury Build", "style": "Luxury", "tiers": ["Standard", "Advanced", "Elite"],
+   "price_range": [2285, 28665], "shops": ["euroform-automotive"], "exclusive": true, "status": "reported", "sources": ["gta6pocket"]},
+  {"id": "muscle-build", "name": "Muscle Build", "style": "Muscle", "tiers": ["Standard", "Advanced", "Elite"],
+   "price_range": [3864, 20180], "shops": ["capri-classic"], "exclusive": true, "status": "reported", "sources": ["gta6pocket"]},
+  {"id": "donk-build", "name": "Donk Build", "style": "Donk", "tiers": ["Standard", "Advanced", "Elite"],
+   "price_range": [5637, 27315], "shops": ["rideout-customs"], "exclusive": true, "edition": "ultimate", "status": "reported", "sources": ["gta6pocket"]},
+  {"id": "off-road-build", "name": "Off-Road Build", "style": "Off-road (also dirt bikes)", "tiers": ["Standard", "Advanced", "Elite"],
+   "price_range": [2055, 23694], "shops": ["wasteland-off-road", "dirt-merchants"], "exclusive": true,
+   "shop_note": "Cars at Wasteland Off-Road; dirt bikes at Dirt Merchants ($2,055 listed there).", "status": "reported", "sources": ["gta6pocket"]},
+  {"id": "lowrider-build", "name": "Lowrider Build", "style": "Lowrider", "tiers": ["Standard", "Advanced", "Elite"],
+   "price_range": [8920, 21060], "shops": ["lowballers-customs"], "exclusive": true, "status": "reported", "sources": ["gta6pocket"]},
+  {"id": "retro-build", "name": "Retro Build", "style": "Retro", "tiers": ["Standard", "Advanced", "Elite"],
+   "price_range": [0, 6190], "shops": ["coastal-auto-care", "vice-auto-customs"], "exclusive": true,
+   "shop_note": "The Ultimate Edition's Ganado Retro Build is free (Chapter 1, Coastal Auto Care).", "status": "reported", "sources": ["gta6pocket", "outputlag", "gamertagmythras"]},
+  {"id": "hot-rod-kit", "name": "Hot rod Full Kit", "style": "Hot rod", "price_range": null, "shops": [], "exclusive": null,
+   "status": "not-confirmed", "note": "Stockyard Speedshop is the hot rod specialist, but no source lists a hot rod Full Kit or its price.", "sources": []},
+  {"id": "racing-kit", "name": "Racing Full Kit", "style": "Racing", "price_range": null, "shops": [], "exclusive": null,
+   "status": "not-confirmed", "note": "Whisler Motorsport is the racing specialist, but no source lists a racing Full Kit or its price.", "sources": []},
+  {"id": "bike-kits", "name": "Sports bike / chopper Full Kits", "style": "Motorcycles", "price_range": null, "shops": [], "exclusive": null,
+   "status": "not-confirmed", "note": "Two Wheel Fury and Ledford are the specialists; no Full Kit is listed for them.", "sources": []}
+ ],
+ "wheel_kits": [
+  {"id": "wk-street-racing", "name": "Street Racing Setup", "use": "All-round road grip (fits heavy trucks too)", "price_range": [2700, 3000],
+   "shops": ["euroform-automotive"], "status": "reported", "sources": ["gtaboss", "gta6pocket"]},
+  {"id": "wk-track-racing", "name": "Track Racing Setup", "use": "Most grip on asphalt; heavily cuts Off-Road Handling (-2.9 on a Pegassi Toros)", "price_range": [9000, 9000],
+   "shops": ["euroform-automotive"], "status": "reported", "sources": ["gtaboss", "gta6pocket"]},
+  {"id": "wk-drift", "name": "Drift Setup", "use": "Controlled slides at lower speed", "price_range": [5500, 5500],
+   "shops": [], "status": "not-confirmed", "note": "Price reported as $5,500 (one guide; another says $5,000). One guide points to Vice Auto Customs, not confirmed.", "sources": ["gta6pocket"]},
+  {"id": "wk-donk", "name": "Donk kits (Subtle, Intermediate, Full Donk)", "use": "Huge rims, car raised", "price_range": [2350, 5000],
+   "shops": [], "status": "not-confirmed", "note": "Shop not confirmed (Rideout Customs is the donk specialist).", "sources": ["gta6pocket"]},
+  {"id": "wk-drag", "name": "Levelled Drag Stance", "use": "Straight-line launches", "price_range": [3960, 4400],
+   "shops": [], "status": "not-confirmed", "sources": ["gta6pocket"]},
+  {"id": "wk-lowered", "name": "Lowered Suspension / Dropped Stance", "use": "Closer to the ground", "price_range": [540, 1250],
+   "shops": [], "status": "not-confirmed", "sources": ["gta6pocket"]},
+  {"id": "wk-raised", "name": "Raised Suspension / All-Terrain / Extreme Off-Road Lift", "use": "Off-road clearance", "price_range": [540, 6000],
+   "shops": [], "status": "not-confirmed", "sources": ["gta6pocket"]}
+ ]
+}

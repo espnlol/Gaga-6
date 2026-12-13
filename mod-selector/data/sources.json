@@ -1,0 +1,21 @@
+{
+ "_about": "Every source id used in the data files. kind: game-data = decoded from the game files; guide = a published guide; database = a community database. checked = when the claim was last checked.",
+ "sources": {
+  "lp-menu": {"title": "LeonidaPedia: Vehicles: menu catalog, handling and mods (menu_vehicles)", "site": "LeonidaPedia", "url": "https://leonidapedia.wiki/downloads/game-data#data-vehicles", "kind": "game-data", "checked": "2026-12-13", "note": "Game build 1.0.2.1, built 2026-12-04. Names, classes, descriptions and the menu's 0-10 ratings."},
+  "lp-handling": {"title": "LeonidaPedia: Vehicles pack (handling)", "site": "LeonidaPedia", "url": "https://leonidapedia.wiki/downloads/game-data#data-vehicles", "kind": "game-data", "checked": "2026-12-13", "note": "Mass, gears, gearbox top speed, torque; peak power is inferred by LeonidaPedia."},
+  "lp-shops": {"title": "LeonidaPedia: Shops, prices and shop catalogs", "site": "LeonidaPedia", "url": "https://leonidapedia.wiki/downloads/game-data#data-shops", "kind": "game-data", "checked": "2026-12-13", "note": "Vehicle list prices and the Mod Shop Modifications menu tree with option prices. The README says which physical shop uses which menu instance is not resolved."},
+  "lp-shop-list": {"title": "LeonidaPedia: Shops (11 mod shops, 3 motorcycle mod shops)", "site": "LeonidaPedia", "url": "https://www.leonidapedia.wiki/shops/", "kind": "game-data", "checked": "2026-12-13"},
+  "lp-models": {"title": "LeonidaPedia: 3D model library (GLB downloads)", "site": "LeonidaPedia", "url": "https://leonidapedia.wiki/downloads/3d-models", "kind": "game-data", "checked": "2026-12-13"},
+  "gtabase-vehicles": {"title": "GTA 6 vehicles database (Can be registered, registration fee)", "site": "GTABase", "url": "https://www.gtabase.com/gta-6/vehicles/", "kind": "database", "checked": "2026-12-13"},
+  "gtabase-register": {"title": "How to register a car in GTA 6", "site": "GTABase", "url": "https://www.gtabase.com/gta-6/articles/how-to-register-a-car-in-gta-6", "kind": "guide", "checked": "2026-12-13"},
+  "slashgear-register": {"title": "How to register a car in GTA 6: personal vehicles, Pay 'n' Spray and trackers", "site": "SlashGear", "url": "https://www.slashgear.com/2323394/how-to-register-car-gta-6/", "kind": "guide", "checked": "2026-12-13"},
+  "gta6pocket": {"title": "GTA 6 mod shops: every tuning option and what it costs", "site": "gta6pocket", "url": "https://gta6pocket.com/en/mod-shops/", "kind": "guide", "checked": "2026-12-13"},
+  "outputlag": {"title": "GTA 6 mod shops and car customization", "site": "OutputLag", "url": "https://outputlag.com/guides/gta-6-mod-shops-car-customization/", "kind": "guide", "checked": "2026-12-13"},
+  "gtaboss": {"title": "GTA 6 car customization guide", "site": "GTABoss", "url": "https://www.gtaboss.gg/gta-6/guides/gta-6-car-customization", "kind": "guide", "checked": "2026-12-13"},
+  "gamerant": {"title": "GTA 6 mod shop locations and how to upgrade vehicles", "site": "Game Rant", "url": "https://gamerant.com/gta-6-mod-shop-locations-how-to-upgrade-all-vehicles/", "kind": "guide", "checked": "2026-12-13"},
+  "gamertagmythras": {"title": "GTA 6 car customization: mod shops, underglow, costs", "site": "GamertagMythras", "url": "https://gamertagmythras.com/blog/gta-6/gta-6-car-customization-guide", "kind": "guide", "checked": "2026-12-13"},
+  "mmoexp": {"title": "GTA 6 vehicle upgrades guide (Ganado menu readings)", "site": "MMOExp", "url": "https://www.mmoexp.com/News/gta-6-vehicle-upgrades-guide-best-engine-transmission-turbo-nitrous-upgrades.html", "kind": "guide", "checked": "2026-12-13"},
+  "everygaragestat": {"title": "Vapid Speedo upgrade readings", "site": "everygaragestat", "url": "https://everygaragestat.com/vehicles/vapid-speedo", "kind": "database", "checked": "2026-12-13"},
+  "gameta": {"title": "Vapid Dominator: upgrade effects", "site": "gameta.gg", "url": "https://gameta.gg/gta6/vehicles/vapid-dominator/", "kind": "database", "checked": "2026-12-13", "note": "Cited for the general per-stage rule only; no data was copied from this site."}
+ }
+}

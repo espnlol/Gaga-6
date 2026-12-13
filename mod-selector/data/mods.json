@@ -1,0 +1,4588 @@
+{
+ "_about": "Write data/mods.json: the six mod-shop tabs, their categories and options.",
+ "availability_scopes": {
+  "every-shop": "Standard part: every mod shop sells the standard parts (general rule reported by OutputLag and GamertagMythras; not checked part by part).",
+  "motorcycle-shops": "One of the three motorcycle mod shops (game data): Two Wheel Fury Motorsports, Dirt Merchants, Ledford Motorcycle Workshop.",
+  "shops": "Named shop(s) from the cited source.",
+  "specialist": "The specialist shop for your vehicle (blue wrench on the map icon).",
+  "not-confirmed": "Shop not confirmed."
+ },
+ "statuses": {
+  "game-data": "Read from the game files (LeonidaPedia).",
+  "reported": "Reported by the cited guide(s); not in the game data.",
+  "incomplete": "Exists in the game menu, but names or prices are not available.",
+  "not-confirmed": "No reliable source."
+ },
+ "tabs": [
+  {
+   "id": "cosmetics",
+   "name": "Cosmetics",
+   "categories": [
+    {
+     "id": "respray",
+     "name": "Respray (Paint Type)",
+     "menu_path": "Cosmetics > Respray > Paint Type",
+     "applies_to": [
+      "car",
+      "motorcycle",
+      "atv"
+     ],
+     "kind": "standard",
+     "availability": {
+      "scope": "every-shop",
+      "status": "reported",
+      "sources": [
+       "outputlag",
+       "gamertagmythras"
+      ]
+     },
+     "options": [
+      {
+       "id": "stock",
+       "name": "Factory paint",
+       "price": 0,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "gloss",
+       "name": "Gloss",
+       "price": 300,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "smooth-gloss",
+       "name": "Smooth Gloss",
+       "price": 375,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "solid-matte",
+       "name": "Solid Matte",
+       "price": 450,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "solid-satin",
+       "name": "Solid Satin",
+       "price": 500,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "solid-metallic",
+       "name": "Solid Metallic",
+       "price": 725,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "premium-metallic",
+       "name": "Premium Metallic",
+       "price": 800,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "matte-metallic",
+       "name": "Matte Metallic",
+       "price": 850,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "satin-metallic",
+       "name": "Satin Metallic",
+       "price": 1000,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "pearlescent",
+       "name": "Pearlescent",
+       "price": 3700,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ],
+       "availability": {
+        "scope": "not-confirmed"
+       }
+      },
+      {
+       "id": "fine-flake-glitter",
+       "name": "Fine Flake Glitter",
+       "price": 4900,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ],
+       "availability": {
+        "scope": "shops",
+        "shops": [
+         "stockyard-speedshop"
+        ],
+        "exclusive": false,
+        "status": "reported",
+        "sources": [
+         "outputlag"
+        ],
+        "note": "One guide: Stockyard Speedshop sells fine glitter and fine glitter flip."
+       }
+      },
+      {
+       "id": "medium-flake-glitter",
+       "name": "Medium Flake Glitter",
+       "price": 5150,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ],
+       "availability": {
+        "scope": "not-confirmed",
+        "candidates": [
+         "rideout-customs"
+        ],
+        "note": "One guide says Rideout Customs \"should have\" medium/large flake glitter and glitter flip; not confirmed."
+       }
+      },
+      {
+       "id": "large-flake-glitter",
+       "name": "Large Flake Glitter",
+       "price": 5400,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ],
+       "availability": {
+        "scope": "not-confirmed",
+        "candidates": [
+         "rideout-customs"
+        ],
+        "note": "One guide says Rideout Customs \"should have\" medium/large flake glitter and glitter flip; not confirmed."
+       }
+      },
+      {
+       "id": "flip",
+       "name": "Flip",
+       "price": 4800,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ],
+       "availability": {
+        "scope": "not-confirmed",
+        "candidates": [
+         "rideout-customs"
+        ],
+        "note": "One guide says Rideout Customs \"should have\" medium/large flake glitter and glitter flip; not confirmed."
+       }
+      },
+      {
+       "id": "fine-flake-glitter-flip",
+       "name": "Fine Flake Glitter Flip",
+       "price": 5900,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ],
+       "availability": {
+        "scope": "shops",
+        "shops": [
+         "stockyard-speedshop"
+        ],
+        "exclusive": false,
+        "status": "reported",
+        "sources": [
+         "outputlag"
+        ],
+        "note": "One guide: Stockyard Speedshop sells fine glitter and fine glitter flip."
+       }
+      },
+      {
+       "id": "medium-flake-glitter-flip",
+       "name": "Medium Flake Glitter Flip",
+       "price": 6150,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ],
+       "availability": {
+        "scope": "not-confirmed",
+        "candidates": [
+         "rideout-customs"
+        ],
+        "note": "One guide says Rideout Customs \"should have\" medium/large flake glitter and glitter flip; not confirmed."
+       }
+      },
+      {
+       "id": "large-flake-glitter-flip",
+       "name": "Large Flake Glitter Flip",
+       "price": 6400,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ],
+       "availability": {
+        "scope": "not-confirmed",
+        "candidates": [
+         "rideout-customs"
+        ],
+        "note": "One guide says Rideout Customs \"should have\" medium/large flake glitter and glitter flip; not confirmed."
+       }
+      },
+      {
+       "id": "brushed-metal",
+       "name": "Brushed Metal",
+       "price": 6700,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ],
+       "availability": {
+        "scope": "not-confirmed"
+       }
+      },
+      {
+       "id": "chrome",
+       "name": "Chrome",
+       "price": 9900,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ],
+       "availability": {
+        "scope": "not-confirmed"
+       }
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ],
+     "note": "Prices are the menu's base prices in the game data; guides report per-car respray prices from free to $742, so the in-game price may differ. Colour groups: Gloss, Matte, Metallic, Chrome, Fade, Pattern, Full Body Paint, Bad Paint. Special finishes are at specialist shops."
+    },
+    {
+     "id": "restore-finish",
+     "name": "Restore Finish",
+     "menu_path": "Cosmetics > Restore Finish",
+     "applies_to": [
+      "car",
+      "motorcycle",
+      "atv"
+     ],
+     "kind": "standard",
+     "availability": {
+      "scope": "every-shop",
+      "status": "reported",
+      "sources": [
+       "outputlag",
+       "gamertagmythras"
+      ]
+     },
+     "options": [
+      {
+       "id": "no",
+       "name": "Keep current paint",
+       "price": 0,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "restore",
+       "name": "Restore original paint",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "reported",
+       "sources": [
+        "outputlag"
+       ],
+       "note": "Offered after a Pay 'n' Spray respray; restore after the first respray (reported)."
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ]
+    },
+    {
+     "id": "custom-livery",
+     "name": "Customizable Liveries",
+     "menu_path": "Cosmetics > Customizable Liveries",
+     "applies_to": [
+      "car",
+      "motorcycle",
+      "atv"
+     ],
+     "kind": "standard",
+     "availability": {
+      "scope": "shops",
+      "shops": [
+       "vice-vinyl"
+      ],
+      "exclusive": false,
+      "status": "reported",
+      "sources": [
+       "gta6pocket",
+       "outputlag"
+      ],
+      "note": "Vice Vinyl is the livery specialist with the widest range; which liveries other shops carry is not confirmed."
+     },
+     "options": [
+      {
+       "id": "none",
+       "name": "No livery",
+       "price": 0,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "twin-stripe",
+       "name": "Twin Stripe Livery (16-18 designs)",
+       "price": null,
+       "price_range": [
+        550,
+        1125
+       ],
+       "effect": null,
+       "status": "reported",
+       "sources": [
+        "gta6pocket"
+       ]
+      },
+      {
+       "id": "other",
+       "name": "Other customizable livery (varies by vehicle)",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "incomplete",
+       "sources": []
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ]
+    },
+    {
+     "id": "curated-livery",
+     "name": "Curated Liveries",
+     "menu_path": "Cosmetics > Curated Liveries",
+     "applies_to": [
+      "car",
+      "motorcycle",
+      "atv"
+     ],
+     "kind": "standard",
+     "availability": {
+      "scope": "shops",
+      "shops": [
+       "vice-vinyl"
+      ],
+      "exclusive": false,
+      "status": "reported",
+      "sources": [
+       "gta6pocket",
+       "outputlag"
+      ]
+     },
+     "options": [
+      {
+       "id": "none",
+       "name": "No livery",
+       "price": 0,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "curated-wrap",
+       "name": "Curated Wrap (24 options, camo and more)",
+       "price": null,
+       "price_range": [
+        2360,
+        2625
+       ],
+       "effect": null,
+       "status": "reported",
+       "sources": [
+        "gta6pocket"
+       ]
+      },
+      {
+       "id": "hand-painted",
+       "name": "Hand-painted livery",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "reported",
+       "sources": [
+        "outputlag",
+        "gamerant"
+       ],
+       "note": "Price not confirmed.",
+       "availability": {
+        "scope": "shops",
+        "shops": [
+         "one-eyed-willies"
+        ],
+        "exclusive": true,
+        "edition": "ultimate",
+        "status": "reported",
+        "sources": [
+         "outputlag",
+         "gamerant"
+        ]
+       }
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ]
+    },
+    {
+     "id": "remove-livery",
+     "name": "Remove Livery & Stickers",
+     "menu_path": "Cosmetics",
+     "applies_to": [
+      "car",
+      "motorcycle",
+      "atv"
+     ],
+     "kind": "standard",
+     "availability": {
+      "scope": "every-shop",
+      "status": "reported",
+      "sources": [
+       "outputlag",
+       "gamertagmythras"
+      ]
+     },
+     "options": [
+      {
+       "id": "no",
+       "name": "Keep",
+       "price": 0,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "remove",
+       "name": "Remove Livery & Stickers",
+       "price": 50,
+       "price_range": null,
+       "effect": null,
+       "status": "reported",
+       "sources": [
+        "gta6pocket"
+       ]
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ]
+    },
+    {
+     "id": "decals",
+     "name": "Decals",
+     "menu_path": "Cosmetics > Decals (Front Window, Rear Window, Rear Bumper)",
+     "applies_to": [
+      "car",
+      "atv"
+     ],
+     "kind": "standard",
+     "availability": {
+      "scope": "every-shop",
+      "status": "reported",
+      "sources": [
+       "outputlag",
+       "gamertagmythras"
+      ]
+     },
+     "options": [
+      {
+       "id": "none",
+       "name": "No Stickers",
+       "price": 0,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "fitted",
+       "name": "Sticker (choice varies)",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "incomplete",
+       "sources": []
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ],
+     "note": "One guide: Vice Auto Customs carries anime decals for certain cars."
+    },
+    {
+     "id": "plates",
+     "name": "Plates",
+     "menu_path": "Cosmetics > Plates > Plate Style",
+     "applies_to": [
+      "car",
+      "motorcycle",
+      "atv"
+     ],
+     "kind": "standard",
+     "availability": {
+      "scope": "every-shop",
+      "status": "reported",
+      "sources": [
+       "outputlag",
+       "gamertagmythras"
+      ]
+     },
+     "options": [
+      {
+       "id": "stock",
+       "name": "Stock plate",
+       "price": 0,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "plate-standard",
+       "name": "Standard plate",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "plate-conspiracy",
+       "name": "Conspiracy plate",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "plate-service",
+       "name": "Service plate",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "plate-school",
+       "name": "School plate",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "plate-interests",
+       "name": "Interests plate",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "plate-sport",
+       "name": "Sport plate",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "plate-wildlife",
+       "name": "Wildlife plate",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ],
+     "note": "Plate Mount is a separate menu entry. Individual plate prices are not named in the data."
+    },
+    {
+     "id": "underglow",
+     "name": "Underglow",
+     "menu_path": "Cosmetics > Underglow (Front, Side, Back)",
+     "applies_to": [
+      "car",
+      "atv"
+     ],
+     "kind": "special",
+     "availability": {
+      "scope": "shops",
+      "shops": [
+       "vice-auto-customs"
+      ],
+      "exclusive": false,
+      "status": "reported",
+      "sources": [
+       "outputlag"
+      ],
+      "note": "One guide: sold at Vice Auto Customs, locked until you win the Hit 'n' Run street races. Other guides disagree on underglow, so treat as unconfirmed elsewhere."
+     },
+     "options": [
+      {
+       "id": "none",
+       "name": "No Underglow",
+       "price": 0,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "front",
+       "name": "Front underglow",
+       "price": 250,
+       "price_range": null,
+       "effect": null,
+       "status": "reported",
+       "sources": [
+        "gta6pocket"
+       ]
+      },
+      {
+       "id": "sides",
+       "name": "Side underglow",
+       "price": 500,
+       "price_range": null,
+       "effect": null,
+       "status": "reported",
+       "sources": [
+        "gta6pocket"
+       ]
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bodywork",
+   "name": "Bodywork",
+   "categories": [
+    {
+     "id": "front-bumper",
+     "name": "Front Bumper",
+     "menu_path": "Bodywork > Front Bumper (Style, Canards, Splitters, Bull Bars, Skid Plate, Tow Hook)",
+     "applies_to": [
+      "car",
+      "atv"
+     ],
+     "kind": "standard",
+     "availability": {
+      "scope": "every-shop",
+      "status": "reported",
+      "sources": [
+       "outputlag",
+       "gamertagmythras"
+      ]
+     },
+     "options": [
+      {
+       "id": "stock",
+       "name": "Stock",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "fitted",
+       "name": "Aftermarket part",
+       "price": null,
+       "price_range": [
+        300,
+        515
+       ],
+       "effect": null,
+       "status": "reported",
+       "sources": [
+        "gta6pocket"
+       ],
+       "note": "Part names, count and prices vary by vehicle; the game data lists them per model without names."
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ]
+    },
+    {
+     "id": "rear-bumper",
+     "name": "Rear Bumper",
+     "menu_path": "Bodywork > Rear Bumper (Style, Canards, Diffuser)",
+     "applies_to": [
+      "car",
+      "atv"
+     ],
+     "kind": "standard",
+     "availability": {
+      "scope": "every-shop",
+      "status": "reported",
+      "sources": [
+       "outputlag",
+       "gamertagmythras"
+      ]
+     },
+     "options": [
+      {
+       "id": "stock",
+       "name": "Stock",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "fitted",
+       "name": "Aftermarket part",
+       "price": null,
+       "price_range": [
+        390,
+        470
+       ],
+       "effect": null,
+       "status": "reported",
+       "sources": [
+        "gta6pocket"
+       ],
+       "note": "Part names, count and prices vary by vehicle; the game data lists them per model without names."
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ]
+    },
+    {
+     "id": "hood",
+     "name": "Hood",
+     "menu_path": "Bodywork > Hood (Style, Hood Catches)",
+     "applies_to": [
+      "car",
+      "atv"
+     ],
+     "kind": "standard",
+     "availability": {
+      "scope": "every-shop",
+      "status": "reported",
+      "sources": [
+       "outputlag",
+       "gamertagmythras"
+      ]
+     },
+     "options": [
+      {
+       "id": "stock",
+       "name": "Stock",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "fitted",
+       "name": "Aftermarket part",
+       "price": null,
+       "price_range": [
+        300,
+        1925
+       ],
+       "effect": null,
+       "status": "reported",
+       "sources": [
+        "gta6pocket"
+       ],
+       "note": "Part names, count and prices vary by vehicle; the game data lists them per model without names."
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ]
+    },
+    {
+     "id": "spoiler",
+     "name": "Spoiler",
+     "menu_path": "Bodywork > Spoiler (Style, Lip)",
+     "applies_to": [
+      "car",
+      "atv"
+     ],
+     "kind": "standard",
+     "availability": {
+      "scope": "every-shop",
+      "status": "reported",
+      "sources": [
+       "outputlag",
+       "gamertagmythras"
+      ]
+     },
+     "options": [
+      {
+       "id": "stock",
+       "name": "Stock",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "fitted",
+       "name": "Aftermarket part",
+       "price": null,
+       "price_range": [
+        385,
+        815
+       ],
+       "effect": null,
+       "status": "reported",
+       "sources": [
+        "gta6pocket"
+       ],
+       "note": "Part names, count and prices vary by vehicle; the game data lists them per model without names."
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ]
+    },
+    {
+     "id": "side-skirts",
+     "name": "Side Skirts",
+     "menu_path": "Bodywork > Side Skirts (Style, Skirt Splitter)",
+     "applies_to": [
+      "car",
+      "atv"
+     ],
+     "kind": "standard",
+     "availability": {
+      "scope": "every-shop",
+      "status": "reported",
+      "sources": [
+       "outputlag",
+       "gamertagmythras"
+      ]
+     },
+     "options": [
+      {
+       "id": "stock",
+       "name": "Stock",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "fitted",
+       "name": "Aftermarket part",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "incomplete",
+       "sources": [
+        "lp-shops"
+       ],
+       "note": "Part names, count and prices vary by vehicle; the game data lists them per model without names."
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ]
+    },
+    {
+     "id": "exhaust",
+     "name": "Exhaust",
+     "menu_path": "Bodywork > Exhaust (Style, Emission Effects)",
+     "applies_to": [
+      "car",
+      "atv"
+     ],
+     "kind": "standard",
+     "availability": {
+      "scope": "every-shop",
+      "status": "reported",
+      "sources": [
+       "outputlag",
+       "gamertagmythras"
+      ]
+     },
+     "options": [
+      {
+       "id": "stock",
+       "name": "Stock",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "fitted",
+       "name": "Aftermarket part",
+       "price": null,
+       "price_range": [
+        330,
+        845
+       ],
+       "effect": null,
+       "status": "reported",
+       "sources": [
+        "gta6pocket"
+       ],
+       "note": "Part names, count and prices vary by vehicle; the game data lists them per model without names."
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ]
+    },
+    {
+     "id": "mirrors",
+     "name": "Mirrors",
+     "menu_path": "Bodywork > Mirrors (Style)",
+     "applies_to": [
+      "car",
+      "atv"
+     ],
+     "kind": "standard",
+     "availability": {
+      "scope": "every-shop",
+      "status": "reported",
+      "sources": [
+       "outputlag",
+       "gamertagmythras"
+      ]
+     },
+     "options": [
+      {
+       "id": "stock",
+       "name": "Stock",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "fitted",
+       "name": "Aftermarket part",
+       "price": null,
+       "price_range": [
+        105,
+        600
+       ],
+       "effect": null,
+       "status": "reported",
+       "sources": [
+        "gta6pocket"
+       ],
+       "note": "Part names, count and prices vary by vehicle; the game data lists them per model without names."
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ]
+    },
+    {
+     "id": "trim",
+     "name": "Trim",
+     "menu_path": "Bodywork > Trim",
+     "applies_to": [
+      "car",
+      "atv"
+     ],
+     "kind": "standard",
+     "availability": {
+      "scope": "every-shop",
+      "status": "reported",
+      "sources": [
+       "outputlag",
+       "gamertagmythras"
+      ]
+     },
+     "options": [
+      {
+       "id": "stock",
+       "name": "Stock",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "fitted",
+       "name": "Aftermarket part",
+       "price": null,
+       "price_range": [
+        105,
+        600
+       ],
+       "effect": null,
+       "status": "reported",
+       "sources": [
+        "gta6pocket"
+       ],
+       "note": "Part names, count and prices vary by vehicle; the game data lists them per model without names."
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ]
+    },
+    {
+     "id": "roof",
+     "name": "Roof",
+     "menu_path": "Bodywork > Roof (Style, Spoiler, Scoop, Roof Attachments, Accessories)",
+     "applies_to": [
+      "car",
+      "atv"
+     ],
+     "kind": "standard",
+     "availability": {
+      "scope": "every-shop",
+      "status": "reported",
+      "sources": [
+       "outputlag",
+       "gamertagmythras"
+      ]
+     },
+     "options": [
+      {
+       "id": "stock",
+       "name": "Stock",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "fitted",
+       "name": "Aftermarket part",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "incomplete",
+       "sources": [
+        "lp-shops"
+       ],
+       "note": "Part names, count and prices vary by vehicle; the game data lists them per model without names."
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ]
+    },
+    {
+     "id": "lights",
+     "name": "Lights",
+     "menu_path": "Bodywork > Lights (Headlights, Front Lights, Lightbars, Fog Lights, Roof Lights, Roof Rack Lights, Rear Bed Lights)",
+     "applies_to": [
+      "car",
+      "atv"
+     ],
+     "kind": "standard",
+     "availability": {
+      "scope": "every-shop",
+      "status": "reported",
+      "sources": [
+       "outputlag",
+       "gamertagmythras"
+      ]
+     },
+     "options": [
+      {
+       "id": "stock",
+       "name": "Stock",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "fitted",
+       "name": "Aftermarket part",
+       "price": null,
+       "price_range": [
+        190,
+        285
+       ],
+       "effect": null,
+       "status": "reported",
+       "sources": [
+        "gta6pocket"
+       ],
+       "note": "Part names, count and prices vary by vehicle; the game data lists them per model without names."
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ]
+    },
+    {
+     "id": "windows",
+     "name": "Windows",
+     "menu_path": "Bodywork > Windows (Window Tints, Windows)",
+     "applies_to": [
+      "car",
+      "atv"
+     ],
+     "kind": "standard",
+     "availability": {
+      "scope": "every-shop",
+      "status": "reported",
+      "sources": [
+       "outputlag",
+       "gamertagmythras"
+      ]
+     },
+     "options": [
+      {
+       "id": "stock",
+       "name": "Stock",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "fitted",
+       "name": "Aftermarket part",
+       "price": null,
+       "price_range": [
+        190,
+        285
+       ],
+       "effect": null,
+       "status": "reported",
+       "sources": [
+        "gta6pocket"
+       ],
+       "note": "Part names, count and prices vary by vehicle; the game data lists them per model without names."
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ]
+    },
+    {
+     "id": "rear-bed",
+     "name": "Rear Bed",
+     "menu_path": "Bodywork > Rear Bed (Style, Spare Wheel, Accessories)",
+     "applies_to": [
+      "car",
+      "atv"
+     ],
+     "kind": "standard",
+     "availability": {
+      "scope": "every-shop",
+      "status": "reported",
+      "sources": [
+       "outputlag",
+       "gamertagmythras"
+      ]
+     },
+     "options": [
+      {
+       "id": "stock",
+       "name": "Stock",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "fitted",
+       "name": "Aftermarket part",
+       "price": null,
+       "price_range": [
+        510,
+        1155
+       ],
+       "effect": null,
+       "status": "reported",
+       "sources": [
+        "gta6pocket"
+       ],
+       "note": "Part names, count and prices vary by vehicle; the game data lists them per model without names."
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ]
+    },
+    {
+     "id": "side-steps",
+     "name": "Side Steps",
+     "menu_path": "Bodywork > Side Steps",
+     "applies_to": [
+      "car",
+      "atv"
+     ],
+     "kind": "standard",
+     "availability": {
+      "scope": "every-shop",
+      "status": "reported",
+      "sources": [
+       "outputlag",
+       "gamertagmythras"
+      ]
+     },
+     "options": [
+      {
+       "id": "stock",
+       "name": "Stock",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "fitted",
+       "name": "Aftermarket part",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "incomplete",
+       "sources": [
+        "lp-shops"
+       ],
+       "note": "Part names, count and prices vary by vehicle; the game data lists them per model without names."
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ]
+    },
+    {
+     "id": "accessories",
+     "name": "Accessories",
+     "menu_path": "Bodywork > Accessories (Aerials, Spare Wheels, Dangles, Curb Feelers, Wheelie Bar, Drag Chute)",
+     "applies_to": [
+      "car",
+      "atv"
+     ],
+     "kind": "standard",
+     "availability": {
+      "scope": "every-shop",
+      "status": "reported",
+      "sources": [
+       "outputlag",
+       "gamertagmythras"
+      ]
+     },
+     "options": [
+      {
+       "id": "stock",
+       "name": "Stock",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "fitted",
+       "name": "Aftermarket part",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "incomplete",
+       "sources": [
+        "lp-shops"
+       ],
+       "note": "Part names, count and prices vary by vehicle; the game data lists them per model without names."
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ]
+    },
+    {
+     "id": "towing",
+     "name": "Towing (Winch, Tow hitch)",
+     "menu_path": "Bodywork > Towing",
+     "applies_to": [
+      "car",
+      "atv"
+     ],
+     "kind": "special",
+     "availability": {
+      "scope": "not-confirmed"
+     },
+     "options": [
+      {
+       "id": "stock",
+       "name": "None",
+       "price": 0,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "winch",
+       "name": "Winch",
+       "price": null,
+       "price_range": [
+        1615,
+        1795
+       ],
+       "effect": null,
+       "status": "reported",
+       "sources": [
+        "gta6pocket",
+        "gtaboss"
+       ],
+       "note": "Pickups, 4x4s and some SUVs. Needed to tow ATMs in ATM robberies."
+      },
+      {
+       "id": "hitch",
+       "name": "Ball Hitch / Tow Charm",
+       "price": null,
+       "price_range": [
+        135,
+        700
+       ],
+       "effect": null,
+       "status": "reported",
+       "sources": [
+        "gta6pocket"
+       ]
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ]
+    },
+    {
+     "id": "snorkel",
+     "name": "Snorkel",
+     "menu_path": "Bodywork > Snorkel",
+     "applies_to": [
+      "car",
+      "atv"
+     ],
+     "kind": "special",
+     "availability": {
+      "scope": "specialist",
+      "status": "reported",
+      "sources": [
+       "outputlag"
+      ],
+      "note": "Exclusive parts for a vehicle are at the shop whose map icon shows the blue wrench for it."
+     },
+     "options": [
+      {
+       "id": "stock",
+       "name": "None",
+       "price": 0,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "snorkel",
+       "name": "Snorkel",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "reported",
+       "sources": [
+        "gtaboss"
+       ],
+       "note": "Lets trucks drive through deep water. Price not confirmed."
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ]
+    },
+    {
+     "id": "bash-bars",
+     "name": "Front and rear bash bars",
+     "menu_path": "Bodywork > Front Bumper / Rear Bumper",
+     "applies_to": [
+      "car",
+      "atv"
+     ],
+     "kind": "special",
+     "availability": {
+      "scope": "shops",
+      "shops": [
+       "one-eyed-willies"
+      ],
+      "exclusive": false,
+      "edition": "ultimate",
+      "status": "reported",
+      "sources": [
+       "gtaboss"
+      ],
+      "note": "One guide; reinforced bumpers are also reported at a truck's own specialist shop."
+     },
+     "options": [
+      {
+       "id": "stock",
+       "name": "None",
+       "price": 0,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "bash",
+       "name": "Bash bars (front and rear)",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "reported",
+       "sources": [
+        "gtaboss"
+       ],
+       "note": "Sedans and SUVs. Price not confirmed."
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ]
+    },
+    {
+     "id": "bike-bull-bars",
+     "name": "Bull Bars",
+     "menu_path": "Bodywork > Bull Bars",
+     "applies_to": [
+      "motorcycle",
+      "atv"
+     ],
+     "kind": "standard",
+     "availability": {
+      "scope": "motorcycle-shops",
+      "status": "game-data",
+      "sources": [
+       "lp-shop-list",
+       "lp-shops"
+      ],
+      "note": "Bike menu entry. Motorcycles are modified at the three motorcycle mod shops."
+     },
+     "options": [
+      {
+       "id": "stock",
+       "name": "Stock",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "fitted",
+       "name": "Aftermarket part",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "incomplete",
+       "sources": [
+        "lp-shops"
+       ],
+       "note": "Part names, count and prices vary by vehicle; the game data lists them per model without names."
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ]
+    },
+    {
+     "id": "bike-forks",
+     "name": "Forks",
+     "menu_path": "Bodywork > Forks",
+     "applies_to": [
+      "motorcycle",
+      "atv"
+     ],
+     "kind": "standard",
+     "availability": {
+      "scope": "motorcycle-shops",
+      "status": "game-data",
+      "sources": [
+       "lp-shop-list",
+       "lp-shops"
+      ],
+      "note": "Bike menu entry. Motorcycles are modified at the three motorcycle mod shops."
+     },
+     "options": [
+      {
+       "id": "stock",
+       "name": "Stock",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "fitted",
+       "name": "Aftermarket part",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "incomplete",
+       "sources": [
+        "lp-shops"
+       ],
+       "note": "Part names, count and prices vary by vehicle; the game data lists them per model without names."
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ]
+    },
+    {
+     "id": "bike-front-fairing",
+     "name": "Front Fairing",
+     "menu_path": "Bodywork > Front Fairing",
+     "applies_to": [
+      "motorcycle",
+      "atv"
+     ],
+     "kind": "standard",
+     "availability": {
+      "scope": "motorcycle-shops",
+      "status": "game-data",
+      "sources": [
+       "lp-shop-list",
+       "lp-shops"
+      ],
+      "note": "Bike menu entry. Motorcycles are modified at the three motorcycle mod shops."
+     },
+     "options": [
+      {
+       "id": "stock",
+       "name": "Stock",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "fitted",
+       "name": "Aftermarket part",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "incomplete",
+       "sources": [
+        "lp-shops"
+       ],
+       "note": "Part names, count and prices vary by vehicle; the game data lists them per model without names."
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ]
+    },
+    {
+     "id": "bike-front-lights",
+     "name": "Front Lights",
+     "menu_path": "Bodywork > Front Lights",
+     "applies_to": [
+      "motorcycle",
+      "atv"
+     ],
+     "kind": "standard",
+     "availability": {
+      "scope": "motorcycle-shops",
+      "status": "game-data",
+      "sources": [
+       "lp-shop-list",
+       "lp-shops"
+      ],
+      "note": "Bike menu entry. Motorcycles are modified at the three motorcycle mod shops."
+     },
+     "options": [
+      {
+       "id": "stock",
+       "name": "Stock",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "fitted",
+       "name": "Aftermarket part",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "incomplete",
+       "sources": [
+        "lp-shops"
+       ],
+       "note": "Part names, count and prices vary by vehicle; the game data lists them per model without names."
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ]
+    },
+    {
+     "id": "bike-front-mudguards",
+     "name": "Front Mudguards",
+     "menu_path": "Bodywork > Front Mudguards",
+     "applies_to": [
+      "motorcycle",
+      "atv"
+     ],
+     "kind": "standard",
+     "availability": {
+      "scope": "motorcycle-shops",
+      "status": "game-data",
+      "sources": [
+       "lp-shop-list",
+       "lp-shops"
+      ],
+      "note": "Bike menu entry. Motorcycles are modified at the three motorcycle mod shops."
+     },
+     "options": [
+      {
+       "id": "stock",
+       "name": "Stock",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "fitted",
+       "name": "Aftermarket part",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "incomplete",
+       "sources": [
+        "lp-shops"
+       ],
+       "note": "Part names, count and prices vary by vehicle; the game data lists them per model without names."
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ]
+    },
+    {
+     "id": "bike-rear-mudguards",
+     "name": "Rear Mudguards",
+     "menu_path": "Bodywork > Rear Mudguards",
+     "applies_to": [
+      "motorcycle",
+      "atv"
+     ],
+     "kind": "standard",
+     "availability": {
+      "scope": "motorcycle-shops",
+      "status": "game-data",
+      "sources": [
+       "lp-shop-list",
+       "lp-shops"
+      ],
+      "note": "Bike menu entry. Motorcycles are modified at the three motorcycle mod shops."
+     },
+     "options": [
+      {
+       "id": "stock",
+       "name": "Stock",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "fitted",
+       "name": "Aftermarket part",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "incomplete",
+       "sources": [
+        "lp-shops"
+       ],
+       "note": "Part names, count and prices vary by vehicle; the game data lists them per model without names."
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ]
+    },
+    {
+     "id": "bike-gas-cap",
+     "name": "Gas Cap",
+     "menu_path": "Bodywork > Gas Cap",
+     "applies_to": [
+      "motorcycle",
+      "atv"
+     ],
+     "kind": "standard",
+     "availability": {
+      "scope": "motorcycle-shops",
+      "status": "game-data",
+      "sources": [
+       "lp-shop-list",
+       "lp-shops"
+      ],
+      "note": "Bike menu entry. Motorcycles are modified at the three motorcycle mod shops."
+     },
+     "options": [
+      {
+       "id": "stock",
+       "name": "Stock",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "fitted",
+       "name": "Aftermarket part",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "incomplete",
+       "sources": [
+        "lp-shops"
+       ],
+       "note": "Part names, count and prices vary by vehicle; the game data lists them per model without names."
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ]
+    },
+    {
+     "id": "bike-handguards",
+     "name": "Handguards",
+     "menu_path": "Bodywork > Handguards",
+     "applies_to": [
+      "motorcycle",
+      "atv"
+     ],
+     "kind": "standard",
+     "availability": {
+      "scope": "motorcycle-shops",
+      "status": "game-data",
+      "sources": [
+       "lp-shop-list",
+       "lp-shops"
+      ],
+      "note": "Bike menu entry. Motorcycles are modified at the three motorcycle mod shops."
+     },
+     "options": [
+      {
+       "id": "stock",
+       "name": "Stock",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "fitted",
+       "name": "Aftermarket part",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "incomplete",
+       "sources": [
+        "lp-shops"
+       ],
+       "note": "Part names, count and prices vary by vehicle; the game data lists them per model without names."
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ]
+    },
+    {
+     "id": "bike-handlebars",
+     "name": "Handlebars",
+     "menu_path": "Bodywork > Handlebars",
+     "applies_to": [
+      "motorcycle",
+      "atv"
+     ],
+     "kind": "standard",
+     "availability": {
+      "scope": "motorcycle-shops",
+      "status": "game-data",
+      "sources": [
+       "lp-shop-list",
+       "lp-shops"
+      ],
+      "note": "Bike menu entry. Motorcycles are modified at the three motorcycle mod shops."
+     },
+     "options": [
+      {
+       "id": "stock",
+       "name": "Stock",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "fitted",
+       "name": "Aftermarket part",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "incomplete",
+       "sources": [
+        "lp-shops"
+       ],
+       "note": "Part names, count and prices vary by vehicle; the game data lists them per model without names."
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ]
+    },
+    {
+     "id": "bike-headlights",
+     "name": "Headlights",
+     "menu_path": "Bodywork > Headlights",
+     "applies_to": [
+      "motorcycle",
+      "atv"
+     ],
+     "kind": "standard",
+     "availability": {
+      "scope": "motorcycle-shops",
+      "status": "game-data",
+      "sources": [
+       "lp-shop-list",
+       "lp-shops"
+      ],
+      "note": "Bike menu entry. Motorcycles are modified at the three motorcycle mod shops."
+     },
+     "options": [
+      {
+       "id": "stock",
+       "name": "Stock",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "fitted",
+       "name": "Aftermarket part",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "incomplete",
+       "sources": [
+        "lp-shops"
+       ],
+       "note": "Part names, count and prices vary by vehicle; the game data lists them per model without names."
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ]
+    },
+    {
+     "id": "bike-nerf-guards",
+     "name": "Nerf Guards",
+     "menu_path": "Bodywork > Nerf Guards",
+     "applies_to": [
+      "motorcycle",
+      "atv"
+     ],
+     "kind": "standard",
+     "availability": {
+      "scope": "motorcycle-shops",
+      "status": "game-data",
+      "sources": [
+       "lp-shop-list",
+       "lp-shops"
+      ],
+      "note": "Bike menu entry. Motorcycles are modified at the three motorcycle mod shops."
+     },
+     "options": [
+      {
+       "id": "stock",
+       "name": "Stock",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "fitted",
+       "name": "Aftermarket part",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "incomplete",
+       "sources": [
+        "lp-shops"
+       ],
+       "note": "Part names, count and prices vary by vehicle; the game data lists them per model without names."
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ]
+    },
+    {
+     "id": "bike-plate-position",
+     "name": "Plate Position",
+     "menu_path": "Bodywork > Plate Position",
+     "applies_to": [
+      "motorcycle",
+      "atv"
+     ],
+     "kind": "standard",
+     "availability": {
+      "scope": "motorcycle-shops",
+      "status": "game-data",
+      "sources": [
+       "lp-shop-list",
+       "lp-shops"
+      ],
+      "note": "Bike menu entry. Motorcycles are modified at the three motorcycle mod shops."
+     },
+     "options": [
+      {
+       "id": "stock",
+       "name": "Stock",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "fitted",
+       "name": "Aftermarket part",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "incomplete",
+       "sources": [
+        "lp-shops"
+       ],
+       "note": "Part names, count and prices vary by vehicle; the game data lists them per model without names."
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ]
+    },
+    {
+     "id": "bike-rear-accessories",
+     "name": "Rear Accessories",
+     "menu_path": "Bodywork > Rear Accessories",
+     "applies_to": [
+      "motorcycle",
+      "atv"
+     ],
+     "kind": "standard",
+     "availability": {
+      "scope": "motorcycle-shops",
+      "status": "game-data",
+      "sources": [
+       "lp-shop-list",
+       "lp-shops"
+      ],
+      "note": "Bike menu entry. Motorcycles are modified at the three motorcycle mod shops."
+     },
+     "options": [
+      {
+       "id": "stock",
+       "name": "Stock",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "fitted",
+       "name": "Aftermarket part",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "incomplete",
+       "sources": [
+        "lp-shops"
+       ],
+       "note": "Part names, count and prices vary by vehicle; the game data lists them per model without names."
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ]
+    },
+    {
+     "id": "bike-rear-fairing",
+     "name": "Rear Fairing",
+     "menu_path": "Bodywork > Rear Fairing",
+     "applies_to": [
+      "motorcycle",
+      "atv"
+     ],
+     "kind": "standard",
+     "availability": {
+      "scope": "motorcycle-shops",
+      "status": "game-data",
+      "sources": [
+       "lp-shop-list",
+       "lp-shops"
+      ],
+      "note": "Bike menu entry. Motorcycles are modified at the three motorcycle mod shops."
+     },
+     "options": [
+      {
+       "id": "stock",
+       "name": "Stock",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "fitted",
+       "name": "Aftermarket part",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "incomplete",
+       "sources": [
+        "lp-shops"
+       ],
+       "note": "Part names, count and prices vary by vehicle; the game data lists them per model without names."
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ]
+    },
+    {
+     "id": "bike-seats",
+     "name": "Seats",
+     "menu_path": "Bodywork > Seats",
+     "applies_to": [
+      "motorcycle",
+      "atv"
+     ],
+     "kind": "standard",
+     "availability": {
+      "scope": "motorcycle-shops",
+      "status": "game-data",
+      "sources": [
+       "lp-shop-list",
+       "lp-shops"
+      ],
+      "note": "Bike menu entry. Motorcycles are modified at the three motorcycle mod shops."
+     },
+     "options": [
+      {
+       "id": "stock",
+       "name": "Stock",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "fitted",
+       "name": "Aftermarket part",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "incomplete",
+       "sources": [
+        "lp-shops"
+       ],
+       "note": "Part names, count and prices vary by vehicle; the game data lists them per model without names."
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ]
+    },
+    {
+     "id": "bike-sissy-bar",
+     "name": "Sissy Bar",
+     "menu_path": "Bodywork > Sissy Bar",
+     "applies_to": [
+      "motorcycle",
+      "atv"
+     ],
+     "kind": "standard",
+     "availability": {
+      "scope": "motorcycle-shops",
+      "status": "game-data",
+      "sources": [
+       "lp-shop-list",
+       "lp-shops"
+      ],
+      "note": "Bike menu entry. Motorcycles are modified at the three motorcycle mod shops."
+     },
+     "options": [
+      {
+       "id": "stock",
+       "name": "Stock",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "fitted",
+       "name": "Aftermarket part",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "incomplete",
+       "sources": [
+        "lp-shops"
+       ],
+       "note": "Part names, count and prices vary by vehicle; the game data lists them per model without names."
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ]
+    },
+    {
+     "id": "bike-sump-guards",
+     "name": "Sump Guards",
+     "menu_path": "Bodywork > Sump Guards",
+     "applies_to": [
+      "motorcycle",
+      "atv"
+     ],
+     "kind": "standard",
+     "availability": {
+      "scope": "motorcycle-shops",
+      "status": "game-data",
+      "sources": [
+       "lp-shop-list",
+       "lp-shops"
+      ],
+      "note": "Bike menu entry. Motorcycles are modified at the three motorcycle mod shops."
+     },
+     "options": [
+      {
+       "id": "stock",
+       "name": "Stock",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "fitted",
+       "name": "Aftermarket part",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "incomplete",
+       "sources": [
+        "lp-shops"
+       ],
+       "note": "Part names, count and prices vary by vehicle; the game data lists them per model without names."
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ]
+    },
+    {
+     "id": "bike-taillight",
+     "name": "Taillight",
+     "menu_path": "Bodywork > Taillight",
+     "applies_to": [
+      "motorcycle",
+      "atv"
+     ],
+     "kind": "standard",
+     "availability": {
+      "scope": "motorcycle-shops",
+      "status": "game-data",
+      "sources": [
+       "lp-shop-list",
+       "lp-shops"
+      ],
+      "note": "Bike menu entry. Motorcycles are modified at the three motorcycle mod shops."
+     },
+     "options": [
+      {
+       "id": "stock",
+       "name": "Stock",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "fitted",
+       "name": "Aftermarket part",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "incomplete",
+       "sources": [
+        "lp-shops"
+       ],
+       "note": "Part names, count and prices vary by vehicle; the game data lists them per model without names."
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ]
+    },
+    {
+     "id": "bike-windshield",
+     "name": "Windshield",
+     "menu_path": "Bodywork > Windshield",
+     "applies_to": [
+      "motorcycle",
+      "atv"
+     ],
+     "kind": "standard",
+     "availability": {
+      "scope": "motorcycle-shops",
+      "status": "game-data",
+      "sources": [
+       "lp-shop-list",
+       "lp-shops"
+      ],
+      "note": "Bike menu entry. Motorcycles are modified at the three motorcycle mod shops."
+     },
+     "options": [
+      {
+       "id": "stock",
+       "name": "Stock",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "fitted",
+       "name": "Aftermarket part",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "incomplete",
+       "sources": [
+        "lp-shops"
+       ],
+       "note": "Part names, count and prices vary by vehicle; the game data lists them per model without names."
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ]
+    },
+    {
+     "id": "bike-engine-material",
+     "name": "Engine Material",
+     "menu_path": "Engine Material",
+     "applies_to": [
+      "motorcycle",
+      "atv"
+     ],
+     "kind": "standard",
+     "availability": {
+      "scope": "motorcycle-shops",
+      "status": "game-data",
+      "sources": [
+       "lp-shop-list",
+       "lp-shops"
+      ]
+     },
+     "options": [
+      {
+       "id": "stock",
+       "name": "Stock",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "fitted",
+       "name": "Aftermarket part",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "incomplete",
+       "sources": [
+        "lp-shops"
+       ],
+       "note": "Part names, count and prices vary by vehicle; the game data lists them per model without names."
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ]
+    },
+    {
+     "id": "bike-body-trim",
+     "name": "Body Trim",
+     "menu_path": "Body Trim",
+     "applies_to": [
+      "motorcycle",
+      "atv"
+     ],
+     "kind": "standard",
+     "availability": {
+      "scope": "motorcycle-shops",
+      "status": "game-data",
+      "sources": [
+       "lp-shop-list",
+       "lp-shops"
+      ]
+     },
+     "options": [
+      {
+       "id": "stock",
+       "name": "Stock",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "fitted",
+       "name": "Aftermarket part",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "incomplete",
+       "sources": [
+        "lp-shops"
+       ],
+       "note": "Part names, count and prices vary by vehicle; the game data lists them per model without names."
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ]
+    },
+    {
+     "id": "bike-windshield-tints",
+     "name": "Windshield Tints",
+     "menu_path": "Windshield Tints",
+     "applies_to": [
+      "motorcycle",
+      "atv"
+     ],
+     "kind": "standard",
+     "availability": {
+      "scope": "motorcycle-shops",
+      "status": "game-data",
+      "sources": [
+       "lp-shop-list",
+       "lp-shops"
+      ]
+     },
+     "options": [
+      {
+       "id": "stock",
+       "name": "Stock",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "fitted",
+       "name": "Aftermarket part",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "incomplete",
+       "sources": [
+        "lp-shops"
+       ],
+       "note": "Part names, count and prices vary by vehicle; the game data lists them per model without names."
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ]
+    },
+    {
+     "id": "bike-sprocket",
+     "name": "Sprocket",
+     "menu_path": "Sprocket",
+     "applies_to": [
+      "motorcycle",
+      "atv"
+     ],
+     "kind": "standard",
+     "availability": {
+      "scope": "motorcycle-shops",
+      "status": "game-data",
+      "sources": [
+       "lp-shop-list",
+       "lp-shops"
+      ]
+     },
+     "options": [
+      {
+       "id": "stock",
+       "name": "Stock",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "fitted",
+       "name": "Aftermarket part",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "incomplete",
+       "sources": [
+        "lp-shops"
+       ],
+       "note": "Part names, count and prices vary by vehicle; the game data lists them per model without names."
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ]
+    }
+   ],
+   "note": "Which bodywork parts exist depends on the vehicle. The game data lists them per model but mostly without names, so this tab records what you plan to fit."
+  },
+  {
+   "id": "performance",
+   "name": "Performance",
+   "categories": [
+    {
+     "id": "engine",
+     "name": "Full Engine",
+     "menu_path": "Performance > Full Engine",
+     "applies_to": [
+      "car",
+      "motorcycle",
+      "atv"
+     ],
+     "kind": "standard",
+     "availability": {
+      "scope": "every-shop",
+      "status": "reported",
+      "sources": [
+       "outputlag",
+       "gamertagmythras"
+      ]
+     },
+     "options": [
+      {
+       "id": "stock",
+       "name": "Stock Engine",
+       "price": 0,
+       "price_range": null,
+       "effect": {},
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "stage1",
+       "name": "Engine Upgrade Stage 1",
+       "price": 900,
+       "price_range": null,
+       "effect": {
+        "torque_add": [
+         40,
+         40
+        ],
+        "top_pct": [
+         4,
+         4
+        ]
+       },
+       "status": "reported",
+       "sources": [
+        "gta6pocket",
+        "mmoexp",
+        "gameta"
+       ]
+      },
+      {
+       "id": "stage2",
+       "name": "Engine Upgrade Stage 2",
+       "price": 1800,
+       "price_range": null,
+       "effect": {
+        "torque_add": [
+         80,
+         80
+        ],
+        "top_pct": [
+         8,
+         8
+        ]
+       },
+       "status": "reported",
+       "sources": [
+        "gta6pocket",
+        "mmoexp",
+        "gameta"
+       ]
+      },
+      {
+       "id": "stage3",
+       "name": "Engine Upgrade Stage 3",
+       "price": 3600,
+       "price_range": null,
+       "effect": {
+        "torque_add": [
+         120,
+         120
+        ],
+        "top_pct": [
+         12,
+         12
+        ]
+       },
+       "status": "reported",
+       "sources": [
+        "gta6pocket",
+        "gameta"
+       ]
+      },
+      {
+       "id": "stage4",
+       "name": "Engine Upgrade Stage 4",
+       "price": 7200,
+       "price_range": null,
+       "effect": {
+        "torque_add": [
+         160,
+         160
+        ],
+        "top_pct": [
+         16,
+         16
+        ]
+       },
+       "status": "reported",
+       "sources": [
+        "gta6pocket",
+        "gameta"
+       ]
+      }
+     ],
+     "sources": [
+      "lp-shops",
+      "gta6pocket",
+      "gameta"
+     ],
+     "note": "Effects: each stage adds 40 N·m peak torque and 4% top speed (reported for five vehicles, same rule on each). Not every vehicle offers all four stages (the Ganado lists Stage 1-2). Restoring the Stock Engine in \"Just a Scratch\" costs $100."
+    },
+    {
+     "id": "transmission",
+     "name": "Transmission",
+     "menu_path": "Performance > Transmission",
+     "applies_to": [
+      "car",
+      "motorcycle",
+      "atv"
+     ],
+     "kind": "standard",
+     "availability": {
+      "scope": "every-shop",
+      "status": "reported",
+      "sources": [
+       "outputlag",
+       "gamertagmythras"
+      ]
+     },
+     "options": [
+      {
+       "id": "stock",
+       "name": "Stock Transmission",
+       "price": 0,
+       "price_range": null,
+       "effect": {},
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "l1",
+       "name": "Transmission Upgrade Level 1",
+       "price": 600,
+       "price_range": null,
+       "effect": {
+        "shift_pct": [
+         -25,
+         -25
+        ]
+       },
+       "status": "reported",
+       "sources": [
+        "gta6pocket",
+        "mmoexp",
+        "gameta"
+       ]
+      },
+      {
+       "id": "l2",
+       "name": "Transmission Upgrade Level 2",
+       "price": 1500,
+       "price_range": null,
+       "effect": {
+        "shift_pct": [
+         -50,
+         -50
+        ],
+        "top_pct": [
+         2,
+         2
+        ]
+       },
+       "status": "reported",
+       "sources": [
+        "gta6pocket",
+        "mmoexp",
+        "gameta"
+       ]
+      },
+      {
+       "id": "l3",
+       "name": "Transmission Upgrade Level 3",
+       "price": 3700,
+       "price_range": null,
+       "effect": {
+        "shift_pct": [
+         -75,
+         -75
+        ],
+        "top_pct": [
+         4,
+         4
+        ]
+       },
+       "status": "reported",
+       "sources": [
+        "gta6pocket",
+        "gameta"
+       ]
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ],
+     "note": "Shift time -25/-50/-75%, top speed +0/+2/+4% (reported). One guide lists Level 1 at $540-600 and Level 2 at $1,350-1,500."
+    },
+    {
+     "id": "intakes",
+     "name": "Intakes",
+     "menu_path": "Performance > Intakes",
+     "applies_to": [
+      "car",
+      "motorcycle",
+      "atv"
+     ],
+     "kind": "standard",
+     "availability": {
+      "scope": "every-shop",
+      "status": "reported",
+      "sources": [
+       "outputlag",
+       "gamertagmythras"
+      ]
+     },
+     "options": [
+      {
+       "id": "stock",
+       "name": "Stock",
+       "price": 0,
+       "price_range": null,
+       "effect": {},
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "intake",
+       "name": "Intake / exposed air filter",
+       "price": null,
+       "price_range": [
+        630,
+        775
+       ],
+       "effect": {
+        "torque_add": [
+         15,
+         20
+        ]
+       },
+       "status": "reported",
+       "sources": [
+        "gameta",
+        "everygaragestat",
+        "gta6pocket"
+       ]
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ],
+     "note": "Conflict: one guide calls the exposed air filter looks-only; others report +15 to +20 N·m, and the Ganado's menu shows Speed +0.1 and Acceleration +0.1 for filters that change stats."
+    },
+    {
+     "id": "induction",
+     "name": "Induction (Turbo / Supercharger)",
+     "menu_path": "Performance > Induction",
+     "applies_to": [
+      "car",
+      "motorcycle",
+      "atv"
+     ],
+     "kind": "standard",
+     "availability": {
+      "scope": "every-shop",
+      "status": "reported",
+      "sources": [
+       "outputlag",
+       "gamertagmythras"
+      ]
+     },
+     "options": [
+      {
+       "id": "stock",
+       "name": "Naturally aspirated",
+       "price": 0,
+       "price_range": null,
+       "effect": {},
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "supercharger",
+       "name": "Supercharger",
+       "price": 4800,
+       "price_range": null,
+       "effect": {
+        "torque_pct": [
+         10,
+         35
+        ]
+       },
+       "status": "reported",
+       "sources": [
+        "gta6pocket",
+        "gameta"
+       ]
+      },
+      {
+       "id": "turbo",
+       "name": "Turbo",
+       "price": 5400,
+       "price_range": null,
+       "effect": {
+        "torque_pct": [
+         10,
+         35
+        ]
+       },
+       "status": "reported",
+       "sources": [
+        "gta6pocket",
+        "gameta"
+       ]
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ],
+     "note": "Pick one (reported). Induction parts are reported at +10%, +15% or +35% torque depending on the part; which name gets which value is not confirmed, so the estimate shows the whole range."
+    },
+    {
+     "id": "boost",
+     "name": "Boost",
+     "menu_path": "Performance > Boost",
+     "applies_to": [
+      "car",
+      "motorcycle",
+      "atv"
+     ],
+     "kind": "standard",
+     "availability": {
+      "scope": "every-shop",
+      "status": "reported",
+      "sources": [
+       "outputlag",
+       "gamertagmythras"
+      ]
+     },
+     "options": [
+      {
+       "id": "none",
+       "name": "None",
+       "price": 0,
+       "price_range": null,
+       "effect": {},
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "nitrous",
+       "name": "Nitrous Boost",
+       "price": 5000,
+       "price_range": null,
+       "effect": {
+        "temporary": true
+       },
+       "status": "reported",
+       "sources": [
+        "gta6pocket",
+        "gamertagmythras",
+        "mmoexp"
+       ],
+       "note": "One charge, about 3 seconds; fire with LS / L3. Raises the menu meters temporarily (+0.3 Speed and Acceleration on the Ganado); not added to the estimate."
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ]
+    },
+    {
+     "id": "brakes",
+     "name": "Brakes",
+     "menu_path": "Performance > Brakes (Brake Rotors, Calipers)",
+     "applies_to": [
+      "car",
+      "motorcycle",
+      "atv"
+     ],
+     "kind": "standard",
+     "availability": {
+      "scope": "every-shop",
+      "status": "reported",
+      "sources": [
+       "outputlag",
+       "gamertagmythras"
+      ]
+     },
+     "options": [
+      {
+       "id": "stock",
+       "name": "Stock",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "fitted",
+       "name": "Upgraded rotors / calipers",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "incomplete",
+       "sources": [
+        "lp-shops"
+       ],
+       "note": "Part names, count and prices vary by vehicle; the game data lists them per model without names."
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ],
+     "note": "Effect on the meters not confirmed. Calipers are cosmetic ($125-$1,075 with tyres, reported)."
+    },
+    {
+     "id": "steering",
+     "name": "Steering",
+     "menu_path": "Performance > Steering (Steering Speed, Steering Angle)",
+     "applies_to": [
+      "car",
+      "atv"
+     ],
+     "kind": "standard",
+     "availability": {
+      "scope": "every-shop",
+      "status": "reported",
+      "sources": [
+       "outputlag",
+       "gamertagmythras"
+      ]
+     },
+     "options": [
+      {
+       "id": "stock",
+       "name": "Stock",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "fitted",
+       "name": "Steering upgrade",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "incomplete",
+       "sources": [
+        "lp-shops"
+       ],
+       "note": "Part names, count and prices vary by vehicle; the game data lists them per model without names."
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ],
+     "note": "Effect not confirmed."
+    },
+    {
+     "id": "strut-brace",
+     "name": "Strut Brace",
+     "menu_path": "Performance > Strut Brace",
+     "applies_to": [
+      "car",
+      "atv"
+     ],
+     "kind": "standard",
+     "availability": {
+      "scope": "every-shop",
+      "status": "reported",
+      "sources": [
+       "outputlag",
+       "gamertagmythras"
+      ]
+     },
+     "options": [
+      {
+       "id": "stock",
+       "name": "Stock",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "fitted",
+       "name": "Strut brace",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "incomplete",
+       "sources": [
+        "lp-shops"
+       ],
+       "note": "Part names, count and prices vary by vehicle; the game data lists them per model without names."
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ],
+     "note": "Effect not confirmed."
+    }
+   ],
+   "note": "There is no Suspension entry in the game's Performance menu: ride height and suspension come with Wheel Kits (Pro Builds tab). Performance parts are reported at every mod shop. One guide says engine, transmission, turbo and nitrous cost the same on every car; another says engine prices differ between cars and bikes."
+  },
+  {
+   "id": "wheels",
+   "name": "Wheels",
+   "categories": [
+    {
+     "id": "rim-style",
+     "name": "Rim Style",
+     "menu_path": "Wheels > Rim Style",
+     "applies_to": [
+      "car",
+      "motorcycle",
+      "atv"
+     ],
+     "kind": "standard",
+     "availability": {
+      "scope": "every-shop",
+      "status": "reported",
+      "sources": [
+       "outputlag",
+       "gamertagmythras"
+      ]
+     },
+     "options": [
+      {
+       "id": "stock",
+       "name": "Stock rims",
+       "price": 0,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "rim-alloy",
+       "name": "Alloy rims",
+       "price": null,
+       "price_range": [
+        450,
+        1985
+       ],
+       "effect": null,
+       "status": "reported",
+       "sources": [
+        "lp-shops",
+        "gta6pocket"
+       ]
+      },
+      {
+       "id": "rim-disc",
+       "name": "Disc rims",
+       "price": null,
+       "price_range": [
+        450,
+        1985
+       ],
+       "effect": null,
+       "status": "reported",
+       "sources": [
+        "lp-shops",
+        "gta6pocket"
+       ]
+      },
+      {
+       "id": "rim-spoked",
+       "name": "Spoked rims",
+       "price": null,
+       "price_range": [
+        450,
+        1985
+       ],
+       "effect": null,
+       "status": "reported",
+       "sources": [
+        "lp-shops",
+        "gta6pocket"
+       ]
+      },
+      {
+       "id": "rim-multispoke",
+       "name": "Multispoke rims",
+       "price": null,
+       "price_range": [
+        450,
+        1985
+       ],
+       "effect": null,
+       "status": "reported",
+       "sources": [
+        "lp-shops",
+        "gta6pocket"
+       ]
+      },
+      {
+       "id": "rim-2-piece",
+       "name": "2 Piece rims",
+       "price": null,
+       "price_range": [
+        450,
+        1985
+       ],
+       "effect": null,
+       "status": "reported",
+       "sources": [
+        "lp-shops",
+        "gta6pocket"
+       ]
+      },
+      {
+       "id": "rim-forged",
+       "name": "Forged rims",
+       "price": null,
+       "price_range": [
+        450,
+        1985
+       ],
+       "effect": null,
+       "status": "reported",
+       "sources": [
+        "lp-shops",
+        "gta6pocket"
+       ]
+      },
+      {
+       "id": "rim-snowflake",
+       "name": "Snowflake rims",
+       "price": null,
+       "price_range": [
+        450,
+        1985
+       ],
+       "effect": null,
+       "status": "reported",
+       "sources": [
+        "lp-shops",
+        "gta6pocket"
+       ]
+      },
+      {
+       "id": "rim-turbofan",
+       "name": "Turbofan rims",
+       "price": null,
+       "price_range": [
+        450,
+        1985
+       ],
+       "effect": null,
+       "status": "reported",
+       "sources": [
+        "lp-shops",
+        "gta6pocket"
+       ]
+      },
+      {
+       "id": "rim-stamped",
+       "name": "Stamped rims",
+       "price": null,
+       "price_range": [
+        450,
+        1985
+       ],
+       "effect": null,
+       "status": "reported",
+       "sources": [
+        "lp-shops",
+        "gta6pocket"
+       ]
+      },
+      {
+       "id": "rim-classic",
+       "name": "Classic rims",
+       "price": null,
+       "price_range": [
+        450,
+        1985
+       ],
+       "effect": null,
+       "status": "reported",
+       "sources": [
+        "lp-shops",
+        "gta6pocket"
+       ]
+      },
+      {
+       "id": "rim-mag",
+       "name": "Mag rims",
+       "price": null,
+       "price_range": [
+        450,
+        1985
+       ],
+       "effect": null,
+       "status": "reported",
+       "sources": [
+        "lp-shops",
+        "gta6pocket"
+       ]
+      },
+      {
+       "id": "rim-billet",
+       "name": "Billet rims",
+       "price": null,
+       "price_range": [
+        450,
+        1985
+       ],
+       "effect": null,
+       "status": "reported",
+       "sources": [
+        "lp-shops",
+        "gta6pocket"
+       ]
+      },
+      {
+       "id": "rim-plain-spinner",
+       "name": "Plain Spinner rims",
+       "price": null,
+       "price_range": [
+        450,
+        1985
+       ],
+       "effect": null,
+       "status": "reported",
+       "sources": [
+        "lp-shops",
+        "gta6pocket"
+       ]
+      },
+      {
+       "id": "rim-2-wing-spinner",
+       "name": "2 Wing Spinner rims",
+       "price": null,
+       "price_range": [
+        450,
+        1985
+       ],
+       "effect": null,
+       "status": "reported",
+       "sources": [
+        "lp-shops",
+        "gta6pocket"
+       ]
+      },
+      {
+       "id": "rim-3-wing-spinner",
+       "name": "3 Wing Spinner rims",
+       "price": null,
+       "price_range": [
+        450,
+        1985
+       ],
+       "effect": null,
+       "status": "reported",
+       "sources": [
+        "lp-shops",
+        "gta6pocket"
+       ]
+      },
+      {
+       "id": "rim-heavy-duty",
+       "name": "Heavy Duty rims",
+       "price": null,
+       "price_range": [
+        450,
+        1985
+       ],
+       "effect": null,
+       "status": "reported",
+       "sources": [
+        "lp-shops",
+        "gta6pocket"
+       ]
+      },
+      {
+       "id": "rim-beadlock",
+       "name": "Beadlock rims",
+       "price": null,
+       "price_range": [
+        450,
+        1985
+       ],
+       "effect": null,
+       "status": "reported",
+       "sources": [
+        "lp-shops",
+        "gta6pocket"
+       ]
+      },
+      {
+       "id": "rim-gravel",
+       "name": "Gravel rims",
+       "price": null,
+       "price_range": [
+        450,
+        1985
+       ],
+       "effect": null,
+       "status": "reported",
+       "sources": [
+        "lp-shops",
+        "gta6pocket"
+       ]
+      },
+      {
+       "id": "rim-custom",
+       "name": "Custom rims",
+       "price": null,
+       "price_range": [
+        450,
+        1985
+       ],
+       "effect": null,
+       "status": "reported",
+       "sources": [
+        "lp-shops",
+        "gta6pocket"
+       ]
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ],
+     "note": "19 rim families in the game menu; each holds several designs. Price range is reported across rims."
+    },
+    {
+     "id": "rim-size",
+     "name": "Rim Size",
+     "menu_path": "Wheels > Rim Size",
+     "applies_to": [
+      "car",
+      "atv"
+     ],
+     "kind": "standard",
+     "availability": {
+      "scope": "every-shop",
+      "status": "reported",
+      "sources": [
+       "outputlag",
+       "gamertagmythras"
+      ]
+     },
+     "options": [
+      {
+       "id": "stock",
+       "name": "Stock size",
+       "price": 0,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "size-1",
+       "name": "Sizing: 1",
+       "price": 10,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "size-2",
+       "name": "Sizing: 2",
+       "price": 20,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "size-3",
+       "name": "Sizing: 3",
+       "price": 30,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "size-4",
+       "name": "Sizing: 4",
+       "price": 40,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "size-5",
+       "name": "Sizing: 5",
+       "price": 50,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "size-6",
+       "name": "Sizing: 6",
+       "price": 60,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "size-7",
+       "name": "Sizing: 7",
+       "price": 70,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "size-8",
+       "name": "Sizing: 8",
+       "price": 80,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "size-9",
+       "name": "Sizing: 9",
+       "price": 90,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "size-10",
+       "name": "Sizing: 10",
+       "price": 100,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "size-11",
+       "name": "Sizing: 11",
+       "price": 110,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "size-12",
+       "name": "Sizing: 12",
+       "price": 120,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "size-13",
+       "name": "Sizing: 13",
+       "price": 130,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "size-14",
+       "name": "Sizing: 14",
+       "price": 140,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "size-15",
+       "name": "Sizing: 15",
+       "price": 150,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "size-16",
+       "name": "Sizing: 16",
+       "price": 160,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "size-17",
+       "name": "Sizing: 17",
+       "price": 170,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "size-18",
+       "name": "Sizing: 18",
+       "price": 180,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "size-19",
+       "name": "Sizing: 19",
+       "price": 190,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "size-20",
+       "name": "Sizing: 20",
+       "price": 200,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "size-21",
+       "name": "Sizing: 21",
+       "price": 210,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "size-22",
+       "name": "Sizing: 22",
+       "price": 220,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "size-23",
+       "name": "Sizing: 23",
+       "price": 230,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "size-24",
+       "name": "Sizing: 24",
+       "price": 240,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "size-25",
+       "name": "Sizing: 25",
+       "price": 250,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "size-26",
+       "name": "Sizing: 26",
+       "price": 260,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "size-27",
+       "name": "Sizing: 27",
+       "price": 270,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ],
+     "note": "27 sizes in the menu data, $10 per step. Rims up to 21 inches are reported."
+    },
+    {
+     "id": "tyre-style",
+     "name": "Tire Style",
+     "menu_path": "Wheels > Tire Style",
+     "applies_to": [
+      "car",
+      "motorcycle",
+      "atv"
+     ],
+     "kind": "standard",
+     "availability": {
+      "scope": "every-shop",
+      "status": "reported",
+      "sources": [
+       "outputlag",
+       "gamertagmythras"
+      ]
+     },
+     "options": [
+      {
+       "id": "stock",
+       "name": "Stock tyres",
+       "price": 0,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "tyre-standard",
+       "name": "Standard tyres",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "tyre-drag",
+       "name": "Drag tyres",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "tyre-drift",
+       "name": "Drift tyres",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "tyre-lowrider",
+       "name": "Lowrider tyres",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "tyre-muscle",
+       "name": "Muscle tyres",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "tyre-off-road",
+       "name": "Off-Road tyres",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "tyre-performance",
+       "name": "Performance tyres",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "tyre-sport",
+       "name": "Sport tyres",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "tyre-vintage",
+       "name": "Vintage tyres",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "tyre-racing",
+       "name": "Racing tyres",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ],
+     "note": "Tyre prices are not named in the data. NVSpeed Staggered tyres and calipers are reported at $125-$1,075."
+    },
+    {
+     "id": "rim-colour",
+     "name": "Rim Colors / Color Options",
+     "menu_path": "Wheels > Rim Colors, Color Options",
+     "applies_to": [
+      "car",
+      "motorcycle",
+      "atv"
+     ],
+     "kind": "standard",
+     "availability": {
+      "scope": "every-shop",
+      "status": "reported",
+      "sources": [
+       "outputlag",
+       "gamertagmythras"
+      ]
+     },
+     "options": [
+      {
+       "id": "stock",
+       "name": "Stock colour",
+       "price": 0,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "custom",
+       "name": "Custom rim colour",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "incomplete",
+       "sources": []
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ]
+    },
+    {
+     "id": "wheel-decal",
+     "name": "Wheel Decal",
+     "menu_path": "Wheels > Decal",
+     "applies_to": [
+      "car",
+      "motorcycle",
+      "atv"
+     ],
+     "kind": "standard",
+     "availability": {
+      "scope": "every-shop",
+      "status": "reported",
+      "sources": [
+       "outputlag",
+       "gamertagmythras"
+      ]
+     },
+     "options": [
+      {
+       "id": "none",
+       "name": "No Stickers",
+       "price": 0,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "fitted",
+       "name": "Tyre/wheel decal",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "incomplete",
+       "sources": []
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ]
+    },
+    {
+     "id": "calipers",
+     "name": "Calipers (colour)",
+     "menu_path": "Wheels > Calipers",
+     "applies_to": [
+      "car",
+      "atv"
+     ],
+     "kind": "standard",
+     "availability": {
+      "scope": "every-shop",
+      "status": "reported",
+      "sources": [
+       "outputlag",
+       "gamertagmythras"
+      ]
+     },
+     "options": [
+      {
+       "id": "stock",
+       "name": "Stock",
+       "price": 0,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "fitted",
+       "name": "Coloured calipers",
+       "price": null,
+       "price_range": [
+        125,
+        1075
+       ],
+       "effect": null,
+       "status": "reported",
+       "sources": [
+        "gta6pocket"
+       ]
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "interior",
+   "name": "Interior",
+   "categories": [
+    {
+     "id": "steering-wheel",
+     "name": "Steering Wheel",
+     "menu_path": "Interior > Steering Wheel",
+     "applies_to": [
+      "car",
+      "atv"
+     ],
+     "kind": "standard",
+     "availability": {
+      "scope": "every-shop",
+      "status": "reported",
+      "sources": [
+       "outputlag",
+       "gamertagmythras"
+      ]
+     },
+     "options": [
+      {
+       "id": "stock",
+       "name": "Stock",
+       "price": 0,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "race-wheel",
+       "name": "High-End Race Wheel",
+       "price": 285,
+       "price_range": null,
+       "effect": null,
+       "status": "reported",
+       "sources": [
+        "gta6pocket"
+       ]
+      },
+      {
+       "id": "other",
+       "name": "Other wheel (varies by vehicle)",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "incomplete",
+       "sources": []
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ]
+    },
+    {
+     "id": "shifter",
+     "name": "Shifter",
+     "menu_path": "Interior > Shifter (Shifter Arms, Shifter Heads)",
+     "applies_to": [
+      "car",
+      "atv"
+     ],
+     "kind": "standard",
+     "availability": {
+      "scope": "every-shop",
+      "status": "reported",
+      "sources": [
+       "outputlag",
+       "gamertagmythras"
+      ]
+     },
+     "options": [
+      {
+       "id": "stock",
+       "name": "Stock",
+       "price": 0,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "revolver",
+       "name": "Revolver Head",
+       "price": 135,
+       "price_range": null,
+       "effect": null,
+       "status": "reported",
+       "sources": [
+        "gta6pocket"
+       ]
+      },
+      {
+       "id": "other",
+       "name": "Other arm/head (varies by vehicle)",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "incomplete",
+       "sources": []
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ]
+    },
+    {
+     "id": "seats",
+     "name": "Seats",
+     "menu_path": "Interior > Seats",
+     "applies_to": [
+      "car",
+      "atv"
+     ],
+     "kind": "standard",
+     "availability": {
+      "scope": "every-shop",
+      "status": "reported",
+      "sources": [
+       "outputlag",
+       "gamertagmythras"
+      ]
+     },
+     "options": [
+      {
+       "id": "stock",
+       "name": "Stock",
+       "price": 0,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "fitted",
+       "name": "Seat option",
+       "price": 100,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ]
+    },
+    {
+     "id": "roll-cage",
+     "name": "Roll Cage",
+     "menu_path": "Interior > Roll Cage",
+     "applies_to": [
+      "car",
+      "atv"
+     ],
+     "kind": "standard",
+     "availability": {
+      "scope": "every-shop",
+      "status": "reported",
+      "sources": [
+       "outputlag",
+       "gamertagmythras"
+      ]
+     },
+     "options": [
+      {
+       "id": "stock",
+       "name": "None",
+       "price": 0,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "cage",
+       "name": "Roll cage",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "reported",
+       "sources": [
+        "gtaboss"
+       ],
+       "note": "A modest Strength bump (reported); price not confirmed."
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ],
+     "note": "Cars and SUVs. One guide says \"at shops like Euroform Automotive\"; not exclusive."
+    },
+    {
+     "id": "upholstery",
+     "name": "Upholstery Material",
+     "menu_path": "Interior > Upholstery Material",
+     "applies_to": [
+      "car",
+      "atv"
+     ],
+     "kind": "standard",
+     "availability": {
+      "scope": "every-shop",
+      "status": "reported",
+      "sources": [
+       "outputlag",
+       "gamertagmythras"
+      ]
+     },
+     "options": [
+      {
+       "id": "stock",
+       "name": "Stock",
+       "price": 0,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "leather",
+       "name": "Leather",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "cloth",
+       "name": "Cloth",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "other",
+       "name": "Other material (3 unnamed in data)",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "incomplete",
+       "sources": []
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ]
+    },
+    {
+     "id": "upholstery-colour",
+     "name": "Upholstery Color / Layouts / Stitching",
+     "menu_path": "Interior > Upholstery Color, Upholstery Layouts, Stitching",
+     "applies_to": [
+      "car",
+      "atv"
+     ],
+     "kind": "standard",
+     "availability": {
+      "scope": "every-shop",
+      "status": "reported",
+      "sources": [
+       "outputlag",
+       "gamertagmythras"
+      ]
+     },
+     "options": [
+      {
+       "id": "stock",
+       "name": "Stock",
+       "price": 0,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "custom",
+       "name": "Custom colour or layout",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "incomplete",
+       "sources": []
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ]
+    },
+    {
+     "id": "plaque",
+     "name": "Plaque",
+     "menu_path": "Interior > Plaque",
+     "applies_to": [
+      "car",
+      "atv"
+     ],
+     "kind": "standard",
+     "availability": {
+      "scope": "every-shop",
+      "status": "reported",
+      "sources": [
+       "outputlag",
+       "gamertagmythras"
+      ]
+     },
+     "options": [
+      {
+       "id": "stock",
+       "name": "Stock",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "fitted",
+       "name": "Plaque",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "incomplete",
+       "sources": [
+        "lp-shops"
+       ],
+       "note": "Part names, count and prices vary by vehicle; the game data lists them per model without names."
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ]
+    },
+    {
+     "id": "interior-trim",
+     "name": "Trim / Layout",
+     "menu_path": "Interior > Trim, Layout",
+     "applies_to": [
+      "car",
+      "atv"
+     ],
+     "kind": "standard",
+     "availability": {
+      "scope": "every-shop",
+      "status": "reported",
+      "sources": [
+       "outputlag",
+       "gamertagmythras"
+      ]
+     },
+     "options": [
+      {
+       "id": "stock",
+       "name": "Stock",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "game-data",
+       "sources": [
+        "lp-shops"
+       ]
+      },
+      {
+       "id": "fitted",
+       "name": "Trim or layout option",
+       "price": null,
+       "price_range": null,
+       "effect": null,
+       "status": "incomplete",
+       "sources": [
+        "lp-shops"
+       ],
+       "note": "Part names, count and prices vary by vehicle; the game data lists them per model without names."
+      }
+     ],
+     "sources": [
+      "lp-shops"
+     ],
+     "note": "Gold and rose-gold trim colours are reported at Rideout Customs (one guide); not confirmed."
+    }
+   ]
+  }
+ ]
+}

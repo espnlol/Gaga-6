@@ -1,0 +1,37 @@
+{
+ "_about": "Linear fits of the game menu meters against LeonidaPedia handling data. Used to ESTIMATE meter changes from the reported per-stage effects. Not game code.",
+ "fits": {
+  "car": {
+   "speed_vs_gearbox_kmh": {
+    "intercept": -2.55448,
+    "slope": 0.032136,
+    "r": 0.923,
+    "rmse": 0.561,
+    "n": 163
+   },
+   "accel_vs_ln_kw_per_kg": {
+    "intercept": 12.50319,
+    "slope": 3.292703,
+    "r": 0.98,
+    "rmse": 0.337,
+    "n": 163
+   }
+  },
+  "bike": {
+   "speed_vs_gearbox_kmh": {
+    "intercept": -1.92625,
+    "slope": 0.032377,
+    "r": 0.996,
+    "rmse": 0.133,
+    "n": 20
+   },
+   "accel_vs_ln_kw_per_kg": {
+    "intercept": 12.07056,
+    "slope": 3.067306,
+    "r": 0.993,
+    "rmse": 0.167,
+    "n": 20
+   }
+  }
+ }
+}

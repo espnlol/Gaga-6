@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Leonida Mod Selector</title>
+<meta name="description" content="Pick a registerable GTA 6 vehicle, spin it in 3D, plan its mods and see exactly which mod shop sells each part.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/main.css">
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three/three.module.min.js",
+  "three/addons/": "./vendor/three/addons/"
+} }
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <img src="assets/logo.svg" alt="" width="34" height="34">
+    <div>
+      <h1>Leonida Mod Selector</h1>
+      <p class="tag">Registerable vehicles · every mod and the shop that sells it</p>
+    </div>
+  </div>
+  <nav class="top-actions" aria-label="Build actions">
+    <button id="btn-vehicles" class="btn ghost only-narrow" type="button" aria-controls="browser" aria-expanded="false">Vehicles</button>
+    <label class="saved-pick">
+      <span class="sr">Saved builds</span>
+      <select id="saved-builds"><option value="">Saved builds…</option></select>
+    </label>
+    <button id="btn-save" class="btn" type="button">Save build</button>
+    <button id="btn-export" class="btn ghost" type="button">Export</button>
+    <button id="btn-import" class="btn ghost" type="button">Import</button>
+    <input id="import-file" type="file" accept="application/json,.json" hidden>
+  </nav>
+</header>
+
+<div id="boot" class="boot" role="status">Loading vehicle data…</div>
+
+<main class="layout" id="app" hidden>
+  <!-- Vehicle browser -->
+  <aside class="browser" id="browser" aria-label="Vehicle browser">
+    <div class="browser-head">
+      <label class="search">
+        <span class="sr">Search vehicles</span>
+        <input id="q" type="search" placeholder="Search name, maker, class…" autocomplete="off">
+      </label>
+      <div class="filters">
+        <label><span>Class</span><select id="f-class"><option value="">All classes</option></select></label>
+        <label><span>Manufacturer</span><select id="f-maker"><option value="">All makers</option></select></label>
+        <label><span>Type</span>
+          <select id="f-kind">
+            <option value="">All vehicles</option>
+            <option value="base">Stock models</option>
+            <option value="standout">Standouts</option>
+          </select>
+        </label>
+        <label><span>Sort</span>
+          <select id="f-sort">
+            <option value="name">Name</option>
+            <option value="speed">Speed</option>
+            <option value="acceleration">Acceleration</option>
+            <option value="asphalt">Asphalt handling</option>
+            <option value="offroad">Off-road handling</option>
+          </select>
+        </label>
+      </div>
+      <p class="count" id="count"></p>
+    </div>
+    <ul class="vlist" id="vlist" role="listbox" aria-label="Vehicles"></ul>
+  </aside>
+
+  <!-- Stage: viewer + stats -->
+  <section class="stage" aria-label="Selected vehicle">
+    <div class="viewer-wrap">
+      <canvas id="viewer" aria-label="3D vehicle viewer"></canvas>
+      <div class="viewer-hud">
+        <div class="hud-title">
+          <p class="eyebrow" id="v-class"></p>
+          <h2 id="v-name">—</h2>
+          <div class="badges" id="v-badges"></div>
+        </div>
+        <div class="hud-ctrl">
+          <button class="chip" id="btn-spin" type="button" aria-pressed="true">Auto-spin</button>
+          <button class="chip" id="btn-reset" type="button">Reset view</button>
+        </div>
+      </div>
+    </div>
+    <div class="model-note" id="model-note" hidden></div>
+
+    <div class="stats-card">
+      <div class="stats-head">
+        <h3>Stats</h3>
+        <p class="legend"><i class="sw base"></i>Stock <i class="sw est"></i>Estimated with your parts <i class="sw rng"></i>Range</p>
+      </div>
+      <div id="stats"></div>
+      <details class="est-about">
+        <summary>How the estimate works</summary>
+        <div id="est-about"></div>
+      </details>
+      <dl class="facts" id="facts"></dl>
+    </div>
+  </section>
+
+  <!-- Mods -->
+  <section class="mods" aria-label="Modifications">
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="tab-panel" id="tab-panel" role="tabpanel"></div>
+  </section>
+
+  <!-- Build receipt -->
+  <aside class="receipt" aria-label="Your build">
+    <h3>Your build</h3>
+    <p class="r-veh" id="r-veh"></p>
+    <ul class="r-list" id="r-list"></ul>
+    <div class="r-total"><span>Parts total</span><strong id="r-total">$0</strong></div>
+    <p class="r-note" id="r-note"></p>
+    <div class="r-actions">
+      <label class="sr" for="build-name">Build name</label>
+      <input id="build-name" type="text" placeholder="Name this build" maxlength="60">
+      <button class="btn ghost" id="btn-clear" type="button">Clear parts</button>
+    </div>
+    <p class="r-msg" id="r-msg" role="status"></p>
+  </aside>
+</main>
+
+<footer class="foot">
+  <p>Game data: LeonidaPedia downloads (build 1.0.2.1). Shop and price claims cite their guide in each card. Fan-made planning tool; not affiliated with Rockstar Games. Data checked 13 Dec 2026.</p>
+</footer>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

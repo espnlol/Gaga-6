@@ -1,0 +1,141 @@
+{
+ "_about": "All 14 mod shops. 'game_data' fields come from the game files (LeonidaPedia shop list: 11 'Mod shop' + 3 'Motorcycle mod shop'). Specialty, edition and Pro Build fields are reported by guides; each carries its sources. Where guides and game data name a different area, both are kept.",
+ "rules": [
+  {
+   "text": "Every shop repairs cars and sells the standard parts; the shop's specialty decides which exclusive parts, Pro Builds, paints and wraps it carries.",
+   "status": "reported",
+   "sources": ["outputlag", "gamertagmythras"]
+  },
+  {
+   "text": "A small blue wrench on a mod shop's map icon means that shop specializes in the vehicle you are driving.",
+   "status": "reported",
+   "sources": ["outputlag", "gta6pocket"]
+  },
+  {
+   "text": "A damaged vehicle must be repaired before the shop lets you modify it.",
+   "status": "reported",
+   "sources": ["outputlag", "gtaboss", "gta6pocket"]
+  },
+  {
+   "text": "Shops appear on the map (Map > Vehicles > Mod Shops) once you uncover their area.",
+   "status": "reported",
+   "sources": ["gta6pocket", "outputlag"]
+  },
+  {
+   "text": "Which physical shop uses which modifications-menu instance is not resolved in the game data, so the game files alone cannot tie a part to a shop.",
+   "status": "confirmed",
+   "sources": ["lp-shops"]
+  }
+ ],
+ "shops": [
+  {
+   "id": "coastal-auto-care", "name": "Coastal Auto Care", "kind": "car",
+   "area": "Key Lento", "county": "Mariana County", "game_data_area": "Key Lento",
+   "specialty": "Retro and classic cars", "edition": "standard",
+   "notes": "First mod shop, reached in Chapter 1 (\"Just a Scratch\"). The Ultimate Edition's free Ganado Retro Build is under Pro Builds > Full Kits here (Chapter 1).",
+   "pro_builds": ["retro-build"],
+   "sources": ["lp-shop-list", "gta6pocket", "outputlag", "gamerant"]
+  },
+  {
+   "id": "capri-classic", "name": "Capri Classic", "kind": "car",
+   "area": "Capri", "county": "Mariana County", "game_data_area": "Capri",
+   "specialty": "American muscle cars", "edition": "standard",
+   "pro_builds": ["muscle-build"],
+   "sources": ["lp-shop-list", "gta6pocket", "outputlag", "gamerant"]
+  },
+  {
+   "id": "euroform-automotive", "name": "Euroform Automotive", "kind": "car",
+   "area": "Little Cuba", "county": "Vice City", "game_data_area": "Little Cuba",
+   "specialty": "Luxury and European cars", "edition": "standard",
+   "pro_builds": ["luxury-build", "wk-street-racing", "wk-track-racing"],
+   "sources": ["lp-shop-list", "gta6pocket", "outputlag", "gamerant", "gtaboss"]
+  },
+  {
+   "id": "vice-auto-customs", "name": "Vice Auto Customs", "kind": "car",
+   "area": "Balsero (Balsero-Salton border)", "county": "Vice City", "game_data_area": "Salton",
+   "area_conflict": "Game data lists it under Salton; guides say Balsero or the Balsero-Salton border.",
+   "specialty": "Tuners and street racing", "edition": "standard",
+   "notes": "Underglow is sold here and stays locked until you win the Hit 'n' Run street races (one guide). Carries anime decals for certain cars (one guide).",
+   "pro_builds": ["street-racing-build", "retro-build"],
+   "sources": ["lp-shop-list", "gta6pocket", "outputlag", "gamerant"]
+  },
+  {
+   "id": "lowballers-customs", "name": "Lowballers Customs", "kind": "car",
+   "area": "Balsero, toward Salton", "county": "Vice City", "game_data_area": "Salton",
+   "area_conflict": "Game data lists it under Salton; guides say Balsero, a few blocks west of Vice Auto Customs.",
+   "specialty": "Lowriders and classic sedans", "edition": "standard",
+   "pro_builds": ["lowrider-build"],
+   "sources": ["lp-shop-list", "gta6pocket", "outputlag", "gamerant"]
+  },
+  {
+   "id": "rideout-customs", "name": "Rideout Customs", "kind": "car",
+   "area": "Crosstown", "county": "Vice City", "game_data_area": "Crosstown",
+   "specialty": "Donks: big rims and detailed interiors", "edition": "ultimate",
+   "notes": "Ultimate Edition only, open from Chapter 1 for owners of that edition.",
+   "pro_builds": ["donk-build"],
+   "sources": ["lp-shop-list", "gta6pocket", "outputlag", "gamerant"]
+  },
+  {
+   "id": "vice-vinyl", "name": "Vice Vinyl", "kind": "car",
+   "area": "Stockyard", "county": "Vice City", "game_data_area": "Stockyard",
+   "specialty": "Wraps and liveries for any vehicle", "edition": "standard",
+   "notes": "Widest range of wraps plus some extra paints (one guide).",
+   "pro_builds": [],
+   "sources": ["lp-shop-list", "gta6pocket", "outputlag", "gamerant"]
+  },
+  {
+   "id": "stockyard-speedshop", "name": "Stockyard Speedshop", "kind": "car",
+   "area": "Stockyard", "county": "Vice City", "game_data_area": "Stockyard",
+   "specialty": "Hot rods and vintage cars", "edition": "standard",
+   "notes": "Sells Fine Flake Glitter and the glitter-flip finish (one guide).",
+   "pro_builds": [],
+   "sources": ["lp-shop-list", "gta6pocket", "outputlag", "gamerant"]
+  },
+  {
+   "id": "whisler-motorsport", "name": "Whisler Motorsport", "kind": "car",
+   "area": "Port Gellhorn", "county": "Kelly County", "game_data_area": "Gellhorn",
+   "specialty": "Racing cars", "edition": "standard",
+   "pro_builds": [],
+   "sources": ["lp-shop-list", "gta6pocket", "outputlag", "gamerant"]
+  },
+  {
+   "id": "wasteland-off-road", "name": "Wasteland Off-Road", "kind": "car",
+   "area": "North of Port Gellhorn", "county": "Kelly County", "game_data_area": "Draper Island",
+   "area_conflict": "Game data lists it under Draper Island; guides place it around Port Gellhorn.",
+   "specialty": "Off-road trucks and 4x4s", "edition": "standard",
+   "pro_builds": ["off-road-build"],
+   "sources": ["lp-shop-list", "gta6pocket", "outputlag"]
+  },
+  {
+   "id": "one-eyed-willies", "name": "One-Eyed Willie's Auto Shop", "kind": "car",
+   "area": "North of Lake Leonida", "county": "Leonard County", "game_data_area": "Millport",
+   "area_conflict": "Game data lists it under Millport; guides say Lake Leonida / North Leonard County.",
+   "specialty": "Off-road builds and hand-painted liveries", "edition": "ultimate",
+   "notes": "Ultimate Edition only. One guide adds front and rear bash bars here for sedans and SUVs.",
+   "pro_builds": [],
+   "sources": ["lp-shop-list", "gta6pocket", "outputlag", "gamerant", "gtaboss"]
+  },
+  {
+   "id": "two-wheel-fury", "name": "Two Wheel Fury Motorsports", "kind": "motorcycle",
+   "area": "West Southside", "county": "Vice City", "game_data_area": "Southside",
+   "specialty": "Sports bikes", "edition": "standard",
+   "pro_builds": [],
+   "sources": ["lp-shop-list", "gta6pocket", "outputlag", "gamerant"]
+  },
+  {
+   "id": "dirt-merchants", "name": "Dirt Merchants", "kind": "motorcycle",
+   "area": "Southern tip of Port Gellhorn", "county": "Kelly County", "game_data_area": "Gellhorn",
+   "specialty": "Dirt bikes", "edition": "standard",
+   "pro_builds": ["off-road-build"],
+   "sources": ["lp-shop-list", "gta6pocket", "outputlag"]
+  },
+  {
+   "id": "ledford-motorcycles", "name": "Ledford Motorcycle Workshop", "kind": "motorcycle",
+   "area": "Grayson", "county": "Lummox County", "game_data_area": "Grayson",
+   "game_data_name": "Ledford Motorcycles",
+   "specialty": "Choppers and classic American bikes (e.g. LCC Avarus)", "edition": "standard",
+   "pro_builds": [],
+   "sources": ["lp-shop-list", "gta6pocket", "outputlag"]
+  }
+ ]
+}
