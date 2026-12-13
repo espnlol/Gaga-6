@@ -95,13 +95,15 @@ select:focus, input:focus, button:focus-visible { outline: 2px solid var(--cyan)
   display: grid; gap: 16px;
   padding: 16px var(--gutter) 24px;
   grid-template-columns: 300px minmax(0, 1fr) 300px;
+  grid-template-rows: auto 1fr;
+  align-items: start;
   grid-template-areas:
     "browser stage receipt"
     "browser mods  receipt";
   max-width: 1680px; margin: 0 auto;
 }
 .browser { grid-area: browser; }
-.stage { grid-area: stage; min-width: 0; display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+.stage { grid-area: stage; min-width: 0; display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); align-content: start; }
 .mods { grid-area: mods; min-width: 0; }
 .receipt { grid-area: receipt; min-width: 0; }
 
@@ -296,11 +298,11 @@ select:focus, input:focus, button:focus-visible { outline: 2px solid var(--cyan)
 
 /* ---------- responsive ---------- */
 @media (max-width: 1280px) {
-  .layout { grid-template-columns: 290px minmax(0, 1fr); grid-template-areas: "browser stage" "browser receipt" "mods mods"; }
+  .layout { grid-template-columns: 290px minmax(0, 1fr); grid-template-rows: auto auto 1fr; grid-template-areas: "browser stage" "browser receipt" "browser mods"; }
   .receipt { position: static; max-height: none; }
 }
 @media (max-width: 860px) {
-  .layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "stage" "mods" "receipt"; }
+  .layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "stage" "mods" "receipt"; }
   .only-narrow { display: inline-flex; }
   .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; }
   .browser {
