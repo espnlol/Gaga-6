@@ -38,6 +38,7 @@ async function boot() {
   try {
     const { Viewer } = await import('./viewer.js');
     viewer = new Viewer($('#viewer'));
+    window.__modSelector = { viewer }; // handy for debugging in the console
   } catch (err) {
     const note = $('#model-note');
     note.hidden = false;

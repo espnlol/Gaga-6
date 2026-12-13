@@ -129,13 +129,21 @@ export class Viewer {
     for (const c of [...this.turntable.children]) this.turntable.remove(c);
   }
 
-  /** Scale/centre an object on the turntable and frame the camera. */
+  /**
+   * Centre an object on the turntable, rest it on the floor and frame the camera.
+   * LeonidaPedia vehicles are skinned (parts hang off bones), so world matrices must be
+   * current and skinned bounds recomputed before measuring, or the model sinks or floats.
+   */
   place(obj) {
-    const box = new THREE.Box3().setFromObject(obj);
+    obj.position.set(0, 0, 0);
+    obj.updateMatrixWorld(true);
+    obj.traverse((o) => { if (o.isSkinnedMesh) { o.skeleton.update(); o.boundingBox = null; } });
+    const box = new THREE.Box3().setFromObject(obj, true);
+    if (box.isEmpty()) box.set(new THREE.Vector3(-1, 0, -1), new THREE.Vector3(1, 1, 1));
     const size = box.getSize(new THREE.Vector3());
     const centre = box.getCenter(new THREE.Vector3());
     obj.position.x -= centre.x; obj.position.z -= centre.z; obj.position.y -= box.min.y;
-    obj.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+    obj.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; o.frustumCulled = !o.isSkinnedMesh; } });
     this.turntable.add(obj);
     const radius = Math.max(size.x, size.z, size.y) * 0.5;
     const fov = THREE.MathUtils.degToRad(this.camera.fov);
@@ -154,11 +162,13 @@ export class Viewer {
     const paths = [...new Set([vehicle.model?.file, vehicle.model?.alt].filter(Boolean))];
     for (const p of paths) {
       try {
+        // Use the loaded scene itself: a plain clone() breaks skinned meshes (they keep
+        // pointing at the original, never-updated bones). Only one model is shown at a time.
         const gltf = this.cache.get(p) || await this.loader.loadAsync(urlFor(p));
         this.cache.set(p, gltf);
         if (token !== this.loadToken) return { stale: true };
         this.clear();
-        this.place(gltf.scene.clone(true));
+        this.place(gltf.scene);
         return { ok: true, path: p };
       } catch (err) {
         // missing file or unreadable GLB: try the next path
