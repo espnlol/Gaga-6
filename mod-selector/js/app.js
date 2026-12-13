@@ -34,6 +34,11 @@ async function boot() {
   }
   bootEl.hidden = true;
   $('#app').hidden = false;
+  // keep the pinned viewer and side panels just under the (wrapping) header
+  const head = $('.top');
+  const setHead = () => document.documentElement.style.setProperty('--head-h', head.offsetHeight + 'px');
+  setHead();
+  new ResizeObserver(setHead).observe(head);
 
   try {
     const { Viewer } = await import('./viewer.js');

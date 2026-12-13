@@ -73,7 +73,8 @@
   </aside>
 
   <!-- Stage: viewer + stats -->
-  <section class="stage" aria-label="Selected vehicle">
+  <!-- Pinned 3D viewer -->
+  <section class="viewer-col" aria-label="3D view">
     <div class="viewer-wrap">
       <canvas id="viewer" aria-label="3D vehicle viewer"></canvas>
       <div class="viewer-hud">
@@ -90,6 +91,10 @@
     </div>
     <div class="model-note" id="model-note" hidden></div>
 
+  </section>
+
+  <!-- Stats -->
+  <section class="stage" aria-label="Selected vehicle">
     <div class="stats-card">
       <div class="stats-head">
         <h3>Stats</h3>
