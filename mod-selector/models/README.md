@@ -56,3 +56,17 @@ Edit `data/models.json`:
 Any glTF 2.0 binary works. The viewer supports meshopt-compressed geometry and WebP textures
 (what LeonidaPedia exports), centres the model on the turntable and frames the camera to its size.
 The models are shown in their stock configuration only; parts you pick in the tabs are not swapped onto the model.
+
+## Mod-part models (bumpers, spoilers, rims...)
+
+LeonidaPedia also hosts every vehicle part as its own GLB (listed in its model manifest, not as a pack).
+`tools/get_parts.mjs` fetches the cosmetic ones for the registerable vehicles. Run it from the mod-selector folder with Node 18+:
+
+    node tools/get_parts.mjs --dry            # what it would fetch: about 9,500 files, 2 GB
+    node tools/get_parts.mjs                  # fetch them
+    node tools/get_parts.mjs --vehicle elegy  # one vehicle only
+
+Parts land in `models/parts/<game model>/<category>/`, shared rims and tyres in `models/parts/_wheels/`, and
+`models/parts/index.json` lists them. Performance parts, damage states, police/taxi kit and wear overlays are skipped.
+Part names are the game's model names (for example `elegy_spoiler_histr_18`); the game does not say which menu
+option each one is, so the site does not yet put them on the car.

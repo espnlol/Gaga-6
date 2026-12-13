@@ -3,3 +3,4 @@ mod-selector/models/**/*.glb
 mod-selector/models/**/*.gltf
 .playwright-mcp/
 __pycache__/
+mod-selector/models/parts/
