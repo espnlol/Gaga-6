@@ -5,6 +5,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { PartRig } from './parts.js';
 
 const PINK = 0xff3d8b, CYAN = 0x29e0ff, SUN = 0xffb547;
 
@@ -19,6 +20,8 @@ export class Viewer {
     this.autoSpin = true;
     this.loadToken = 0;
     this.cache = new Map();
+    this.rigs = new Map();   // model path -> PartRig (measured once per model)
+    this.rig = null;
 
     const r = this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
     r.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -126,8 +129,18 @@ export class Viewer {
   }
 
   clear() {
+    this.rig?.clearAll();
+    this.rig = null;
     for (const c of [...this.turntable.children]) this.turntable.remove(c);
   }
+
+  /** Show a mod part on the current car (item = { keys, rule, folder }) or remove it (item = null). */
+  async setPart(slot, item) {
+    if (!this.rig) return { placed: null, noModel: true };
+    return this.rig.set(slot, item);
+  }
+
+  clearParts() { this.rig?.clearAll(); }
 
   /**
    * Centre an object on the turntable, rest it on the floor and frame the camera.
@@ -169,6 +182,8 @@ export class Viewer {
         if (token !== this.loadToken) return { stale: true };
         this.clear();
         this.place(gltf.scene);
+        this.rig = this.rigs.get(p) || new PartRig(gltf.scene, this.loader, urlFor);
+        this.rigs.set(p, this.rig);
         return { ok: true, path: p };
       } catch (err) {
         // missing file or unreadable GLB: try the next path

@@ -16,6 +16,13 @@ export async function loadData() {
     if (m) v.model = { ...v.model, file: m.file || v.model.file, alt: m.alt || v.model.alt };
   }
 
+  // Optional: mod-part models (data/parts.json) and which of them tools/get_parts.mjs has downloaded.
+  const optional = async (url) => {
+    try { const r = await fetch(url, { cache: 'no-cache' }); return r.ok ? await r.json() : null; } catch { return null; }
+  };
+  const [parts, have] = await Promise.all([optional('data/parts.json'), optional('models/parts/have.json')]);
+  const haveSet = have?.present ? new Set(Object.entries(have.present).flatMap(([f, keys]) => keys.map((k) => `${f}/${k}`))) : null;
+
   const shops = out.shops.shops;
   const categories = [];
   for (const tab of out.mods.tabs) {
@@ -34,6 +41,8 @@ export async function loadData() {
     shopById: new Map(shops.map((s) => [s.id, s])),
     sources: out.sources.sources,
     statModel: out['stat-model'],
+    parts,          // null if data/parts.json is missing
+    partsHave: haveSet, // null if models/parts/have.json is missing (nothing downloaded yet, or an old downloader)
   };
 }
 

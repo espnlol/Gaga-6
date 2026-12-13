@@ -60,13 +60,33 @@ The models are shown in their stock configuration only; parts you pick in the ta
 ## Mod-part models (bumpers, spoilers, rims...)
 
 LeonidaPedia also hosts every vehicle part as its own GLB (listed in its model manifest, not as a pack).
-`tools/get_parts.mjs` fetches the cosmetic ones for the registerable vehicles. Run it from the mod-selector folder with Node 18+:
+`tools/get_parts.mjs` fetches the cosmetic ones for the registerable vehicles, plus the shared rim and tyre library.
+Run it from the mod-selector folder with Node 18+:
 
-    node tools/get_parts.mjs --dry            # what it would fetch: about 9,500 files, 2 GB
-    node tools/get_parts.mjs                  # fetch them
-    node tools/get_parts.mjs --vehicle elegy  # one vehicle only
+    node tools/get_parts.mjs --dry              # what it would fetch: about 7,900 files, 1.65 GB
+    node tools/get_parts.mjs                    # fetch them all
+    node tools/get_parts.mjs --vehicle elegy    # one vehicle (game model name) plus the rim and tyre library
+    node tools/get_parts.mjs --no-wheels        # skip the rim and tyre library
 
-Parts land in `models/parts/<game model>/<category>/`, shared rims and tyres in `models/parts/_wheels/`, and
-`models/parts/index.json` lists them. Performance parts, damage states, police/taxi kit and wear overlays are skipped.
-Part names are the game's model names (for example `elegy_spoiler_histr_18`); the game does not say which menu
-option each one is, so the site does not yet put them on the car.
+Parts land in `models/parts/<game model>/`, rims and tyres in `models/parts/_wheels/`, and
+`models/parts/have.json` tells the site what is on disk. Re-running skips finished files and moves files saved by the
+earlier version of the script (`models/parts/<model>/<Category>/`) into the new layout.
+Performance parts, damage states, police/taxi kit and wear overlays are skipped.
+
+### How the site shows them on the car
+
+`data/parts.json` (built by `tools/build_parts.py`) groups the part files into menu items. Where a part's model hash
+matches an item in the game's shop data, the item has its in-game menu name, category and price (3,455 of 6,385 items);
+the rest show their file name, marked "(file name)". Aircraft, bicycle, train and spare wheels are left out; motorcycle
+and quad wheels are offered only for bikes and ATVs.
+
+The part files are centred on themselves, so where a part sat on the car is mostly lost. `js/parts.js` places each one
+and the card says which way it was done:
+
+- **Exact position:** the part file still carries its offset from the vehicle origin (many exhausts, roof racks, rear
+  bash bars and plate mounts).
+- **Approximate position:** a placement rule per part type, measured against the car's own skeleton and the stock
+  bodywork skinned to each bone (front bumper, bonnet, boot, roof, sills, wheels...). The stock part it replaces is hidden.
+- **Replaces the stock rims/tyres:** the car file names its stock wheel meshes; the new rim or tyre is turned to the
+  axle and scaled to the stock wheel size.
+- **Position unknown:** no rule fits, so the part is shown on the floor beside the car.

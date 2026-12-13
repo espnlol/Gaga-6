@@ -21,6 +21,7 @@ let B;            // current build
 let viewer = null;
 let tab = 'performance';
 let modelResult = null;
+let PV = { sel: {}, status: {} }; // mod-part previews on the 3D car: category id -> chosen item, placement result
 
 /* ---------------- boot ---------------- */
 async function boot() {
@@ -184,6 +185,7 @@ function selectVehicle(id, build = null) {
     }
   }
   B.vehicleId = id;
+  PV = { sel: {}, status: {} }; // the viewer drops shown parts when it loads the next model
   $('#build-name').value = B.name || '';
   history.replaceState(null, '', '#v=' + encodeURIComponent(id));
   for (const li of document.querySelectorAll('.vitem')) li.setAttribute('aria-selected', String(li.dataset.id === id));
@@ -206,6 +208,7 @@ async function loadModel() {
   if (res.stale || v !== V) return;
   modelResult = res;
   renderBadges();
+  refreshPreviews();
   if (res.ok) { note.hidden = true; return; }
   const pack = v.model.pack ? `LeonidaPedia pack <b>${esc(v.model.pack)}</b>` : 'a LeonidaPedia model pack';
   const extra = v.model.status === 'base-model-fallback' ? ' This standout has no GLB of its own in the standout pack, so it maps to its base model.' : '';
@@ -404,10 +407,128 @@ function categoryHTML(c) {
     <div class="card-head"><h4>${esc(c.name)}</h4>${c.kind === 'special' ? '<span class="badge sun">Special</span>' : '<span class="badge">Standard</span>'}</div>
     <p class="path">${esc(c.menu_path)}</p>
     <div class="opts">${opts}</div>
+    ${previewHTML(c)}
     ${c.note ? `<p class="note">${esc(c.note)}</p>` : ''}${optNote}
     <div class="where"><b>Where to get it${chosen ? ': ' + esc(selOpt.name) : ''}</b>${availabilityHTML(a)}</div>
     ${sourcesHTML([...c.sources, ...(a?.sources || []), ...optSrc])}
   </article>`;
+}
+
+/* ---------------- mod-part previews on the 3D car ---------------- */
+// data/parts.json lists the LeonidaPedia part models per vehicle; tools/get_parts.mjs downloads them.
+// Previews are visual only: they never change the build, the stats or the receipt.
+const WHEEL_CATS = { 'rim-style': ['rims', 'rim'], 'tyre-style': ['tyres', 'tyre'] };
+const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+const wheelLabel = (key, type) => `${cap(type)} #${Number(/_(\d+)$/.exec(key)?.[1]) || key}`;
+
+function previewItems(cid) {
+  if (!D.parts) return [];
+  const w = WHEEL_CATS[cid];
+  if (w) {
+    const fits = V.type === 'car' ? 'car' : 'bike';
+    return D.parts.wheels[w[0]].filter((r) => r[5] === fits).map(([key, name, type, price]) => (
+      { value: key, name, label: wheelLabel(key, type), group: cap(type), price, keys: [key], rule: w[1], folder: '_wheels' }));
+  }
+  const gm = V.model?.game_model;
+  const list = (gm && D.parts.vehicles[gm]) || [];
+  const out = [];
+  list.forEach(([cat, rule, name, label, price, keys], i) => {
+    if (cat === cid) out.push({ value: String(i), name, label, price, keys, rule, folder: gm });
+  });
+  return out;
+}
+
+/** true / false from models/parts/have.json, or null when that file is missing. */
+function downloaded(it) {
+  if (!D.partsHave) return null;
+  return it.keys.every((k) => D.partsHave.has(`${it.folder}/${k}`));
+}
+
+function previewOption(it, cur) {
+  const have = downloaded(it);
+  const text = (it.name || `${it.label} (file name)`) + (it.price != null ? ` · ${money(it.price)}` : '') + (have === false ? ' · not downloaded' : '');
+  return `<option value="${esc(it.value)}"${it.value === cur ? ' selected' : ''}>${esc(text)}</option>`;
+}
+
+function getPartsCmd() {
+  const gm = V.model?.game_model;
+  return `node tools/get_parts.mjs${gm && D.parts?.vehicles[gm] ? ' --vehicle ' + gm : ''}`;
+}
+
+function previewStatusHTML(cid, items) {
+  if (!modelResult) return 'Waiting for the 3D model…';
+  if (!modelResult.ok) return 'Needs this vehicle\'s 3D model; the placeholder can\'t show parts.';
+  const st = PV.status[cid];
+  const sel = PV.sel[cid];
+  if (!sel) {
+    const n = D.partsHave ? items.filter((it) => downloaded(it)).length : null;
+    if (n === 0) return `None downloaded yet. In the mod-selector folder run <code>${esc(getPartsCmd())}</code>, then reload.`;
+    return 'Pick one to see it on the car. Preview only: it doesn\'t change your build or the stats.';
+  }
+  if (!st || st.state === 'loading') return 'Loading the part model…';
+  if (st.noModel) return 'Needs this vehicle\'s 3D model.';
+  const total = items.find((i) => i.value === sel)?.keys.length || 0;
+  if (!st.placed) return `<span class="pv-bad">Not downloaded.</span> Run <code>${esc(getPartsCmd())}</code> in the mod-selector folder, then pick it again.`;
+  const how = {
+    exact: '<span class="pv-ok">Exact position</span>, taken from the part file.',
+    fitted: '<span class="pv-warn">Approximate position</span>: the part file doesn\'t say where it goes, so the site fitted it to the car\'s shape.',
+    beside: '<span class="pv-bad">Position unknown</span>: shown on the floor beside the car.',
+    nofit: '<span class="pv-bad">Can\'t swap wheels on this model</span>: its file doesn\'t name the stock wheels.',
+    replaced: `<span class="pv-warn">Replaces the stock ${WHEEL_CATS[cid]?.[1] === 'tyre' ? 'tyres' : 'rims'}</span>, scaled to the stock wheel size (approximate).`,
+  }[st.placed] || '';
+  const miss = st.missing?.length ? ` ${st.missing.length} of ${total} files not downloaded.` : '';
+  return how + miss;
+}
+
+function previewHTML(c) {
+  if (!viewer) return '';
+  const items = previewItems(c.id);
+  if (!items.length) return '';
+  const cur = PV.sel[c.id] || '';
+  let opts;
+  if (WHEEL_CATS[c.id]) {
+    const groups = new Map();
+    for (const it of items) { if (!groups.has(it.group)) groups.set(it.group, []); groups.get(it.group).push(it); }
+    opts = [...groups].map(([g, list]) => `<optgroup label="${esc(g)}">${list.map((it) => previewOption(it, cur)).join('')}</optgroup>`).join('');
+  } else {
+    const named = items.filter((i) => i.name), unnamed = items.filter((i) => !i.name);
+    opts = (named.length ? `<optgroup label="Named in the game's shop data">${named.map((it) => previewOption(it, cur)).join('')}</optgroup>` : '')
+      + (unnamed.length ? `<optgroup label="No shop match: file name only">${unnamed.map((it) => previewOption(it, cur)).join('')}</optgroup>` : '');
+  }
+  const ok = modelResult?.ok;
+  return `<div class="pv" data-pv="${esc(c.id)}">
+    <label class="pv-field"><span class="pv-lab">Preview on the car <span class="pv-n">${items.length} model${items.length === 1 ? '' : 's'}</span></span>
+      <select data-preview="${esc(c.id)}"${ok ? '' : ' disabled'}><option value="">Stock (no preview)</option>${opts}</select></label>
+    <p class="pv-status" aria-live="polite">${previewStatusHTML(c.id, items)}</p>
+  </div>`;
+}
+
+function refreshPreviews() {
+  // update in place, so a select keeps keyboard focus while its part loads
+  for (const el of document.querySelectorAll('.pv[data-pv]')) {
+    const cid = el.dataset.pv;
+    const sel = el.querySelector('select');
+    sel.disabled = !modelResult?.ok;
+    sel.value = PV.sel[cid] || '';
+    el.querySelector('.pv-status').innerHTML = previewStatusHTML(cid, previewItems(cid));
+  }
+  const n = Object.keys(PV.sel).length;
+  const b = $('#btn-pv-clear');
+  b.hidden = !n;
+  b.innerHTML = `Clear <span class="pv-long">previews </span>(${n})`;
+  b.setAttribute('aria-label', `Clear ${n} part preview${n === 1 ? '' : 's'} from the 3D car`);
+}
+
+async function setPreview(cid, value) {
+  if (!viewer) return;
+  const item = value ? previewItems(cid).find((i) => i.value === value) : null;
+  if (item) { PV.sel[cid] = value; PV.status[cid] = { state: 'loading' }; } else { delete PV.sel[cid]; delete PV.status[cid]; }
+  refreshPreviews();
+  const v = V;
+  const res = await viewer.setPart(cid, item && { keys: item.keys, rule: item.rule, folder: item.folder });
+  if (v !== V || PV.sel[cid] !== (item ? value : undefined)) return; // vehicle or choice changed meanwhile
+  if (item) PV.status[cid] = res || { placed: null, missing: item.keys };
+  refreshPreviews();
 }
 
 /* ---------------- Pro Builds ---------------- */
@@ -612,6 +733,8 @@ function wireActions() {
       const c = D.categoryById.get(t.dataset.cat);
       if (t.value === c.options[0].id) delete B.selections[c.id]; else B.selections[c.id] = t.value;
       changed();
+    } else if (t.dataset.preview) {
+      setPreview(t.dataset.preview, t.value);
     } else if (t.dataset.wheelkit) {
       B.wheelKit = t.checked ? t.dataset.wheelkit : null;
       changed();
@@ -673,6 +796,11 @@ function wireActions() {
     viewer?.setAutoSpin(on);
   });
   $('#btn-reset').addEventListener('click', () => viewer?.resetView());
+  $('#btn-pv-clear').addEventListener('click', () => {
+    viewer?.clearParts();
+    PV = { sel: {}, status: {} };
+    refreshPreviews();
+  });
 
   $('#btn-vehicles').addEventListener('click', () => {
     const open = !$('#browser').classList.contains('open');

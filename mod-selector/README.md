@@ -5,6 +5,7 @@ sports, supercars, SUVs, pickups, sedans, coupes, off-roaders, motorcycles, dirt
 
 - **Vehicle browser:** search, plus filters for class, manufacturer and stock vs standout, with sorting by any stat.
 - **3D turntable (Three.js):** orbit controls, optional auto-spin and a neon garage. Models come from LeonidaPedia (see `models/README.md`).
+- **Part previews on the car:** Bodywork, Wheels and Interior cards have a "Preview on the car" picker that puts the real part model (bumpers, spoilers, hoods, roof racks, exhausts, rims, tyres...) on the 3D vehicle. Each preview says how it was placed: exact, approximate or position unknown. Previews never change the build or the stats. Download the part models first with `node tools/get_parts.mjs` (see `models/README.md`).
 - **Stats:**
   - The five menu meters (Speed, Acceleration, Asphalt Handling, Off-Road Handling, Strength) come straight from the game data.
   - The bars update live with an estimate as you add performance parts.
@@ -39,6 +40,7 @@ index.html
 css/main.css            neon garage theme, responsive (desktop, tablet, phone)
 js/app.js               UI: browser, HUD, tabs, Where to Install, shops, receipt
 js/viewer.js            Three.js turntable, GLB loading (meshopt + WebP), placeholders
+js/parts.js             puts mod-part models on the loaded vehicle (exact, fitted or beside)
 js/stats.js             live stat estimate
 js/build.js             build state, localStorage, import/export
 js/data.js              loads /data
@@ -49,11 +51,14 @@ data/shops.json         all 14 mod shops plus the general shop rules
 data/sources.json       every source id used anywhere
 data/stat-model.json    the fitted meter model behind the estimates
 data/models.json        vehicle id -> GLB path (edit to use your own models)
+data/parts.json         mod-part models per vehicle, with menu names and prices where the shop data has them
 data/excluded.json      vehicles left out, and why
 models/                 put LeonidaPedia GLBs here (not included)
 assets/                 logo, favicon
 tools/build_data.py     rebuilds vehicles/models/stat-model from LeonidaPedia's data packs
 tools/make_mods.py      rebuilds mods.json
+tools/build_parts.py    rebuilds parts.json from LeonidaPedia's model manifest and vehicle_mods data
+tools/get_parts.mjs     downloads the part models listed in parts.json
 tools/inputs/           standout registration flags and model-pack file lists
 ```
 
