@@ -57,14 +57,38 @@
             <option value="standout">Standouts</option>
           </select>
         </label>
-        <label><span>Sort</span>
-          <select id="f-sort">
-            <option value="name">Name</option>
-            <option value="speed">Speed</option>
-            <option value="acceleration">Acceleration</option>
-            <option value="asphalt">Asphalt handling</option>
-            <option value="offroad">Off-road handling</option>
-          </select>
+        <label class="sort-field"><span>Sort</span>
+          <span class="sort-row">
+            <select id="f-sort">
+              <optgroup label="Name &amp; grouping">
+                <option value="name">Name (A–Z)</option>
+                <option value="maker">By manufacturer</option>
+                <option value="class">By class</option>
+                <option value="set">Standouts by set</option>
+              </optgroup>
+              <optgroup label="Game ratings (0–10)">
+                <option value="overall">Overall (average)</option>
+                <option value="speed">Speed</option>
+                <option value="acceleration">Acceleration</option>
+                <option value="asphalt">Asphalt handling</option>
+                <option value="offroad">Off-road handling</option>
+                <option value="strength">Strength</option>
+              </optgroup>
+              <optgroup label="Performance data">
+                <option value="topspeed">Gearbox top speed</option>
+                <option value="power">Peak power</option>
+                <option value="torque">Peak torque</option>
+                <option value="ptw">Power-to-weight</option>
+                <option value="mass">Weight</option>
+                <option value="gears">Gear count</option>
+              </optgroup>
+              <optgroup label="Price &amp; age">
+                <option value="price">List price</option>
+                <option value="year">Model year in name</option>
+              </optgroup>
+            </select>
+            <button type="button" class="sort-dir" id="f-dir" aria-label="Reverse sort order" title="Reverse sort order">↓</button>
+          </span>
         </label>
       </div>
       <p class="count" id="count"></p>

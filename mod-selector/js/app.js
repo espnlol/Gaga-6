@@ -77,32 +77,94 @@ function setupFilters() {
   const makers = [...new Set(D.vehicles.map((v) => v.manufacturer).filter(Boolean))].sort((a, b) => a.localeCompare(b));
   $('#f-class').insertAdjacentHTML('beforeend', classes.map((c) => `<option>${esc(c)}</option>`).join(''));
   $('#f-maker').insertAdjacentHTML('beforeend', makers.map((m) => `<option>${esc(m)}</option>`).join(''));
-  for (const id of ['#q', '#f-class', '#f-maker', '#f-kind', '#f-sort']) $(id).addEventListener('input', renderList);
+  for (const id of ['#q', '#f-class', '#f-maker', '#f-kind']) $(id).addEventListener('input', renderList);
+  $('#f-sort').addEventListener('input', () => { sortReversed = false; renderList(); });
+  $('#f-dir').addEventListener('click', () => { sortReversed = !sortReversed; renderList(); });
 }
+
+const baseName = (v) => v.name.replace(/^'\d\d /, '');
+const byName = (a, b) => baseName(a).localeCompare(baseName(b));
+const yearOf = (v) => { const m = /^'(\d\d) /.exec(v.name); return m ? (+m[1] > 30 ? 1900 : 2000) + +m[1] : null; };
+const kShort = (n) => (n >= 1e6 ? `$${num1(n / 1e6)}m` : n >= 1e3 ? `$${Math.round(n / 1e3)}k` : money(n));
+const rating = (k) => (v) => v.stats?.[k] ?? null;
+// Each sort: value getter, default direction (biggest first unless asc), list figure and caption.
+// group: section header shown above each run of vehicles sharing that value.
+const SORTS = {
+  name: { asc: true },
+  maker: { asc: true, group: (v) => v.manufacturer || 'Unknown maker' },
+  class: { asc: true, group: (v) => v.class },
+  set: { asc: true, group: (v) => (v.standout ? v.standout_set || 'Standout, no set listed' : 'Stock models'), lastGroup: 'Stock models' },
+  overall: { get: (v) => (v.stats ? ['speed', 'acceleration', 'asphalt', 'offroad'].reduce((t, k) => t + (v.stats[k] ?? 0), 0) / 4 : null), fmt: num1, cap: 'Overall' },
+  speed: { get: rating('speed'), fmt: num1, cap: 'Speed' },
+  acceleration: { get: rating('acceleration'), fmt: num1, cap: 'Accel.' },
+  asphalt: { get: rating('asphalt'), fmt: num1, cap: 'Asphalt' },
+  offroad: { get: rating('offroad'), fmt: num1, cap: 'Off-road' },
+  strength: { get: rating('strength'), fmt: num1, cap: 'Strength' },
+  topspeed: { get: (v) => v.handling?.gearbox_top_mph ?? null, fmt: Math.round, cap: 'mph gearbox' },
+  power: { get: (v) => v.handling?.peak_power_hp ?? null, fmt: Math.round, cap: 'hp (inferred)' },
+  torque: { get: (v) => v.handling?.peak_torque_nm ?? null, fmt: Math.round, cap: 'N·m' },
+  ptw: { get: (v) => (v.handling?.peak_power_hp && v.handling?.mass_kg ? v.handling.peak_power_hp / (v.handling.mass_kg / 1000) : null), fmt: Math.round, cap: 'hp / tonne' },
+  mass: { get: (v) => v.handling?.mass_kg ?? null, fmt: (n) => Math.round(n).toLocaleString('en-US'), cap: 'kg' },
+  gears: { get: (v) => v.handling?.gears ?? null, fmt: String, cap: 'gears' },
+  price: { get: (v) => v.price?.list_cash ?? null, fmt: kShort, cap: 'list price', missing: 'without a list price' },
+  year: { get: yearOf, asc: true, fmt: String, cap: 'year', missing: 'with no year in the name' },
+};
+let sortReversed = false;
+try {
+  const saved = JSON.parse(localStorage.getItem('leonida-mod-selector:sort') || 'null');
+  if (saved && SORTS[saved.key]) { $('#f-sort').value = saved.key; sortReversed = !!saved.rev; }
+} catch { /* storage unavailable: use defaults */ }
 
 function filtered() {
   const q = $('#q').value.trim().toLowerCase();
-  const cls = $('#f-class').value, mk = $('#f-maker').value, kind = $('#f-kind').value, sort = $('#f-sort').value;
-  let list = D.vehicles.filter((v) => (!cls || v.class === cls) && (!mk || v.manufacturer === mk)
+  const cls = $('#f-class').value, mk = $('#f-maker').value, kind = $('#f-kind').value;
+  const S = SORTS[$('#f-sort').value] || SORTS.name;
+  const list = D.vehicles.filter((v) => (!cls || v.class === cls) && (!mk || v.manufacturer === mk)
     && (!kind || (kind === 'standout') === v.standout)
     && (!q || `${v.name} ${v.manufacturer} ${v.class} ${v.standout_set || ''} ${v.bike_style || ''}`.toLowerCase().includes(q)));
-  if (sort === 'name') list.sort((a, b) => a.name.replace(/^'\d\d /, '').localeCompare(b.name.replace(/^'\d\d /, '')));
-  else list.sort((a, b) => (b.stats?.[sort] ?? -1) - (a.stats?.[sort] ?? -1));
+  const dir = (S.asc ? 1 : -1) * (sortReversed ? -1 : 1);
+  list.sort((a, b) => {
+    if (S.group) {
+      const ga = S.group(a), gb = S.group(b);
+      if (ga !== gb && S.lastGroup && (ga === S.lastGroup || gb === S.lastGroup)) return ga === S.lastGroup ? 1 : -1;
+      return ga.localeCompare(gb) * dir || byName(a, b);
+    }
+    if (!S.get) return byName(a, b) * dir;
+    const x = S.get(a), y = S.get(b);
+    if (x == null || y == null) return x == null && y == null ? byName(a, b) : x == null ? 1 : -1; // no figure: always last
+    return (x - y) * dir || byName(a, b);
+  });
   return list;
 }
 
 function renderList() {
   const list = filtered();
-  const sort = $('#f-sort').value;
-  const key = sort === 'name' ? 'speed' : sort;
-  const label = STAT_KEYS.find(([k]) => k === key)[1];
-  $('#count').textContent = `${list.length} of ${D.vehicles.length} registerable vehicles`;
-  $('#vlist').innerHTML = list.map((v) => `
+  const key = $('#f-sort').value;
+  const S = SORTS[key] || SORTS.name;
+  const show = S.get ? S : SORTS.speed; // name and grouping sorts show the speed rating
+  const missing = S.get ? list.filter((v) => S.get(v) == null).length : 0;
+  $('#f-dir').textContent = (S.asc ? !sortReversed : sortReversed) ? '↑' : '↓';
+  $('#f-dir').setAttribute('aria-pressed', String(sortReversed));
+  try { localStorage.setItem('leonida-mod-selector:sort', JSON.stringify({ key, rev: sortReversed })); } catch { /* ignore */ }
+  $('#count').textContent = `${list.length} of ${D.vehicles.length} registerable vehicles`
+    + (missing ? ` · ${missing} ${S.missing || 'with no figure'} listed last` : '');
+  const counts = new Map();
+  if (S.group) for (const v of list) counts.set(S.group(v), (counts.get(S.group(v)) || 0) + 1);
+  let last = null;
+  $('#vlist').innerHTML = list.map((v) => {
+    let head = '';
+    if (S.group && S.group(v) !== last) {
+      last = S.group(v);
+      head = `<li class="vgroup" role="presentation">${esc(last)} <span>${counts.get(last)}</span></li>`;
+    }
+    const val = show.get(v);
+    return `${head}
     <li class="vitem" role="option" data-id="${esc(v.id)}" aria-selected="${v.id === V?.id}" tabindex="0">
       <span class="vn">${v.standout ? '<span class="star" title="Standout">★</span> ' : ''}${esc(v.name)}</span>
       <span class="vm">${esc(v.class)}${v.standout_set ? ' · ' + esc(v.standout_set) : ''}${v.registration.status === 'confirmed' ? ' · reg. confirmed' : ''}</span>
-      <span class="vs">${v.stats?.[key] != null ? num1(v.stats[key]) : '–'}<small>${esc(label)}</small></span>
-    </li>`).join('') || '<li class="count" style="padding:12px">No vehicles match.</li>';
+      <span class="vs">${val != null ? esc(show.fmt(val)) : '–'}<small>${esc(show.cap)}</small></span>
+    </li>`;
+  }).join('') || '<li class="count" style="padding:12px">No vehicles match.</li>';
 }
 
 /* ---------------- select vehicle ---------------- */
@@ -538,8 +600,9 @@ function wireActions() {
     const li = e.target.closest('.vitem');
     if (!li) return;
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectVehicle(li.dataset.id); closeDrawer(); }
-    if (e.key === 'ArrowDown') { e.preventDefault(); li.nextElementSibling?.focus(); }
-    if (e.key === 'ArrowUp') { e.preventDefault(); li.previousElementSibling?.focus(); }
+    const step = (el, dir) => { do el = el[dir]; while (el && !el.classList.contains('vitem')); return el; };
+    if (e.key === 'ArrowDown') { e.preventDefault(); step(li, 'nextElementSibling')?.focus(); }
+    if (e.key === 'ArrowUp') { e.preventDefault(); step(li, 'previousElementSibling')?.focus(); }
   });
 
   $('#tab-panel').addEventListener('change', (e) => {
