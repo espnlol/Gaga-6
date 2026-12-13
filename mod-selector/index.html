@@ -97,8 +97,8 @@
   </aside>
 
   <!-- Stage: viewer + stats -->
-  <!-- Pinned 3D viewer -->
-  <section class="viewer-col" aria-label="3D view">
+  <!-- Pinned 3D viewer and stats -->
+  <section class="viewer-col" aria-label="3D view and stats">
     <div class="viewer-wrap">
       <canvas id="viewer" aria-label="3D vehicle viewer"></canvas>
       <div class="viewer-hud">
@@ -113,18 +113,21 @@
         </div>
       </div>
     </div>
-    <div class="model-note" id="model-note" hidden></div>
-
-  </section>
-
-  <!-- Stats -->
-  <section class="stage" aria-label="Selected vehicle">
-    <div class="stats-card">
+    <div class="stats-card stats-pin" aria-label="Stats">
       <div class="stats-head">
         <h3>Stats</h3>
-        <p class="legend"><i class="sw base"></i>Stock <i class="sw est"></i>Estimated with your parts <i class="sw rng"></i>Range</p>
+        <p class="legend"><i class="sw base"></i>Stock <i class="sw est"></i>With your parts (est.) <i class="sw rng"></i>Range</p>
       </div>
       <div id="stats"></div>
+    </div>
+  </section>
+
+  <!-- Vehicle details (scrolls) -->
+  <section class="stage" aria-label="Selected vehicle">
+    <div class="model-note" id="model-note" hidden></div>
+    <div class="stats-card">
+      <h3>Vehicle details</h3>
+      <div id="stats-notes"></div>
       <details class="est-about">
         <summary>How the estimate works</summary>
         <div id="est-about"></div>

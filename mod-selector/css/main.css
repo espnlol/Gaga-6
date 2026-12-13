@@ -104,7 +104,7 @@ select:focus, input:focus, button:focus-visible { outline: 2px solid var(--cyan)
   max-width: 1680px; margin: 0 auto;
 }
 .browser { grid-area: browser; }
-/* The 3D viewer stays pinned under the header; stats, build and mod tabs scroll beneath it. */
+/* The 3D viewer and stat bars stay pinned under the header; details, build and mod tabs scroll beneath. */
 .viewer-col {
   grid-area: viewer; min-width: 0; display: grid; gap: 8px;
   position: sticky; top: var(--head-h, 66px); z-index: 10;
@@ -154,7 +154,7 @@ select:focus, input:focus, button:focus-visible { outline: 2px solid var(--cyan)
 /* ---------- viewer ---------- */
 .viewer-wrap {
   position: relative; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line);
-  background: #07040d; height: clamp(240px, 44vh, 460px); width: 100%;
+  background: #07040d; height: clamp(220px, 38vh, 440px); width: 100%;
 }
 #viewer { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
 #viewer:active { cursor: grabbing; }
@@ -185,6 +185,21 @@ select:focus, input:focus, button:focus-visible { outline: 2px solid var(--cyan)
 .model-note code { color: var(--sun); word-break: break-all; }
 
 /* ---------- stats ---------- */
+/* Pinned, compact stat bars: two columns when the centre column is wide enough. */
+.stats-pin { padding: 8px 14px 10px; container-type: inline-size; }
+.stats-pin .stats-head { align-items: center; margin-bottom: 2px; }
+.stats-pin h3 { margin: 0; font-size: 16px; }
+.stats-pin .legend { font-size: 11px; }
+.stats-pin .stat { padding: 2px 0; }
+.stats-pin .bar { height: 9px; }
+.stats-pin .stat .sv { font-size: 15px; }
+.stats-pin .stat .sl { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.stats-pin #stats .stat { grid-template-columns: 112px minmax(0, 1fr) 86px; gap: 8px; }
+@container (min-width: 600px) {
+  .stats-pin #stats { display: grid; grid-template-columns: 1fr 1fr; column-gap: 22px; }
+}
+#stats-notes:empty { display: none; }
+#stats-notes .stat-note:first-child { margin-top: 0; }
 .stats-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
 .stats-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 .stats-card h3, .receipt h3 { margin: 0 0 8px; font: 700 20px/1.1 var(--display); text-transform: uppercase; letter-spacing: .02em; }
@@ -330,7 +345,7 @@ select:focus, input:focus, button:focus-visible { outline: 2px solid var(--cyan)
   }
   .browser.open { transform: none; }
   #v-name { font-size: 26px; }
-  .viewer-wrap { height: clamp(200px, 34vh, 340px); }
+  .viewer-wrap { height: clamp(190px, 30vh, 320px); }
   .model-note { font-size: 12px; padding: 6px 10px; }
   .stat { grid-template-columns: 110px minmax(0, 1fr) 96px; }
   .brand h1 { font-size: 21px; }
@@ -342,9 +357,13 @@ select:focus, input:focus, button:focus-visible { outline: 2px solid var(--cyan)
   .stat { grid-template-columns: 92px minmax(0, 1fr) 84px; gap: 8px; }
   .stat .sl { font-size: 13px; }
   .viewer-hud { flex-direction: column; gap: 6px; padding: 10px 12px; }
-  .viewer-wrap { height: clamp(190px, 32vh, 300px); }
+  .viewer-wrap { height: clamp(170px, 26vh, 260px); }
+  .stats-pin .legend { display: none; }
   #v-name { font-size: 24px; }
   .hud-ctrl { justify-content: flex-start; }
+}
+@media (max-height: 600px) {
+  .viewer-col { position: static; margin-top: 0; padding: 0; box-shadow: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .browser { transition: none; }

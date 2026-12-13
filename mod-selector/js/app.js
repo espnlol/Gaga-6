@@ -261,7 +261,8 @@ function renderStats() {
   if (eff.temporary) notes.push('Nitrous raises the meters only while active; not included.');
   if (B.fullKit || B.wheelKit) notes.push('Pro Build stat changes are not confirmed per vehicle, so kits are not in the estimate.');
   if (V.handling_note) notes.push(V.handling_note);
-  $('#stats').innerHTML = rows.join('') + notes.map((n) => `<p class="stat-note">${esc(n)}</p>`).join('');
+  $('#stats').innerHTML = rows.join('');
+  $('#stats-notes').innerHTML = notes.map((n) => `<p class="stat-note">${esc(n)}</p>`).join('');
 }
 
 function renderEstimateAbout() {
