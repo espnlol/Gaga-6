@@ -55,6 +55,9 @@ const total = picks.reduce((t, p) => t + p.bytes, 0);
 console.log(`${picks.length.toLocaleString()} part models${ONLY ? ` for ${ONLY}` : ''}${WHEELS ? ' including the rim and tyre library' : ''}, about ${fmt(total)}.`);
 if (DRY) { console.log('Dry run: nothing downloaded.'); process.exit(0); }
 
+console.log(`Saving to ${OUT}`);
+console.log('Only run one copy of this at a time. Checking files already on disk...');
+
 // ---- move files saved by the earlier version of this script (models/parts/<model>/<Category>/<key>.glb)
 const old = new Map();
 (function walk(dir, depth) {
@@ -68,7 +71,18 @@ const old = new Map();
 let moved = 0;
 for (const p of picks) {
   const f = old.get(p.key);
-  if (f && f !== p.file && !fs.existsSync(p.file)) { fs.mkdirSync(path.dirname(p.file), { recursive: true }); fs.renameSync(f, p.file); moved++; }
+  if (!f || f === p.file || fs.existsSync(p.file)) continue;
+  try { fs.mkdirSync(path.dirname(p.file), { recursive: true }); fs.renameSync(f, p.file); moved++; }
+  catch { /* already moved (another copy running?) or locked: the download step fetches it if it is still missing */ }
+}
+// remove the old per-category folders once they are empty
+for (const d of fs.existsSync(OUT) ? fs.readdirSync(OUT, { withFileTypes: true }) : []) {
+  if (!d.isDirectory()) continue;
+  for (const c of fs.readdirSync(path.join(OUT, d.name), { withFileTypes: true })) {
+    if (!c.isDirectory()) continue;
+    const sub = path.join(OUT, d.name, c.name);
+    try { if (!fs.readdirSync(sub).length) fs.rmdirSync(sub); } catch { /* not empty or in use: leave it */ }
+  }
 }
 if (moved) console.log(`Moved ${moved} files from the earlier folder layout.`);
 
