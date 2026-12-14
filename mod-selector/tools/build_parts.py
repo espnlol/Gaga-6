@@ -52,6 +52,7 @@ def rule_for(rest):
         if 'skirt' in r: return 'skirt'
         return 'flare-r'
     if re.match(r'offr_', r): return 'beside'
+    if re.match(r'lights_bon', r): return 'hood-lights'
     for pat, rule in [
         (r'bumf_canards|canard', 'canard'), (r'(bumf|bumpf)_offr', 'bar-f'), (r'bumpf?_\d+_platemount', 'beside'),
         (r'(bumf|bumpf|front)(_|$)', 'bumf'), (r'splitter', 'splitter'),

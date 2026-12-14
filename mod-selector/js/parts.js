@@ -110,6 +110,21 @@ export class PartRig {
     return box.isEmpty() ? null : box;
   }
 
+  /**
+   * The lid at one end of the car: { name, box } or null. Front-engined cars call the front lid 'bonnet' and the
+   * rear one 'boot'; mid- and rear-engined cars (Thrax...) call the FRONT trunk lid 'boot'. So go by where it sits.
+   */
+  lid(end) {
+    const cz = (this.body.min.z + this.body.max.z) / 2;
+    for (const name of end === 'front' ? ['bonnet', 'boot'] : ['boot', 'bonnet']) {
+      const box = this.boneBox(name);
+      if (!box) continue;
+      const atFront = ((box.min.z + box.max.z) / 2 - cz) * this.f > 0;
+      if (atFront === (end === 'front')) return { name, box };
+    }
+    return null;
+  }
+
   /** Extreme of the stock points inside a region: which = 'maxY' | 'minY' | 'minX' | 'maxX' | 'minZ' | 'maxZ'. */
   extreme(which, { x0 = -1e9, x1 = 1e9, y0 = -1e9, y1 = 1e9, z0 = -1e9, z1 = 1e9 } = {}) {
     const a = which[3].toLowerCase(), max = which.startsWith('max');
@@ -229,7 +244,7 @@ export class PartRig {
   hidesFor(rule, key) {
     const side = sideOf(key);
     return {
-      bumf: ['bumper_f'], bumr: ['bumper_r'], hood: ['bonnet'], spoiler: ['spoiler'], grille: ['grille', 'grill'],
+      bumf: ['bumper_f'], bumr: ['bumper_r'], hood: [this.lid('front')?.name || 'bonnet'], spoiler: ['spoiler'], grille: ['grille', 'grill'],
       mirror: side ? [`mirror_${side}`] : [],
     }[rule] || [];
   }
@@ -274,18 +289,26 @@ export class PartRig {
         return { x: [xOut, (out < 0 ? b.min.x : b.max.x) + out * 0.03], y: ['c', mid(b, 'y')], z: [zF, fwd(frontZ, -0.02)] };
       }
       case 'hood': {
-        const b = this.boneBox('bonnet');
+        const b = this.lid('front')?.box;
         return b && { x: ['c', cx], y: ['min', b.min.y], z: ['c', mid(b, 'z')] };
       }
+      case 'hood-lights': {
+        // off-road lights bolted on the hood, at its windscreen end
+        const b = this.lid('front')?.box;
+        if (!b) return null;
+        const zb = fwd(b[zB].z, 0.06), zf = fwd(zb, size.z);
+        const top = this.extreme('maxY', { x0: cx - size.x / 2, x1: cx + size.x / 2, z0: Math.min(zb, zf), z1: Math.max(zb, zf), y1: b.max.y + 0.05 }) ?? b.max.y;
+        return { x: ['c', cx], y: ['min', top - 0.01], z: [zB, zb] };
+      }
       case 'deflector': {
-        const b = this.boneBox('bonnet');
+        const b = this.lid('front')?.box;
         if (!b) return null;
         const zf = b[zF].z;
         const top = this.extreme('maxY', { x0: cx - 0.3, x1: cx + 0.3, z0: zf, z1: fwd(zf, -0.2) }) ?? b.max.y;
         return { x: ['c', cx], y: ['min', top - 0.04], z: [zF, fwd(zf, 0.02)] };
       }
       case 'spoiler': {
-        const b = this.boneBox('boot');
+        const b = this.lid('rear')?.box;
         const back = b ? b[zB].z : rearZ;
         const zBack = fwd(back, 0.03), zFront = fwd(zBack, size.z);
         const top = this.extreme('maxY', { x0: cx - size.x / 2, x1: cx + size.x / 2, z0: zBack, z1: zFront, y0: B.min.y + 0.3 }) ?? (b ? b.max.y : B.max.y - 0.4);
@@ -349,7 +372,7 @@ export class PartRig {
       case 'tow-f': { const p = this.pos('mod_towingf_attach'); return p && { x: ['c', p.x], y: ['c', p.y], z: ['c', p.z] }; }
       case 'tow-r': { const p = this.pos('mod_towingr_attach'); return p && { x: ['c', p.x], y: ['c', p.y], z: ['c', p.z] }; }
       case 'snorkel': {
-        const b = this.boneBox('bonnet');
+        const b = this.lid('front')?.box;
         if (!b) return null;
         const zc = b[zB].z;
         const sxr = this.extreme(s < 0 ? 'maxX' : 'minX', { y0: b.min.y - 0.2, y1: b.max.y, z0: zc - 0.4, z1: zc + 0.4 }) ?? (s < 0 ? B.max.x : B.min.x);
@@ -451,5 +474,6 @@ function bake(gltf) {
     mesh.name = m.name;
     group.add(mesh);
   });
-  return { group, rootOffset: root ? root.position.clone() : null };
+  // a root at (0,0,0), give or take quantisation noise, says nothing about where the part sat
+  return { group, rootOffset: root && root.position.lengthSq() > 1e-4 ? root.position.clone() : null };
 }
