@@ -12,7 +12,19 @@
 import * as THREE from 'three';
 
 const V3 = () => new THREE.Vector3();
-const sideOf = (key) => (/_(l|lf|lr)(_|$)/.test(key) ? 'l' : /_(r|rf|rr)(_|$)/.test(key) ? 'r' : null);
+// _l/_lf/_lr = left, _r/_rf/_rr = right; dside/pside = driver/passenger side (left/right in Leonida)
+const sideOf = (key) => (/dside/.test(key) ? 'l' : /pside/.test(key) ? 'r'
+  : /_(l|lf|lr)(_|$)/.test(key) ? 'l' : /_(r|rf|rr)(_|$)/.test(key) ? 'r' : null);
+
+// Typical leftover error of each fitting rule against the game's own placement (tools/measure_parts.md):
+// [outward, up, forward] in metres, added after the rule. Only rules with at least 3 measured parts.
+const RULE_FIX = {
+  canard: [0.036, 0.010, -0.293], sidestep: [-0.068, 0.047, 0.137], 'skirt-split': [-0.018, 0.045, 0.001],
+  'roof-lights': [0, -0.012, 0.020], mirror: [0.099, 0.028, 0.001], 'bar-r': [0, -0.126, 0.131],
+  skidplate: [0, 0.139, -0.315], cage: [0, 0.011, 0.161], snorkel: [-0.188, 0.104, 0.089], bullbar: [0, 0.193, -0.016],
+  'bar-f': [0, 0.136, -0.077], 'flare-f': [0.051, 0.209, -0.010], 'roof-rack': [0, 0.006, 0.151],
+  exhaust: [0.160, 0.026, -0.861], fender: [-0.023, 0.112, -0.381], skirt: [-0.011, 0.040, -0.012],
+};
 
 export class PartRig {
   static baked = new Map(); // url -> Promise<{ group, rootOffset }>
@@ -148,7 +160,7 @@ export class PartRig {
   }
 
   /**
-   * Show one menu item. item = { slot, keys: [...], rule, folder }.
+   * Show one menu item. item = { keys: [...], rule, folder, at?: { key: [x, y, z] centre relative to the chassis bone } }.
    * Resolves to { placed: 'exact'|'fitted'|'beside'|'replaced'|'nofit', missing: [keys] }.
    */
   async set(slot, item) {
@@ -167,7 +179,7 @@ export class PartRig {
     for (const { key, gltf } of results) {
       if (!gltf) continue;
       if (item.rule === 'rim' || item.rule === 'tyre') how.add(this.fitWheels(entry, gltf, item.rule));
-      else how.add(this.placeBody(entry, key, gltf, item.rule));
+      else how.add(this.placeBody(entry, key, gltf, item.rule, item.at?.[key]));
     }
     const placed = how.has('nofit') ? 'nofit' : how.has('beside') ? 'beside' : how.has('fitted') ? 'fitted' : how.has('replaced') ? 'replaced' : how.size ? 'exact' : null;
     return { placed, missing };
@@ -205,7 +217,7 @@ export class PartRig {
   }
 
   /* ---------------- body parts ---------------- */
-  placeBody(entry, key, part, rule) {
+  placeBody(entry, key, part, rule, at) {
     const obj = part.group.clone(true);
     obj.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
     obj.updateMatrixWorld(true);
@@ -213,17 +225,27 @@ export class PartRig {
     if (pb.isEmpty()) return 'beside';
     const size = pb.getSize(V3());
 
-    // exact: a non-mesh root node with an offset = where the vehicle origin sat in the part file
+    // exact: (1) the part's centre as measured in one of the game's stock configurations of this vehicle, or
+    // (2) a non-mesh root node with an offset = where the vehicle origin sat in the part file
     const chassis = this.pos('chassis');
     let how;
-    if (part.rootOffset && chassis) {
-      obj.position.copy(chassis).sub(part.rootOffset);
+    if (at && chassis && !this.noExact) {
+      obj.position.set(chassis.x + at[0] - (pb.min.x + pb.max.x) / 2, chassis.y + at[1] - (pb.min.y + pb.max.y) / 2, chassis.z + at[2] - (pb.min.z + pb.max.z) / 2);
+      how = 'exact';
+    } else if (part.rootOffset && chassis && !this.noExact && this.attachBone(key)) {
+      // the offset is measured from the bone the part hangs on, not always the chassis
+      obj.position.copy(this.pos(this.attachBone(key))).sub(part.rootOffset);
       how = 'exact';
     } else {
       const t = this.rule(rule, key, size);
       if (t) {
         const at = (ax, [edge, val]) => val - (edge === 'c' ? (pb.min[ax] + pb.max[ax]) / 2 : pb[edge][ax]);
         obj.position.set(at('x', t.x), at('y', t.y), at('z', t.z));
+        const fix = RULE_FIX[rule];
+        if (fix) {
+          const sd = sideOf(key), out = sd === 'l' ? this.s : sd === 'r' ? -this.s : 0;
+          obj.position.x += out * fix[0]; obj.position.y += fix[1]; obj.position.z += this.f * fix[2];
+        }
         how = 'fitted';
       } else {
         // line unplaced parts up along the car's side, front to back, so they never overlap
@@ -239,6 +261,33 @@ export class PartRig {
     this.car.add(obj);
     entry.objs.push(obj);
     return how;
+  }
+
+  /**
+   * The bone a part file's root offset is measured from, worked out by matching 1,119 parts against the game's
+   * own stock configurations. null = the offset is not reliable for this kind of part (use the fitting rule).
+   */
+  attachBone(key) {
+    const sd = sideOf(key) || 'l';
+    const pick = (...names) => names.find((n) => this.rest.has(n)) || 'chassis';
+    if (/exhaust_(l|r)f_/.test(key)) return pick('engineblock'); // side pipes coming off the engine
+    if (/_exh(aust)?(_|$)/.test(key)) return pick(`mod_attach_exhaust_${sd}r`, 'exhaust_pipe_break');
+    if (/_pickup$|_tb_|towbar|dangle_mount|flatbed|towbed/.test(key)) return pick('mod_bed_attach');
+    if (/aerial/.test(key)) {
+      if (/mnt_0[67]|lr_mnt_05_x2/.test(key)) return pick('mod_bed_attach');
+      if (/offr_mnt_0[2-5]$/.test(key)) return pick('wing_lf');
+      return 'chassis';
+    }
+    if (/mirror/.test(key) && this.rest.has('handlebars_mod_attach') && !/sprtbk/.test(key)) return 'handlebars_mod_attach';
+    if (/snorkel/.test(key)) return pick('wing_rf');
+    if (/curbfeeler.*x2_\d+_(l|r)f$/.test(key)) return pick(`wing_${sd}f`);
+    if (/bullbar_light/.test(key)) return pick('bullbar_attach');
+    if (/platemount_f|bumpf_\d+_platemount|plate_plinth_stock/.test(key)) return pick('bumper_f');
+    if (/plate_reader.*rear_mount/.test(key)) return pick('boot');
+    if (/headlightcase_lf/.test(key)) return pick('attach_spot_x2a_fs');
+    if (/headlightcase_rf/.test(key)) return pick('attach_spot_x2b_fs');
+    if (/_(bumr|bumper_r)_\d+$/.test(key)) return null; // plain rear bumpers: no bone explains the offset
+    return 'chassis';
   }
 
   hidesFor(rule, key) {
@@ -271,8 +320,14 @@ export class PartRig {
       return { front, back, topAt: (z0, z1) => this.extreme('maxY', { x0: cx - 0.4, x1: cx + 0.4, z0, z1 }) ?? top };
     };
     switch (rule) {
-      case 'bumf': return bf && { x: ['c', cx], y: ['min', bf.min.y], z: [zF, frontZ] };
-      case 'bumr': return br && { x: ['c', cx], y: ['min', br.min.y], z: [zB, rearZ] };
+      case 'bumf': return { x: ['c', cx], y: ['min', bf ? bf.min.y : B.min.y + 0.12], z: [zF, frontZ] };
+      case 'bumr': return { x: ['c', cx], y: ['min', br ? br.min.y : B.min.y + 0.12], z: [zB, rearZ] };
+      case 'fender': {
+        // trims and badges on the front wing (fender), above the front wheel
+        if (!wf) return null;
+        const sx = sideX(wf.y, wf.y + 0.5, wf.z - 0.6, wf.z + 0.6);
+        return { x: [xOut, sx + out * 0.005], y: ['c', wf.y + 0.25], z: ['c', wf.z] };
+      }
       case 'bar-f': return { x: ['c', cx], y: ['c', (bf ? mid(bf, 'y') : B.min.y + 0.4) - 0.03], z: [zF, fwd(frontZ, 0.08)] };
       case 'bar-r': return { x: ['c', cx], y: ['c', br ? mid(br, 'y') : B.min.y + 0.4], z: [zB, fwd(rearZ, -0.08)] };
       case 'bullbar': return { x: ['c', cx], y: ['min', (bf ? bf.min.y : B.min.y + 0.2) - 0.04], z: [zB, fwd(frontZ, 0.02)] };
@@ -350,7 +405,7 @@ export class PartRig {
         return { x: [xOut, sx + out * 0.05], y: ['c', w.y + 0.12], z: ['c', w.z] };
       }
       case 'exhaust': {
-        const p = this.pos('mod_attach_exhaust_lr') || this.pos('exhaust') || this.pos('exhaust_2');
+        const p = this.pos(`mod_attach_exhaust_${side}r`) || this.pos('mod_attach_exhaust_lr') || this.pos('exhaust') || this.pos('exhaust_2');
         if (!p) return null;
         const wide = size.x > 0.6;
         return { x: ['c', wide ? cx : p.x], y: ['c', p.y], z: [zB, fwd(p.z, -0.05)] };

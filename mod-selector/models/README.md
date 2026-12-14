@@ -83,10 +83,15 @@ and quad wheels are offered only for bikes and ATVs.
 The part files are centred on themselves, so where a part sat on the car is mostly lost. `js/parts.js` places each one
 and the card says which way it was done:
 
-- **Exact position:** the part file still carries its offset from the vehicle origin (many exhausts, roof racks, rear
-  bash bars and plate mounts).
+- **Exact position:** where it is known exactly. 1,119 part files appear in one of LeonidaPedia's stock vehicle
+  configurations (`vehicle_config/<model>/<n>.glb`), which hold the parts where the game puts them; their positions,
+  measured against the chassis bone, are in `data/parts.json` (`pos`). For other parts, many files (exhausts, roof racks,
+  aerials, rear bash bars, plate mounts) still carry an offset from the bone they attach to (`chassis`, an exhaust mount,
+  the pickup bed, a wing or the front bumper), and `js/parts.js` works out that bone from the file name.
+  See `tools/measure_parts.md` for how this was measured and checked.
 - **Approximate position:** a placement rule per part type, measured against the car's own skeleton and the stock
-  bodywork skinned to each bone (front bumper, bonnet, boot, roof, sills, wheels...). The stock part it replaces is hidden.
+  bodywork skinned to each bone (front bumper, bonnet, boot, roof, sills, wheels...), with a small per-type correction
+  measured against the exact positions above. The stock part it replaces is hidden. Expect these to be close, not perfect.
 - **Replaces the stock rims/tyres:** the car file names its stock wheel meshes; the new rim or tyre is turned to the
   axle and scaled to the stock wheel size.
 - **Position unknown:** no rule fits, so the part is shown on the floor beside the car.

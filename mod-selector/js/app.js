@@ -470,7 +470,7 @@ function previewStatusHTML(cid, items) {
   const total = items.find((i) => i.value === sel)?.keys.length || 0;
   if (!st.placed) return `<span class="pv-bad">Not downloaded.</span> Run <code>${esc(getPartsCmd())}</code> in the mod-selector folder, then pick it again.`;
   const how = {
-    exact: '<span class="pv-ok">Exact position</span>, taken from the part file.',
+    exact: '<span class="pv-ok">Exact position</span>, as the game places it.',
     fitted: '<span class="pv-warn">Approximate position</span>: the part file doesn\'t say where it goes, so the site fitted it to the car\'s shape.',
     beside: '<span class="pv-bad">Position unknown</span>: shown on the floor beside the car.',
     nofit: '<span class="pv-bad">Can\'t swap wheels on this model</span>: its file doesn\'t name the stock wheels.',
@@ -525,7 +525,8 @@ async function setPreview(cid, value) {
   if (item) { PV.sel[cid] = value; PV.status[cid] = { state: 'loading' }; } else { delete PV.sel[cid]; delete PV.status[cid]; }
   refreshPreviews();
   const v = V;
-  const res = await viewer.setPart(cid, item && { keys: item.keys, rule: item.rule, folder: item.folder });
+  const at = item && D.parts.pos ? Object.fromEntries(item.keys.filter((k) => D.parts.pos[k]).map((k) => [k, D.parts.pos[k]])) : null;
+  const res = await viewer.setPart(cid, item && { keys: item.keys, rule: item.rule, folder: item.folder, at });
   if (v !== V || PV.sel[cid] !== (item ? value : undefined)) return; // vehicle or choice changed meanwhile
   if (item) PV.status[cid] = res || { placed: null, missing: item.keys };
   refreshPreviews();

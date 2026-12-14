@@ -46,7 +46,17 @@ PERF = re.compile(r'(^|_)(intakes?|induction|blower|turbo|supercharger|engine|st
 def rule_for(rest):
     """Placement rule the viewer uses when the part file carries no offset of its own."""
     r = rest
-    if re.match(r'(body_kit_widearch|dre_)', r):
+    if r.startswith('dre_'):  # the Dubsta "dre" kit: grill, arches, roof, exhausts... named after their spot
+        r = r[4:]
+        if r.startswith('arch'): return 'flare-f'
+        if 'sparewheel' in r: return 'beside'
+        return rule_for(r)
+    if re.match(r'wing_(l|r)f?(_|$)', r): return 'fender'      # "wing" = front fender: trims and badges
+    if 'curbfeeler' in r: return 'beside'
+    if 'plate_reader' in r: return 'beside' if 'rear' in r else 'roof-lights'
+    if re.match(r'arches_(l|r)f(_|$)', r): return 'flare-f'
+    if re.match(r'arches', r): return 'flare-r'
+    if re.match(r'body_kit_widearch', r):
         if 'wing' in r: return 'flare-f'
         if 'bumf' in r: return 'flare-bumf'
         if 'skirt' in r: return 'skirt'
@@ -111,7 +121,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--manifest', required=True)
     ap.add_argument('--mods', required=True)
+    ap.add_argument('--positions', default=str(ROOT / 'tools' / 'inputs' / 'part_positions.json'),
+                    help='part centres measured in the game stock configurations (tools/measure_parts.md)')
     a = ap.parse_args()
+    positions = json.load(open(a.positions)) if Path(a.positions).exists() else {}
 
     vehicles = json.load(open(ROOT / 'data' / 'vehicles.json'))['vehicles']
     vtype = {}
@@ -168,15 +181,21 @@ def main():
                      'Models are fetched by tools/get_parts.mjs from LeonidaPedia.',
            'source': 'LeonidaPedia model manifest + vehicle_mods (game build 1.0.2.1)',
            'url_base': 'https://leonidapedia.wiki/media/models/vehicle_part/',
-           'vehicles': {}, 'wheels': wheels}
+           'vehicles': {}, 'wheels': wheels,
+           '_about_pos': 'pos: part model name -> [x, y, z] of its centre relative to the chassis bone, in metres, '
+                         'measured where the game places it in one of the vehicle\'s stock configurations (exact placement).',
+           'pos': {}}
     for g in groups.values():
         out['vehicles'].setdefault(g['owner'], []).append([g['cat'], g['rule'], g['name'], g['label'], g['price'], g['keys'], g['bytes']])
+        for k in g['keys']:
+            if k in positions: out['pos'][k] = positions[k]['rel']
     (ROOT / 'data' / 'parts.json').write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')))
     n = sum(len(v) for v in out['vehicles'].values())
     print(f"{total} part files in {n} menu items for {len(out['vehicles'])} vehicle models; {named} items named from the game's shop data;"
           f" {len(wheels['rims'])} rims, {len(wheels['tyres'])} tyres")
     rc = collections.Counter(g['rule'] for g in groups.values())
     print('rules:', rc.most_common())
+    print(f"{len(out['pos'])} part files have their exact in-game position")
 
 if __name__ == '__main__':
     main()
