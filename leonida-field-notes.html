@@ -1,10 +1,4 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-</head>
-<body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body>
 <title>Leonida Chapter 1 Field Notes</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -112,6 +106,7 @@ details.hide .body ul.check{margin-top:12px}
 code.cheat{display:inline-block;margin-top:6px;font-family:var(--f-body);font-size:1.25em;letter-spacing:.15em;white-space:normal;word-break:break-word}
 .meta-na{display:inline-block;margin-top:4px;font-style:italic}
 ul.check .t .pay{font-family:var(--f-mono);font-size:12px;color:var(--teal);margin-left:6px;white-space:nowrap}
+@media (max-width:600px){ul.check .t .pay{white-space:normal;overflow-wrap:anywhere}}
 ol.mstep{margin:10px 0 0;padding-left:22px;display:grid;gap:6px}
 ol.mstep li::marker{font-family:var(--f-mono);color:var(--teal)}
 .unl3{display:grid;gap:4px;margin:10px 0 0;padding:10px 12px;border:1px dashed var(--line);border-radius:6px;font-size:14px}
@@ -295,7 +290,7 @@ mark.qm{background:color-mix(in srgb,var(--sun) 35%,transparent);color:inherit;b
 
 <div class="wrap">
   <header class="top">
-    <div class="eyebrow">Story mode · Chapters 1–4 · compiled Nov 21, Chapter 4 rechecked, GTABase map pins, Gym and Cameos tabs added Dec 14, 2026</div>
+    <div class="eyebrow">Story mode · Chapters 1–4 · compiled Nov 21, Chapter 4 rechecked, GTABase map pins, Gym and Cameos tabs added Dec 14, Easter Eggs tab added Dec 19, 2026</div>
     <h1>Leonida <span>Field Notes</span></h1>
     <p class="lede">Routes, missables, money, free guns, rare cars and Easter eggs, put together from launch-week guides and player posts. The game came out on Nov 19, so check the chip on each entry to see how solid it is. Tick items off as you go; your progress is saved in this browser.</p>
     <div class="legend">
@@ -320,6 +315,7 @@ mark.qm{background:color-mix(in srgb,var(--sun) 35%,transparent);color:inherit;b
       <button type="button" class="tab" role="tab" id="tab-rel" aria-controls="panel-rel" aria-selected="false">Relationship <small>Jason &amp; Lucia</small></button>
       <button type="button" class="tab" role="tab" id="tab-gym" aria-controls="panel-gym" aria-selected="false">Gym <small>Get &amp; stay ripped</small></button>
       <button type="button" class="tab" role="tab" id="tab-cam" aria-controls="panel-cam" aria-selected="false">Cameos <small>Celebs &amp; rewards</small></button>
+      <button type="button" class="tab" role="tab" id="tab-eggs" aria-controls="panel-eggs" aria-selected="false">Easter eggs <small>Secrets &amp; rewards</small></button>
       <button type="button" class="tab" role="tab" id="tab-watch" aria-controls="panel-watch" aria-selected="false">Watches <small>All 34</small></button>
       <button type="button" class="tab" role="tab" id="tab-cheats" aria-controls="panel-cheats" aria-selected="false">Cheats <small>All 61</small></button>
     </div>
@@ -398,6 +394,16 @@ mark.qm{background:color-mix(in srgb,var(--sun) 35%,transparent);color:inherit;b
       <li><a href="#cam-story">In the story</a></li>
       <li><a href="#cam-radio">Radio &amp; podcasts</a></li>
       <li><a href="#cam-sources">Sources</a></li>
+    </ol>
+    <ol id="toclist19" class="toclist" hidden>
+      <li><a href="#eg-how">Best rewards</a></li>
+      <li><a href="#eg-quests">Secret quests</a></li>
+      <li><a href="#eg-mysteries">Mysteries &amp; codes</a></li>
+      <li><a href="#eg-free">Free cars &amp; loot</a></li>
+      <li><a href="#eg-horror">Horror &amp; weird</a></li>
+      <li><a href="#eg-nods">Nods &amp; references</a></li>
+      <li><a href="#eg-map">Map pins</a></li>
+      <li><a href="#eg-sources">Sources</a></li>
     </ol>
     <ol id="toclist15" class="toclist" hidden>
       <li><a href="#watch-how">How they work</a></li>
@@ -812,8 +818,8 @@ mark.qm{background:color-mix(in srgb,var(--sun) 35%,transparent);color:inherit;b
       <ul class="check">
         <li><input type="checkbox" id="e1"><label class="t" for="e1"><b>Bigfoot (the "Skunk Ape")</b> <span class="chip c-ok">Solid</span><span class="meta">Best place to check is Cottonmouth Lake, just south of Hamlet. Follow him to an effigy for a cutscene. Tied to the three Kirk stranger missions, which count toward 100% and the Strangers &amp; Freaks trophy.</span></label></li>
         <li><input type="checkbox" id="e2"><label class="t" for="e2"><b>UFO abduction</b> <span class="chip c-ok">Solid</span><span class="meta">Night event (around 2 AM) on the rural roads near the Starlet Motel, Kelly County, east of Port Gellhorn. Look for a parked car with flickering headlights and clothes nearby, follow the trail into the woods, then go back to the car and the UFO takes you. Hidden bronze trophy "The Truth Is Out There." Go alone: one guide says a call from your partner can stop it. Guides disagree on whether it needs Chapter 1 finished or Chapter 2 started. Not needed for 100%. <i>(Rechecked Nov 27.)</i></span></label></li>
-        <li><input type="checkbox" id="e8"><label class="t" for="e8"><b>Cool Dog and Dog Island</b> <span class="chip c-ok">Solid</span><span class="meta">Get stranded in the water out in Gambit Bay with no boat (it's right by Key Lento) and wait for barking. A jet-skiing dog in goggles rescues you and takes you to an island full of dogs. Play fetch and look around for a wallet with about $1,200.</span></label></li>
-        <li><input type="checkbox" id="e3"><label class="t" for="e3"><b>An actual Easter egg</b><span class="meta">A nest of eggs on top of a radio tower in Vice-Dale County. The climb takes about 6 minutes.</span></label></li>
+        <li><input type="checkbox" id="e8"><label class="t" for="e8"><b>Cool Dog and Dog Island</b> <span class="chip c-ok">Solid</span><span class="meta">Get stranded in the water out in Gambit Bay with no boat (it's right by Key Lento) and wait for barking. A jet-skiing dog in goggles rescues you and takes you to an island full of dogs. Play fetch and look around for a wallet with about $1,200 and a pair of sunglasses. More on the <a href="#eg-q21">Easter eggs tab</a>.</span></label></li>
+        <li><input type="checkbox" id="e3"><label class="t" for="e3"><b>An actual Easter egg</b> <span class="chip c-ok">Solid</span><span class="meta">A nest of eggs on top of the <b>Bluegrass Antenna Mast</b>, the giant radio mast north of Hamlet in Vice-Dale County. The climb takes 6 to 7 minutes. Throw an egg for a short windshield cutscene. No reward.</span></label></li>
         <li><input type="checkbox" id="e4"><label class="t" for="e4"><b>Throwbacks at Jason's house</b><span class="meta">Wade from GTA V on a podcast, Fabien LaRouche in a gym magazine, a GTA IV memoir, an "ASS MAN" plate, and reportedly the boat stolen from Michael in GTA V sitting in the yard.</span></label></li>
         <li><input type="checkbox" id="e5"><label class="t" for="e5"><b>Dexter's apartment</b><span class="meta">Washington Island, near the Top Fun Drones shop on Vice Beach.</span></label></li>
         <li><input type="checkbox" id="e6"><label class="t" for="e6"><b>Mount Chiliad bar talk</b><span class="meta">Two NPCs in an early story bar talk about the Chiliad jetpack bunker.</span></label></li>
@@ -2668,14 +2674,14 @@ mark.qm{background:color-mix(in srgb,var(--sun) 35%,transparent);color:inherit;b
           <tr><td><b>Collectibles</b></td><td>Yellow Loot Boxes 956 · SCOOP Containers 377 · Meteorites 329 · Hidden Packages 291 · Magazines &amp; Books 130 · Cocaine Flamingos 118 · Ahol Street Art 113 · Doubloons 99 · Clothing Pickups 69 · Style Magazines 45 · Treasures 42 · Luxury Watches 38 · WAiNK Curiosities 35 · Underwater Discoveries 33 · WAiNK Landmarks 31 · WAiNK Sculptures 23 · No Flusher Tags 17 · Vice City Portal steps 14 · Shipwrecks 12 · Comics 8 · Unique Playlists 8 · Book Swaps 7 · Messages in a Bottle 6 · 1010 Murals 5 · Peewees Billboards 4</td></tr>
           <tr><td><b>Collectible card sets</b></td><td>18 sets: Vice City Club De Fútbol 30 · Jack of Hearts Dancers 36 · Nine1Nine Dancers 36 · Ed Comics Universe 36 · Right Wing: America's Hero 36 · The Legends of Ratface 36 · Vice City Flamingos 24 · Vice City Narcos 24 · America's Next Top Hooker 24 · Liberty City Swingers 24 · Liberty City Wrath 24 · Vice City Manatees 24 · Liberty City Penetrators 24 · Los Santos Corkers 24 · Los Santos Panic 24 · Los Santos Pounders 24 · Delights Dancers 18 · Backyard Wrestling 12 (480 cards; every set now pins a clean 12, 18, 24, 30 or 36)</td></tr>
           <tr><td><b>Vehicles &amp; weapons</b></td><td>Standout Vehicles 291 · Unique Weapons 130 (game says 130) · Weapon Pickups 203 · Vehicle Spawns 420 · Randy's Vehicle Requests 26 · Wyman's Classic Car parts 15 · Garages 21 · Safehouses 5 · Mod Shops 14 · Pay 'n' Sprays 19 · Ammu-Nations 24 · Parachuting 38 · Armor Pickups 2</td></tr>
-          <tr><td><b>World</b></td><td>Easter Eggs 244 · Landmarks 63 · Helipads 56 · Bars 143 · Street Food 167 · Cafes 115 · Convenience Stores 72 · ATMs 227 · Bus Stops 307 · EV Chargers 126 · Parking Garages 34</td></tr>
+          <tr><td><b>World</b></td><td>Easter Eggs 247 · Landmarks 63 · Helipads 56 · Bars 143 · Street Food 167 · Cafes 115 · Convenience Stores 72 · ATMs 227 · Bus Stops 307 · EV Chargers 126 · Parking Garages 34</td></tr>
         </tbody>
       </table></div>
     </div></details></section>
 
     <section id="map-eggs161">
       <details class="grp" open><summary class="gs"><h2>Easter egg hunt list</h2><span class="gc"></span></summary><div class="gb">
-      <p class="sub">GTABase mapped <b>161 Easter eggs</b> when this list was built and <b>244</b> by Dec 14. These are the standouts; every pin is in the table below. Names come straight from GTABase; open its Easter egg map for exact pins.</p>
+      <p class="sub">GTABase mapped <b>161 Easter eggs</b> when this list was built and <b>247</b> by Dec 19. These are the standouts; every pin is in the table below. Names come straight from GTABase; open its Easter egg map for exact pins.</p>
       <ul class="check">
         <li><input type="checkbox" id="egg-vice-city-portal-4-steps"><label class="t" for="egg-vice-city-portal-4-steps"><b>Vice City Portal (4 steps)</b> <span class="chip c-warn">GTABase</span><span class="meta">A four-step hidden sequence. GTABase lists Step 1, 2, 3 and a Final Step.</span></label></li>
         <li><input type="checkbox" id="egg-bunker-door-code-3612"><label class="t" for="egg-bunker-door-code-3612"><b>Bunker (door code 3612)</b> <span class="chip c-warn">GTABase</span><span class="meta">A bunker with a keypad; the code is 3612. GTABase also lists a separate "Cloned Bodies Bunker".</span></label></li>
@@ -2704,27 +2710,28 @@ mark.qm{background:color-mix(in srgb,var(--sun) 35%,transparent);color:inherit;b
         <li><input type="checkbox" id="egg-mushroom-trip"><label class="t" for="egg-mushroom-trip"><b>Mushroom Trip</b> <span class="chip c-warn">GTABase</span><span class="meta">A trip sequence.</span></label></li>
         <li><input type="checkbox" id="egg-exploding-beached-whale"><label class="t" for="egg-exploding-beached-whale"><b>Exploding Beached Whale</b> <span class="chip c-warn">GTABase</span><span class="meta">Exactly what it sounds like.</span></label></li>
       </ul>
-    <details class="sg"><summary class="gs"><h3>Every Easter egg pin on the map <span class="isl">244</span></h3><span class="gc"></span></summary><div class="gb"><p class="sub">All 244 Easter egg pins on GTABase's interactive map on Dec 14 (up from 166 on Dec 6), sorted by the closest place label on that map. That label is only a rough pointer (a pin on the edge of one town can sit closer to the next town's label), so open GTABase's map for the exact spot. Descriptions are GTABase's and its members'; many are single reports, so treat them as unconfirmed. Use the search box to find one by name.</p><div class="tbl fit"><table><thead><tr><th>Egg and closest map label</th><th>What's there</th></tr></thead><tbody>
+    <details class="sg"><summary class="gs"><h3>Every Easter egg pin on the map <span class="isl">247</span></h3><span class="gc"></span></summary><div class="gb"><p class="sub">All 247 Easter egg pins on GTABase's interactive map on Dec 19 (up from 244 on Dec 14 and 166 on Dec 6; GTABase also renamed or merged about 40 older pins), sorted by the closest place label on that map. That label is only a rough pointer (a pin on the edge of one town can sit closer to the next town's label), so open GTABase's map for the exact spot. Descriptions are GTABase's and its members'; many are single reports, so treat them as unconfirmed. Use the search box to find one by name.</p><div class="tbl fit"><table><thead><tr><th>Egg and closest map label</th><th>What's there</th></tr></thead><tbody>
+<tr><td><b>#NoFlushers QR Code</b><br><span class="isl">Ambrosia</span></td><td>In the bathroom of The Thirsty Wolf. Scan the QR code with WAiNK.</td></tr>
 <tr><td><b>#NoFlushers QR Code</b><br><span class="isl">Ambrosia</span></td><td>Next to the left entrance of the toilet block.</td></tr>
-<tr><td><b>Buddy? Check on Kyle</b><br><span class="isl">Ambrosia</span></td><td>Kyle sent you a strange message. When you stop by, you find him transforming into…?. Help him!</td></tr>
 <tr><td><b>Crocodile in a Cupboard</b><br><span class="isl">Ambrosia</span></td><td>In the building next to the dam.</td></tr>
-<tr><td><b>Dog in an Alien Costume</b><br><span class="isl">Ambrosia</span></td><td>Can be scanned with WAiNK for the collection.</td></tr>
+<tr><td><b>Dog Garage</b><br><span class="isl">Ambrosia</span></td><td>Open the garage to find 3 barking dogs.</td></tr>
 <tr><td><b>Kidnap Torture Chair</b><br><span class="isl">Ambrosia</span></td><td>A chair on a tarp in the garage, with ropes and blood.</td></tr>
 <tr><td><b>Old Goliath Tree Carving</b><br><span class="isl">Ambrosia</span></td><td>If you are carrying a knife, you can check this tree and there will be an interaction where you will carve the initials "J+L" in a heart, doing this will give a big boost to the relationship stat Must have a knife to do this, if you don't have one you can buy one at the nearby Ammu-Nation</td></tr>
 <tr><td><b>Pizza on the Roof (Breaking Bad reference)</b><br><span class="isl">Ambrosia</span></td><td>A pizza on the roof, a nod to Breaking Bad.</td></tr>
 <tr><td><b>Porn Studio Basement</b><br><span class="isl">Ambrosia</span></td><td>In the basement at the side of the house: go down and check it out. The other small shed has the materials for a porn shoot.</td></tr>
-<tr><td><b>QR Code (The Thirsty Wolf)</b><br><span class="isl">Ambrosia</span></td><td>A QR code in the bathroom to scan with Waink. A message arrives after a moment, which may lead to more.</td></tr>
 <tr><td><b>Rottweiler House</b><br><span class="isl">Ambrosia</span></td><td>Three Rottweilers locked in a house full of poop. Jason and Lucia comment on the smell. No loot.</td></tr>
 <tr><td><b>Sex Toy Shed</b><br><span class="isl">Ambrosia</span></td><td>A small shed full of sex toys.</td></tr>
+<tr><td><b>Sex Toys by the Dumpsters</b><br><span class="isl">Ambrosia</span></td><td>Sex toys lying next to the dumpsters.</td></tr>
 <tr><td><b>Skydiving Accident</b><br><span class="isl">Ambrosia</span></td><td>A skydiver hangs from a tree on the cliff, tangled in his parachute.</td></tr>
 <tr><td><b>Spaceship Sighting</b><br><span class="isl">Ambrosia</span></td><td>Go to the roof of the Spaceship House at night and sit on the chair: after a few seconds you see the spaceship.</td></tr>
-<tr><td><b>Tommy Vercetti? (vineyard)</b><br><span class="isl">Ambrosia</span></td><td>An old man drinking red wine with a woman, talking in an Italian accent about his past gangster life and that he is 75 years old.</td></tr>
 <tr><td><b>Domestobot</b><br><span class="isl">Balsero</span></td><td>Open the door that can be seen from under the highway.</td></tr>
 <tr><td><b>Keyboard Demo</b><br><span class="isl">Balsero</span></td><td>Cycle through different Demo's on the Keyboard to hear the intro Soundtrack of GTA Vice City and GTA IV.</td></tr>
 <tr><td><b>Secret Foot Pics Room</b><br><span class="isl">Bayside</span></td><td>A secret room with foot pictures on the walls and a password-protected computer.</td></tr>
+<tr><td><b>"Jerk Off" Lawn Markings</b><br><span class="isl">Belville</span></td><td>Markings on the ground that read "Jerk Off".</td></tr>
 <tr><td><b>GTA San Andreas Definitive Edition House</b><br><span class="isl">Belville</span></td><td>This house was found in 2021 in GTA San Andreas: The Definitive Edition and was thought to tease a GTA 6 location.</td></tr>
 <tr><td><b>Mannequin House</b><br><span class="isl">Belville</span></td><td>A House full of mannequins and drugs. also two horse mannequins outside</td></tr>
 <tr><td><b>Peewees Letters Reward</b><br><span class="isl">Belville</span></td><td>Put together the covered letters on the signs in the photos: VLBELEIL, which unscrambles to BELVILLE. Go to the Peewees in Belville to collect the reward.</td></tr>
+<tr><td><b>Rocks on Fire</b><br><span class="isl">Belville</span></td><td>At night, the rocks here catch fire.</td></tr>
 <tr><td><b>Self-Aware NPC House</b><br><span class="isl">Belville</span></td><td>Inside the garage are handwritten notes and theories by an NPC who believes he lives in a simulation, with the number 6 everywhere.</td></tr>
 <tr><td><b>The Voice in the Tall Grass</b><br><span class="isl">Belville</span></td><td>Between 23.00 and 04.00 you can hear a voice of a child inside the tallgrass</td></tr>
 <tr><td><b>Trapped Yorkshire Terrier (Midway Motel)</b><br><span class="isl">Belville</span></td><td>A Yorkshire Terrier trapped in the back of the laundry room. Enter from the roof to reach the room with the dog, a safe and a card.</td></tr>
@@ -2733,31 +2740,28 @@ mark.qm{background:color-mix(in srgb,var(--sun) 35%,transparent);color:inherit;b
 <tr><td><b>Bird Nest on the Mast</b><br><span class="isl">Bluegrass</span></td><td>Climb the mast all the way up to find a nest with an egg. Nothing to keep: you can only throw it. Throwing it from the top triggers a cutscene: the egg lands on a passing car.</td></tr>
 <tr><td><b>Conspiracy Van</b><br><span class="isl">Bonanza</span></td><td>A big green van covered in anti-fast-food and satanist conspiracy graffiti, with a QR code.</td></tr>
 <tr><td><b>Cat House</b><br><span class="isl">Buckskin Swamp</span></td><td>A house full of cats you can study for your collections, with a dead body in the living room. A member found $656 on the desk in the corner of the room.</td></tr>
+<tr><td><b>Cellphone Playing a Memories Video</b><br><span class="isl">Buckskin Swamp</span></td><td>A cellphone in the hall, over a coffee table, plays a Memories video.</td></tr>
 <tr><td><b>Lickable Frog</b><br><span class="isl">Buckskin Swamp</span></td><td>Drugs on the porch, and a frog you can lick inside a plastic bin. The building is hidden.</td></tr>
 <tr><td><b>Photo of Ulfsstaðr</b><br><span class="isl">Buckskin Swamp</span></td><td>An empty abandoned house with one room holding a mysterious photo of the Ulfsstaðr watchtower (about a mile to the northwest).</td></tr>
 <tr><td><b>Prosthetic Leg (radio tower)</b><br><span class="isl">Buckskin Swamp</span></td><td>A prosthetic leg at the top of the radio tower.</td></tr>
 <tr><td><b>QR Code (#NoFlushers, Adventure Golf bathroom)</b><br><span class="isl">Buckskin Swamp</span></td><td>The #NoFlushers QR code is in the bathroom of King Gator Adventure Golf.</td></tr>
 <tr><td><b>Sex Robots (shipping container)</b><br><span class="isl">Buckskin Swamp</span></td><td>Use a bulldozer to move the shipping container.</td></tr>
-<tr><td><b>#NoFlushers Flyer (toilet)</b><br><span class="isl">Capri</span></td><td>A paper in the men's toilet gives you a mission.</td></tr>
+<tr><td><b>#NoFlushers Flyer (toilet)</b><br><span class="isl">Capri</span></td><td>In the restrooms: a #NoFlushers flyer with a QR code to scan with WAiNK.</td></tr>
 <tr><td><b>#NoFlushers QR Code</b><br><span class="isl">Capri</span></td><td>In the women's bathroom: a QR code to scan with WAiNK.</td></tr>
+<tr><td><b>Abandoned Factory Secret</b><br><span class="isl">Capri</span></td><td>An abandoned factory with a paranormal secret.</td></tr>
+<tr><td><b>Bodies at the Green Screen</b><br><span class="isl">Capri</span></td><td>Look for a camera facing a green screen: two bodies lie in front of it, and one of them has been decapitated.</td></tr>
+<tr><td><b>Body on the Pier</b><br><span class="isl">Capri</span></td><td>On the wooden pier near the lighthouse: a man's body lies face down near the black banner that reads "hard".</td></tr>
 <tr><td><b>Breaking Bad: Pest Control Front</b><br><span class="isl">Capri</span></td><td>A nod to Breaking Bad S5E3 "Hazard Pay" and the Vamonos Pest front.</td></tr>
-<tr><td><b>Bugstar Van</b><br><span class="isl">Capri</span></td><td>A Bugstar van from Los Santos next to a fumigation tent.</td></tr>
 <tr><td><b>Camp with Dead Bodies</b><br><span class="isl">Capri</span></td><td>Several dead, mangled bodies spread around the camp.</td></tr>
-<tr><td><b>Cartel boat</b><br><span class="isl">Capri</span></td><td>Boat load of cash and cocaine</td></tr>
-<tr><td><b>Cocaine Flamingo Bonfire</b><br><span class="isl">Capri</span></td><td>Seen at night: a big bonfire of cocaine flamingos. Getting close makes Jason/Lucia woozy until they pass out. It was gone the next day.</td></tr>
+<tr><td><b>Cocaine Flamingo Bonfire</b><br><span class="isl">Capri</span></td><td>A big bonfire of cocaine flamingos, seen both by day and at night. Getting close makes Jason/Lucia woozy. It may be gone the next day.</td></tr>
 <tr><td><b>Exploding Beached Whale</b><br><span class="isl">Capri</span></td><td>Get close to the beached whale and it explodes, scattering cocaine bricks, a gun and a wheelchair. The whale also drops a meteorite fragment in the blood pile.</td></tr>
 <tr><td><b>Fountain of Youth</b><br><span class="isl">Capri</span></td><td>A water fountain under a gazebo: a quick drink fills health, stamina and the third bar to their temporary max.</td></tr>
 <tr><td><b>Four Cats in a Garage</b><br><span class="isl">Capri</span></td><td>Four cats hang out in this garage.</td></tr>
-<tr><td><b>Friday the 13th Machete</b><br><span class="isl">Capri</span></td><td>A Friday the 13th style machete.</td></tr>
 <tr><td><b>Grandma's BDSM Room</b><br><span class="isl">Capri</span></td><td><i>No details on the pin yet.</i></td></tr>
-<tr><td><b>Halloween House</b><br><span class="isl">Capri</span></td><td>A house decorated for Halloween; it unlocks a Halloween car livery.</td></tr>
-<tr><td><b>Halloween House with a Ghostbusters Car</b><br><span class="isl">Capri</span></td><td>Halloween style house with a ghostbusters car</td></tr>
 <tr><td><b>Influencer's Garage Gym</b><br><span class="isl">Capri</span></td><td>A garage set up as a gym, with lights and cameras for recording. Protein bars and a wallet inside.</td></tr>
-<tr><td><b>Lucia Possessed</b><br><span class="isl">Capri</span></td><td>An abandoned factory with a paranormal secret.</td></tr>
 <tr><td><b>Makeshift Rooftop Mini Golf</b><br><span class="isl">Capri</span></td><td>A makeshift mini golf hole on a Capri hotel rooftop, built from books, boards, cardboard tubes and a box. You can place a golf ball and try to putt it into the target.</td></tr>
-<tr><td><b>Mutant Crocodile</b><br><span class="isl">Capri</span></td><td>A mutant crocodile lying on the beach.</td></tr>
 <tr><td><b>Phone Under the Bridge</b><br><span class="isl">Capri</span></td><td>Examine someone's phone under the bridge: there is a video on it. You can shoot the rope to drop the body and loot it.</td></tr>
-<tr><td><b>Phone with an Attack Video (small camp)</b><br><span class="isl">Capri</span></td><td>Find a phone at a small camp: its video shows three men killing a man.</td></tr>
+<tr><td><b>Phone with an Attack Video (small camp)</b><br><span class="isl">Capri</span></td><td>At a small camp near the Belpoint Lighthouse. The phone is on the ground, between the light blue kayak and the black and white striped towel, next to the fire. Its video shows three men killing a man.</td></tr>
 <tr><td><b>Piano Demo (GTA IV theme)</b><br><span class="isl">Capri</span></td><td>Play the piano demo to hear the GTA IV theme.</td></tr>
 <tr><td><b>Pink Leopard Dog</b><br><span class="isl">Capri</span></td><td>A pink leopard dog with a mini mansion as a doghouse.</td></tr>
 <tr><td><b>Pole Dance Studio (garage)</b><br><span class="isl">Capri</span></td><td>Go into the garage through the door to find a pole dance studio with mirrors and a camera.</td></tr>
@@ -2765,62 +2769,61 @@ mark.qm{background:color-mix(in srgb,var(--sun) 35%,transparent);color:inherit;b
 <tr><td><b>RED DEAD REDEMPTION 2 - Assault on Braithwaite Manor</b><br><span class="isl">Capri</span></td><td>Here is a villa from Red Dead Redemption 2.</td></tr>
 <tr><td><b>Splattered House</b><br><span class="isl">Capri</span></td><td><i>No details on the pin yet.</i></td></tr>
 <tr><td><b>Synthesizer Demo (music studio)</b><br><span class="isl">Capri</span></td><td>Second floor, in the music studio: press "demo" on the synthesizer to hear the Vice City theme and others.</td></tr>
+<tr><td><b>Writing in Blood</b><br><span class="isl">Capri</span></td><td>"Don't go in the massage room" written in blood next to the ladder.</td></tr>
+<tr><td><b>#NoFlushers QR Code Flyer (Downtown Pawn garage)</b><br><span class="isl">Crosstown</span></td><td>On the notice board inside the garage of the Downtown pawn shop: a #NoFlushers flyer with a QR code to scan with WAiNK. It is not one of the 15 No Flusher Tags, and the QR code can be scanned only once: if you already scanned one elsewhere, nothing happens.</td></tr>
 <tr><td><b>#NoFlushers Sticker (locked men's room)</b><br><span class="isl">Decor District</span></td><td>On the wall of the locked men's room.</td></tr>
 <tr><td><b>Diva Dog</b><br><span class="isl">Decor District</span></td><td>Seen at the pet salon after changing hairstyle at Onyx Salon.</td></tr>
-<tr><td><b>Sex Doll Warehouse</b><br><span class="isl">Decor District</span></td><td>A warehouse full of sex dolls. Only at night and only with Jason (Lucia waits outside).</td></tr>
+<tr><td><b>Sex Doll Warehouse</b><br><span class="isl">Decor District</span></td><td>A warehouse full of sex dolls. Only at night and only with Jason (Lucia waits outside). The Chastity (Standard) card can be on the workbench next to the laptop.</td></tr>
+<tr><td><b>Dr. Merle Returns</b><br><span class="isl">Downtown</span></td><td>Come back to the Nine1Nine club bathroom after the No Flush mission and you will find Dr. Merle again, though he doesn't remember getting flushed.</td></tr>
 <tr><td><b>Gunther Griffin Paper Company</b><br><span class="isl">Downtown</span></td><td>A reference to the Dunder Mifflin Paper Company from the TV series The Office.</td></tr>
 <tr><td><b>Haunted Marbelle Hotel</b><br><span class="isl">Downtown</span></td><td>Creepy mannequins, doors that open by themselves, whispers and the lights going out inside the building. There is a safe in the basement; the paper with its code is on the roof (a member found 955214).</td></tr>
 <tr><td><b>Megamundo Studios</b><br><span class="isl">Downtown</span></td><td>Studio and headquarters of the in-game TV channel Megamundo.</td></tr>
-<tr><td><b>Mysterious Purple Drank</b><br><span class="isl">Downtown</span></td><td>Take the elevator up to the storage units: a drink in one of them triggers a scene.</td></tr>
+<tr><td><b>Mysterious Purple Drank</b><br><span class="isl">Downtown</span></td><td>Take the elevator up to the storage units and look for the open one with a drink on a small table: it triggers a scene. Go alone: members report it doesn't work with Jason and Lucia together. It is not always there: one member found it around 10 PM.</td></tr>
 <tr><td><b>Leonida Gay Guide Farmer</b><br><span class="isl">Draper Island</span></td><td>Read the magazine in the barn first, then go to the farmhouse: the farmer shouts that his farm is a heterosexual farm and asks if you're from the Leonida Gay Guide.</td></tr>
 <tr><td><b>Police Cat</b><br><span class="isl">Draper Island</span></td><td>It can be scanned for the compendium.</td></tr>
 <tr><td><b>QR Code: Stop! Don't Flush</b><br><span class="isl">Draper Island</span></td><td>Scan it with WAiNK.</td></tr>
-<tr><td><b>#NoFlushers QR Code (women's bathroom)</b><br><span class="isl">Emerald Springs</span></td><td>Inside the women's bathroom.</td></tr>
-<tr><td><b>Locked-up Bear</b><br><span class="isl">Emerald Springs</span></td><td>Run into the door on the side of this building to release a brown bear from its enclosure.</td></tr>
+<tr><td><b>#NoFlushers QR Code (bathrooms)</b><br><span class="isl">Emerald Springs</span></td><td>In both the men's and women's bathrooms: a #NoFlushers flyer with a QR code to scan with WAiNK.</td></tr>
 <tr><td><b>QR Code (NoFlushers)</b><br><span class="isl">Emerald Springs</span></td><td>A "Stop! Don't flush" poster with a QR code by the toilet. Scanning it sends you a message.</td></tr>
 <tr><td><b>QR Code (Stop! Don't Flush)</b><br><span class="isl">Emerald Springs</span></td><td>Inside the men's restroom. Scan it with WAiNK.</td></tr>
 <tr><td><b>Tommy Vercetti Garden Gnome</b><br><span class="isl">Emerald Springs</span></td><td>A funny garden gnome wearing underwear patterned like Tommy Vercetti's iconic Hawaiian shirt, mooning three rubber ducks on a rooftop AC unit.</td></tr>
 <tr><td><b>#NoFlushers QR Code</b><br><span class="isl">Grayson</span></td><td><i>No details on the pin yet.</i></td></tr>
+<tr><td><b>Black Cat Ritual</b><br><span class="isl">Grayson</span></td><td>After you enter the zombie deer tattoo workshop and read the note on the table, follow the black cat to the pet cemetery and light the candle.</td></tr>
 <tr><td><b>Burning House</b><br><span class="isl">Grayson</span></td><td>The house can catch fire at random, and is gradually rebuilt over later visits.</td></tr>
-<tr><td><b>Cool Dog on a Jet Ski (Dog Island)</b><br><span class="isl">Grayson</span></td><td>While swimming offshore in the Gulf of Leonida at night, Jason encounters a dog driving a neon-lit jet ski. The dog takes him to a secluded beach north of the Zephyr Islands, where several other dogs gather near an illuminated shelter. Jason can interact with the dogs and play fetch using mini footballs or Wheee Discs. A wallet containing $1,218 and sunglasses resembling those worn by the jet ski-riding dog can also be found at the shelter.</td></tr>
 <tr><td><b>Dead Fish in the Toilet</b><br><span class="isl">Grayson</span></td><td><i>No details on the pin yet.</i></td></tr>
 <tr><td><b>Four Horses Monument (globe)</b><br><span class="isl">Grayson</span></td><td>Look at globe through lense during lightening storm. Get inside the globe with a plane or helicopter.</td></tr>
 <tr><td><b>Ghost Bombay Cat</b><br><span class="isl">Grayson</span></td><td>A black Bombay cat appears nearby. Follow it: it leads you to the Pet Cemetery, then vanishes.</td></tr>
-<tr><td><b>Ghost Cat</b><br><span class="isl">Grayson</span></td><td>Walking beside the church, a cat comes up and suddenly disappears. It is a black cat named Bombay: it runs away and vanishes in ghost form. You can't interact with it.</td></tr>
+<tr><td><b>Ghost Cat</b><br><span class="isl">Grayson</span></td><td>Walking beside the church, a black Bombay cat comes up and suddenly disappears: it runs away and vanishes in ghost form. You can't interact with it.</td></tr>
 <tr><td><b>Ghost Cat Encounter</b><br><span class="isl">Grayson</span></td><td>A black cat appears in the middle of the street. Follow it (running): it vanishes after the motorcycle workshop.</td></tr>
 <tr><td><b>Ghost Cat Meow</b><br><span class="isl">Grayson</span></td><td>Near this spot you hear a loud, echoing cat meow: a hint toward the Pet Cemetery nearby.</td></tr>
 <tr><td><b>Satanic Room (Benson Real Estate office)</b><br><span class="isl">Grayson</span></td><td>A satanic room in the Benson real estate office.</td></tr>
+<tr><td><b>Watchpost Log Book</b><br><span class="isl">Grayson</span></td><td>Part of the fire watchtower mystery: when you read the diary in the room, a fog rolls in. The password is up in the tower. A member reports the shed code 69185.</td></tr>
 <tr><td><b>Wishing Well</b><br><span class="isl">Grayson</span></td><td>At Lovers Lookout both characters can throw a coin in. Later Lucia says her wish came true.</td></tr>
-<tr><td><b>Wrecked Muscle Car (Sid Thompson's house)</b><br><span class="isl">Grayson</span></td><td>Behind Sid Thompson's wooden house, northeast of Grayson, near the railway along San Malo Bay.</td></tr>
-<tr><td><b>Zombie Deer Tattoo (WAiNK)</b><br><span class="isl">Grayson</span></td><td>In the abandoned real estate office (with a ledger you can read): a zombie deer tattoo to scan on the ground.</td></tr>
 <tr><td><b>"He Must Be Found"</b><br><span class="isl">Hamlet</span></td><td>Writing on a cabin wall, possibly about the Skunk Ape. Several weapons can be found in the area.</td></tr>
 <tr><td><b>Alien Encounter (abandoned building)</b><br><span class="isl">Hamlet</span></td><td>Part of the UFO Abduction stranger mission: the door code only works while the mission is active. Climb one of the towers and drop in through a roof hatch. Downstairs, the door code is a mix of the digits 1-4 (members got 1243 and 4312). In the operations room, play the recording next to the phone and turn every button on the board blue; don't take the middle door (only radiation). The alien is freed and beamed up to a UFO. Members report a boost to all three stats.</td></tr>
 <tr><td><b>Artificial Leg</b><br><span class="isl">Hamlet</span></td><td>A prosthetic foot in a croc.</td></tr>
 <tr><td><b>Bird Cult Clue (Birdgate Hoax sign)</b><br><span class="isl">Hamlet</span></td><td>A "Birdgate Hoax" sign on the wall of this room.</td></tr>
 <tr><td><b>BMX Stunt Video</b><br><span class="isl">Hamlet</span></td><td>A phone on the floor in front of the pool with murky water, in a backyard. Watch the video on it to see a BMX jump.</td></tr>
-<tr><td><b>Coin-Operated Telescope</b><br><span class="isl">Hamlet</span></td><td>Insert $1 to look out over the bay, including a colony of flamingos.</td></tr>
-<tr><td><b>Dog Family</b><br><span class="isl">Hamlet</span></td><td>Swim too far out to sea and a dog brings you here.</td></tr>
-<tr><td><b>Grove Street (San Andreas reference)</b><br><span class="isl">Hamlet</span></td><td>A nod to Grove Street from GTA San Andreas.</td></tr>
+<tr><td><b>Flipped Boat with Scratch Marks</b><br><span class="isl">Hamlet</span></td><td>In Corsair Key, a boat almost fully buried in the shore, with large scratch marks as if something attacked it.</td></tr>
 <tr><td><b>Inflatable Dangers</b><br><span class="isl">Hamlet</span></td><td>Inflatable crocodiles between the branches, and an inflatable duck surrounded by rubber ducks.</td></tr>
-<tr><td><b>Mutant Crocodile</b><br><span class="isl">Hamlet</span></td><td>A mutant crocodile in the water here.</td></tr>
+<tr><td><b>Luchadora Picture</b><br><span class="isl">Hamlet</span></td><td>Inside the trailer, a picture of a luchadora, a character from GTA Online.</td></tr>
 <tr><td><b>No Flushers Movement Building</b><br><span class="isl">Hamlet</span></td><td>Just some graffiti on the walls and toilets.</td></tr>
-<tr><td><b>QR Code</b><br><span class="isl">Hamlet</span></td><td>Scan the QR code to start a mission.</td></tr>
+<tr><td><b>NoFlushers QR Code</b><br><span class="isl">Hamlet</span></td><td>A #NoFlushers QR code on the restroom wall. Members report that scanning it does not start a mission.</td></tr>
 <tr><td><b>QR Code (Antichasse)</b><br><span class="isl">Hamlet</span></td><td>QR code for the "Antichasse" quest (protect the DNA).</td></tr>
 <tr><td><b>QR Code (NoFlushers)</b><br><span class="isl">Hamlet</span></td><td>A QR code on a "Stop! Don't flush" poster. It leads to a seized FIB page on Rockstar's website.</td></tr>
 <tr><td><b>Skunk Ape Attack Video</b><br><span class="isl">Hamlet</span></td><td>Two victims lie dead in a swamp cabin; a phone on the ground shows the video of the Skunk Ape attack.</td></tr>
 <tr><td><b>"I Knew You Would Do This" Note</b><br><span class="isl">Key Lento</span></td><td>In the back room of the hippie shop, a black box holds a note pad that reads "I knew you would do this".</td></tr>
 <tr><td><b>Arugula, Shirley's Dog</b><br><span class="isl">Key Lento</span></td><td>Come back to Shirley's house later in the game: Shirley is gone, but her dog Arugula is still there, and it can't be killed.</td></tr>
-<tr><td><b>Body Tied to a Plank</b><br><span class="isl">Key Lento</span></td><td>A body tied to a plank floats in the water.</td></tr>
+<tr><td><b>Bigfoot Flyer</b><br><span class="isl">Key Lento</span></td><td>A flyer on the wall next to the stairs, about Bigfoot's cousin.</td></tr>
+<tr><td><b>Body on a Rescue Stretcher</b><br><span class="isl">Key Lento</span></td><td>A body strapped to a rescue stretcher floats in the water, near a sunken helicopter.</td></tr>
 <tr><td><b>Brian and Lori's House</b><br><span class="isl">Key Lento</span></td><td>Brian and Lori's Key Lento home, as seen at the end of Hey Arnold.</td></tr>
-<tr><td><b>Cartoon Labrador</b><br><span class="isl">Key Lento</span></td><td>A Labrador doodled on with a marker pen, roaming around the house. It can't be scanned with WAiNK. A member reports it is a unique animal entry (Others): study it before leaving.</td></tr>
-<tr><td><b>Cool Dog on a Jet Ski</b><br><span class="isl">Key Lento</span></td><td>Swim westward, then wait; when you hear a bark, use concentration.</td></tr>
+<tr><td><b>Cartoon Labrador</b><br><span class="isl">Key Lento</span></td><td>A Labrador doodled on with a marker pen, roaming around the party house. WAiNK doesn't work on it: study it like any other animal. A member reports it counts as a unique animal under Others. The house is locked in Chapter 1.</td></tr>
 <tr><td><b>Crime Scene Trailer</b><br><span class="isl">Key Lento</span></td><td>A crime scene in the living room of this trailer: tags, caution tape and blood.</td></tr>
 <tr><td><b>Dexter's Garage</b><br><span class="isl">Key Lento</span></td><td>A serial killer's kill room in a garage, a nod to Dexter: plastic wrap, knives, hammers, a chainsaw.</td></tr>
 <tr><td><b>Dolores the Snake</b><br><span class="isl">Key Lento</span></td><td>Under the stairs: Dolores the snake with her eggs.; Unlocked: After Chapter 1</td></tr>
 <tr><td><b>Donut Dick (pool floats)</b><br><span class="isl">Key Lento</span></td><td>Pool floats arranged as a joke shape.</td></tr>
 <tr><td><b>Evidence of a Murder</b><br><span class="isl">Key Lento</span></td><td>Behind Mandy's house: a plastic drum big enough to fit a person, next to a body-sized patch of dug-up dirt.</td></tr>
 <tr><td><b>Flamingo Garage Lounge</b><br><span class="isl">Key Lento</span></td><td>Break into the garage: a chill hangout with lawn flamingos hanging from the ceiling.</td></tr>
-<tr><td><b>Gary's Not the Only One</b><br><span class="isl">Key Lento</span></td><td>Another adult-sized alligator wearing a hat, hidden in the locked shed. Come during the Sale Yard random event and open the garage door.; Unlocked: After the mission Hey Arnold!</td></tr>
+<tr><td><b>Gary's Not the Only One</b><br><span class="isl">Key Lento</span></td><td>Another adult-sized alligator wearing a hat, hidden in the locked shed. Come during the Sale Yard random event and open the garage door. If the yard sale isn't on, the garage door stays closed: come back later.; Unlocked: After the mission Hey Arnold!</td></tr>
 <tr><td><b>Invincible Stalker</b><br><span class="isl">Key Lento</span></td><td>Look at a person from the top of the tower: they chase you, can't be shot, and kill you.</td></tr>
 <tr><td><b>Michael De Santa's Boat</b><br><span class="isl">Key Lento</span></td><td>The boat Michael loses in the GTA V mission Father/Son.</td></tr>
 <tr><td><b>Murder House</b><br><span class="isl">Key Lento</span></td><td>A murder happened here: blood and markers explain what happened.</td></tr>
@@ -2829,30 +2832,28 @@ mark.qm{background:color-mix(in srgb,var(--sun) 35%,transparent);color:inherit;b
 <tr><td><b>Sex Dungeon</b><br><span class="isl">Key Lento</span></td><td>In the garage of the house: a hidden sex room.</td></tr>
 <tr><td><b>Streetbeefs easter egg</b><br><span class="isl">Key Lento</span></td><td>Classic Streetbeefs Fighter of the year cage panel</td></tr>
 <tr><td><b>Teens' Party Aftermath</b><br><span class="isl">Key Lento</span></td><td>The aftermath of a party thrown by teens whose parents said no party, and a dog.</td></tr>
-<tr><td><b>Tower Lever and Button</b><br><span class="isl">Key Lento</span></td><td>Pull the lever and press the button: an animation plays on the TV at the top of the tower.</td></tr>
 <tr><td><b>Toy Versions of 3D Universe Vehicles</b><br><span class="isl">Key Lento</span></td><td>In the back of Key Lento Surf and Souvenir: toys of classic vehicles like the GTA III Taxi, Mr Whoopee from Vice City and a San Andreas lowrider.</td></tr>
 <tr><td><b>Cat House</b><br><span class="isl">La Perle</span></td><td>A trashed house full of cats.</td></tr>
+<tr><td><b>Flowers in the Parking Lot</b><br><span class="isl">La Perle</span></td><td>Something to see here late in the story.</td></tr>
 <tr><td><b>Glory Souls II Poster</b><br><span class="isl">La Perle</span></td><td>On the 4th floor of the complex, one apartment has a "Glory Souls II" poster, a parody of Dark Souls II.</td></tr>
 <tr><td><b>Ragdoll the Cat</b><br><span class="isl">La Perle</span></td><td>A cute cat named Ragdoll, lying on the bed in the first-floor apartment.</td></tr>
-<tr><td><b>Yago Memorial</b><br><span class="isl">La Perle</span></td><td>A memorial for Yago, after his final mission.</td></tr>
 <tr><td><b>Baby Bonnet Cat</b><br><span class="isl">Little Cuba</span></td><td>In an apartment in this complex in Little Cuba. (Same complex Tyrone gives for Acid robbery, different apartment number.)</td></tr>
+<tr><td><b>Strange Twerking Dancer</b><br><span class="isl">Little Cuba</span></td><td>In the bedroom, a woman twerks in front of a man while repeating "you should probably go" on a loop. In the morning she says "Wait, who are you?" on a loop instead.</td></tr>
 <tr><td><b>#NoFlushers QR Code (bar bathroom)</b><br><span class="isl">Millport</span></td><td>In the bar bathroom.</td></tr>
-<tr><td><b>Decomposing Cow</b><br><span class="isl">Millport</span></td><td>A dead cow slowly decomposing.</td></tr>
 <tr><td><b>Influencer Gym</b><br><span class="isl">Millport</span></td><td>An influencer's makeshift gym, set up inside the building.</td></tr>
-<tr><td><b>Jurassic Park Explorer</b><br><span class="isl">Millport</span></td><td>A yellow-and-green Explorer like the tour cars in the Jurassic Park movies.</td></tr>
-<tr><td><b>Mushroom Trip</b><br><span class="isl">Millport</span></td><td>Lick a mushroom.</td></tr>
+<tr><td><b>Jurassic Park Explorer</b><br><span class="isl">Millport</span></td><td>A yellow-and-green Explorer like the tour cars in the Jurassic Park movies, by the house at the end of the long road.</td></tr>
+<tr><td><b>Musical Road</b><br><span class="isl">Millport</span></td><td>Drive against the traffic on the inner lane: the rumble strips play the GTA III pager theme (the Rockstar North / Da Shootaz theme).</td></tr>
 <tr><td><b>Painted Cat</b><br><span class="isl">Millport</span></td><td>A cat painted in the colors of the United States.</td></tr>
 <tr><td><b>Platypus Sister Ship</b><br><span class="isl">Millport</span></td><td>The sister ship of the Platypus, the ship Niko Bellic took to Liberty City in the GTA IV intro.</td></tr>
-<tr><td><b>Sperm Whale</b><br><span class="isl">Millport</span></td><td>Grab a scuba suit and dive here to see a sperm whale.</td></tr>
+<tr><td><b>Protest in Chalk</b><br><span class="isl">Millport</span></td><td>Protest phrases written in chalk in the middle of the road.</td></tr>
 <tr><td><b>St. Lucia Lighthouse Ghosts</b><br><span class="isl">Millport</span></td><td>Climb the Lighthouse in the Middle of the Night (Past 10:00 PM) to witness a Ghost Fight</td></tr>
 <tr><td><b>Teenage Mutant Ninja Turtles Reference</b><br><span class="isl">Millport</span></td><td><i>No details on the pin yet.</i></td></tr>
 <tr><td><b>The Ghost Ship</b><br><span class="isl">Millport</span></td><td>After finding the Journal Head East with a Boat to encounter the Ghost Ship (Dive down to find the Cursed Knife)</td></tr>
 <tr><td><b>The Ghost's House</b><br><span class="isl">Millport</span></td><td>Look for the Journal in the house (Ghost Ship trigger), between 10 PM and 4 AM.; Unlocked: After the St. Lucia Lighthouse ghost event</td></tr>
-<tr><td><b>Alien Abduction Video</b><br><span class="isl">Moreau</span></td><td>A phone on hangind on the grass near a mountain bike. You can watch a video of a cyclists being abducted recorded with the phone</td></tr>
+<tr><td><b>Alien Abduction Video</b><br><span class="isl">Moreau</span></td><td>Only at night, and not every night: next to the human shape burned on the rock there is a mountain bike and a phone. The phone holds a video of a cyclist being abducted.</td></tr>
 <tr><td><b>Big Ball in a Tree</b><br><span class="isl">Moreau</span></td><td>A big ball stuck in the tree.</td></tr>
-<tr><td><b>Bunker (door code 3612)</b><br><span class="isl">Moreau</span></td><td>Door code: 3612.</td></tr>
+<tr><td><b>Bunker: The Final Flush (door code 3612)</b><br><span class="isl">Moreau</span></td><td>Door code 3612. Come back after finishing the side mission The Final Flush: there is something to see inside.</td></tr>
 <tr><td><b>Caravan with Two Bodies</b><br><span class="isl">Moreau</span></td><td><i>No details on the pin yet.</i></td></tr>
-<tr><td><b>Cloned Bodies Bunker</b><br><span class="isl">Moreau</span></td><td>Jason's and/or Lucia's bodies after "The Final Flush"</td></tr>
 <tr><td><b>Dam Controls</b><br><span class="isl">Moreau</span></td><td>Climb in through the roof: the console raises or lowers the water level. It takes two in-game days, and the Kalaga Reservoir and Kalaga River really change level.</td></tr>
 <tr><td><b>Dead Biker (trail)</b><br><span class="isl">Moreau</span></td><td>A biker who died riding the trail.</td></tr>
 <tr><td><b>Dead Brother</b><br><span class="isl">Moreau</span></td><td>The man from the phone video nearby (he shot his brother by accident) crashed and died here. His hat hangs from a tree.</td></tr>
@@ -2862,45 +2863,55 @@ mark.qm{background:color-mix(in srgb,var(--sun) 35%,transparent);color:inherit;b
 <tr><td><b>Mannequin Town</b><br><span class="isl">Moreau</span></td><td>Crashed railroad cars with mannequins in strange positions. A member saw things moving around here.</td></tr>
 <tr><td><b>Martha's Letter</b><br><span class="isl">Moreau</span></td><td>Part of a hidden Bonnie-and-Clyde style story about the outlaws Martha Washington and Lyle McKenzie.</td></tr>
 <tr><td><b>Mine Entrance</b><br><span class="isl">Moreau</span></td><td>An empty mine with deep holes: falling in kills you.</td></tr>
-<tr><td><b>Mineshaft Carcasses</b><br><span class="isl">Moreau</span></td><td>In the mineshaft, by a broken ladder: piles of carcasses and fruit drenched in blood.</td></tr>
+<tr><td><b>Mineshaft Carcasses</b><br><span class="isl">Moreau</span></td><td>Enter the mineshaft where you meet the San Fierro tourist: at the end of the tunnel, by a broken ladder, there are piles of carcasses and fruit drenched in blood.</td></tr>
 <tr><td><b>Moreau Watchtower</b><br><span class="isl">Moreau</span></td><td>Part of the fire watchtowers mystery: the radio plays creepy audio at night.</td></tr>
-<tr><td><b>Mysterious Hotel Sewer</b><br><span class="isl">Moreau</span></td><td>In the drainage pipes right under the hotel: cryptic markings on the tunnel walls, including several X marks.</td></tr>
+<tr><td><b>Nancy Buchanan's House</b><br><span class="isl">Moreau</span></td><td>Nancy Buchanan's house: she was assaulted by a government agency. Her body lies on the floor next to a phone with a video of what happened. Garage code: 6156. Members report that she isn't always there.</td></tr>
 <tr><td><b>President Russo Connection</b><br><span class="isl">Moreau</span></td><td>Someone close to the assassinated President Russo can be found at the bar.</td></tr>
 <tr><td><b>Super Mario Block</b><br><span class="isl">Moreau</span></td><td>Smoke the bong on the table, then look up above the tallest part of the ruin: a see-through Mario-style block appears. Jump under it or shoot it to break it, and Mario and Luigi hats drop.</td></tr>
 <tr><td><b>Telefon call</b><br><span class="isl">Moreau</span></td><td>On the hunting tower</td></tr>
 <tr><td><b>#NoFlushers QR Code (men's bathroom)</b><br><span class="isl">North Beaches</span></td><td>In the men's bathroom</td></tr>
+<tr><td><b>Garage Server Farm</b><br><span class="isl">North Beaches</span></td><td>In the garage of this Waning Hills house there is a small private server farm, with fans trying to cool it down. Most likely a hacker's setup.</td></tr>
 <tr><td><b>Old Lady Phone Sex</b><br><span class="isl">North Beaches</span></td><td>Go to the door at the end of the hallway near the office to overhear the conversation.</td></tr>
 <tr><td><b>President Russo's Bunkers: Sharktooth Island Bunker</b><br><span class="isl">North Beaches</span></td><td>Step 3 of the secret questline. Hatch code 010317. Turn on the power, sit in the office chair and answer the phone, then follow the noise (Focus) to the radio and listen twice. Read the document in the office and open the safe with code 2975. It gives the code for the Big Pine bunker.</td></tr>
-<tr><td><b>Man Underwater (Kraken sculpture)</b><br><span class="isl">Ocean Beach</span></td><td>Down with the Kraken sculpture.</td></tr>
+<tr><td><b>Man Underwater (Kraken sculpture)</b><br><span class="isl">Ocean Beach</span></td><td>A man standing on the sea floor near the Kraken sculpture. He is not always there: most members found only the sculpture.</td></tr>
 <tr><td><b>Nudist Gym</b><br><span class="isl">Ocean Beach</span></td><td>Opposite the pool bar: a gym used by nudists, which you can use too.</td></tr>
 <tr><td><b>Scarface</b><br><span class="isl">Ocean Beach</span></td><td>The Scarface movie scene starts here: three men run off with the car; a chair in the hotel room.</td></tr>
+<tr><td><b>Shark Attack Victim</b><br><span class="isl">Ocean Beach</span></td><td>A tiger shark swims where you find a man with his legs cut off.</td></tr>
+<tr><td><b>"Content" Filming Room</b><br><span class="isl">Peacock Bay</span></td><td>A small room next to the back entrance of the jewellery store next door. It seems to have been used to film content.</td></tr>
+<tr><td><b>"The Wizards Ruin" Arcade Machine</b><br><span class="isl">Peacock Bay</span></td><td>Deep underwater, behind the kraken holding a plane: a sunken "The Wizards Ruin" arcade machine, a reference to a playable arcade game in GTA Online.</td></tr>
+<tr><td><b>Kraken with a Boat</b><br><span class="isl">Peacock Bay</span></td><td>A giant kraken holding a boat, underwater.</td></tr>
 <tr><td><b>#NoFlushers Poster (church)</b><br><span class="isl">Port Gellhorn</span></td><td>On the church bulletin board outside: a WAiNK code to scan; the No Flushers text you.</td></tr>
+<tr><td><b>Bud's Home</b><br><span class="isl">Port Gellhorn</span></td><td>After finishing the mission, you can find Bud here.</td></tr>
 <tr><td><b>Firework Box (under the bridge)</b><br><span class="isl">Port Gellhorn</span></td><td>Under the bridge there is a small box glowing red: shoot it and see what happens.</td></tr>
 <tr><td><b>Gnomes and Action Figures (billboard)</b><br><span class="isl">Port Gellhorn</span></td><td>Gnomes and action figures of all kinds on and around the billboard, including a gnome dressed like Tommy Vercetti on top of the tower.</td></tr>
-<tr><td><b>Microwave Mailbox</b><br><span class="isl">Port Gellhorn</span></td><td>A Tenshun microwave used as a mailbox at this dirt entrance.</td></tr>
+<tr><td><b>Microwave Mailbox</b><br><span class="isl">Port Gellhorn</span></td><td>A Tenshun microwave on a wooden post, used as a mailbox. It's at the corner of the dirt road, in front of the white metal shed.</td></tr>
 <tr><td><b>Mini Football With Dog</b><br><span class="isl">Port Gellhorn</span></td><td>You can play foot ball with the dog and throw it and the dog fetches it. This is the perfect distraction to steal the car right next to the dog for moses</td></tr>
 <tr><td><b>Poolside Porn Set</b><br><span class="isl">Port Gellhorn</span></td><td>A pool with a camera, lighting and a suspicious item.</td></tr>
 <tr><td><b>Satan</b><br><span class="isl">Port Gellhorn</span></td><td>At midnight, drink with the bikers; a van arrives, watch the campfire, step into the portal and kill Satan.</td></tr>
 <tr><td><b>Serial Killer Victim (pink car, junkyard)</b><br><span class="isl">Port Gellhorn</span></td><td>A body in the back of the pink car in the junkyard.</td></tr>
 <tr><td><b>Trailer Roof Mini Golf</b><br><span class="isl">Port Gellhorn</span></td><td>A mini golf course on the roof of this trailer.</td></tr>
+<tr><td><b>#NoFlushers QR Code (Peewee's bathroom)</b><br><span class="isl">Rockridge</span></td><td>In the bathroom of Peewee's: a #NoFlushers flyer with a QR code to scan with WAiNK. It is not one of the 15 No Flusher Tags, and the QR code can be scanned only once: if you already scanned one elsewhere, nothing happens.</td></tr>
+<tr><td><b>A Cheater's Apartment</b><br><span class="isl">Rockridge</span></td><td>On the 3rd floor, a "cheater" has abandoned his apartment, with insults sprayed all over the walls.</td></tr>
 <tr><td><b>#NoFlushers QR Code (Zenith gym)</b><br><span class="isl">Salton</span></td><td>There is a QR code scannable through Waink in the locker room bathroom at the Zenith Gym. Once you text it you will receive a text asking you to either opt in or out.</td></tr>
 <tr><td><b>President Russo's Bunkers: Jose Bermudez's Apartment</b><br><span class="isl">Salton</span></td><td>Step 2 of the secret questline. After talking to Jose Bermudez, come to this motel: take the stairs on the right and open the second door. Search the room for the clues that lead to the bunker.</td></tr>
 <tr><td><b>Murder House</b><br><span class="isl">Southside</span></td><td>Signs of a murder inside the house.</td></tr>
+<tr><td><b>Toad Infestation</b><br><span class="isl">Southside</span></td><td>The only room you can enter in this building: when you open it, a bunch of toads burst out and hop away. A note on the board inside says "the toad infestation problem is mostly resolved".</td></tr>
 <tr><td><b>Bird Cult Clue</b><br><span class="isl">Southwind</span></td><td>"Don't trust the birds" written on the wall inside the room, linked to the Bird Cult Ritual in the building across.</td></tr>
 <tr><td><b>Bird Cult Ritual</b><br><span class="isl">Southwind</span></td><td>A demonic star bird in the middle of the room, part of the bird obsession in this area. Outside, left of the door, there is writing on the wall.</td></tr>
 <tr><td><b>Birthday Pizza Party</b><br><span class="isl">Southwind</span></td><td>It's someone's special day: a medkit inside, and a good hiding spot.</td></tr>
-<tr><td><b>Leviathan Graffiti</b><br><span class="isl">Southwind</span></td><td>Graffiti claiming the Leviathan is real and that it lives in Leonida.</td></tr>
+<tr><td><b>Leviathan Graffiti</b><br><span class="isl">Southwind</span></td><td>Painted on the back wall of the warehouse, on its smaller section, next to the electrical box. It claims that the Leviathan is real and lives in Leonida.</td></tr>
 <tr><td><b>LISTEN + LOOK UP Graffiti</b><br><span class="isl">Southwind</span></td><td>Spray paint on the side of a security booth beside a locked gate (shoot the lock to open it). Possibly connected to the bird cult clues.</td></tr>
 <tr><td><b>Terrible Tim</b><br><span class="isl">Southwind</span></td><td>A man far out at sea on an inflatable float, a nod to a real viral story. Only appears during Kenton's rescue mission.</td></tr>
-<tr><td><b>The Freedom Raft</b><br><span class="isl">Southwind</span></td><td>The Freedom Raft, left adrift and abandoned at sea. Finding it unlocks the Freedom Raft tattoo.</td></tr>
+<tr><td><b>The Freedom Raft</b><br><span class="isl">Southwind</span></td><td>Just a raft adrift far out at sea, with nothing to scan or collect. The Freedom Raft tattoo comes from a tattoo magazine in the Permit Keys instead.</td></tr>
 <tr><td><b>The Monsters Are Real (graffiti)</b><br><span class="isl">Southwind</span></td><td>"The monsters are real" written on the wall of the National Coast Guard station, next to the entrance.</td></tr>
-<tr><td><b>Underwater Base</b><br><span class="isl">Southwind</span></td><td>Underwater Lab - With Laptop and Reinforced Safe</td></tr>
-<tr><td><b>#NoFlushers QR Code (shower)</b><br><span class="isl">Stockyard</span></td><td>In the building, left shower.</td></tr>
+<tr><td><b>#NoFlushers QR Code (shower)</b><br><span class="isl">Stockyard</span></td><td>In the building, left shower. It can't be scanned, it is only there to see.</td></tr>
 <tr><td><b>Arcade Machine Colours</b><br><span class="isl">Stockyard</span></td><td>Play the arcade machine in the shop: the black and white walls turn very colourful for a while. The room lights up under blacklight, with street-art posters, a man in a wolf mask and a woman in a pyramid mask.</td></tr>
+<tr><td><b>Ledger on Mattia's Yacht</b><br><span class="isl">Stockyard</span></td><td>A ledger on the yacht: Jason takes a photo of it to send to Cal. Maybe it matters later.</td></tr>
 <tr><td><b>Killer Whale</b><br><span class="isl">Tequesta</span></td><td><i>No details on the pin yet.</i></td></tr>
 <tr><td><b>Kraken Airplane Sculpture</b><br><span class="isl">Tequesta</span></td><td>Underwater sculpture of a kraken attacking a plane.</td></tr>
+<tr><td><b>Wall of Death</b><br><span class="isl">Tequesta</span></td><td>Inside this tank there is a Sanchez and ramps: try the wall of death by riding around the inside wall.</td></tr>
+<tr><td><b>Fish Roof</b><br><span class="isl">Vice Beach</span></td><td>An apartment rooftop covered with dead fish, with a table with knives and a cleaver, and a cooler of eCola soda.</td></tr>
 <tr><td><b>Manhole Tags: HQ</b><br><span class="isl">Vice Beach</span></td><td>The end of the NoFlusher tags trail: enter the PIN 8554013 (on the back of the note next to the keypad), photograph the address on the computer and examine everything.</td></tr>
-<tr><td><b>Pout Magazine</b><br><span class="isl">Vice Beach</span></td><td>Scan the magazine at the top of the building in the balcony lounge to unlock a new makeup style of Lucia</td></tr>
 <tr><td><b>Scott Storch at the Piano</b><br><span class="isl">Vice Beach</span></td><td>Record producer Scott Storch plays the piano here.</td></tr>
 <tr><td><b>Caged Puma (garage)</b><br><span class="isl">Vice City</span></td><td>A live puma in a cage in the garage.</td></tr>
 <tr><td><b>Dante's Basement (glitch)</b><br><span class="isl">Vice City</span></td><td>Park your car parallel to the front door, as close as possible, climb on top and drop into the gap between car and door; crouch and take out your phone to phase into the house. Take the elevator to the basement.</td></tr>
@@ -2909,44 +2920,42 @@ mark.qm{background:color-mix(in srgb,var(--sun) 35%,transparent);color:inherit;b
 <tr><td><b>Pet Gopher Tortoise</b><br><span class="isl">Vice City</span></td><td>A huge colourful Leonida gopher tortoise kept as a pet on this property.</td></tr>
 <tr><td><b>Piano Playing Previous GTA Themes</b><br><span class="isl">Vice City</span></td><td>Break open the door to this houses garage and in it you’ll find a piano. Play the piano and it should play the themes for Vice City (2002), followed by GTA IV (2008) then it repeats.</td></tr>
 <tr><td><b>QR Code (real website)</b><br><span class="isl">Vice City</span></td><td>A QR code that opens a real website.</td></tr>
+<tr><td><b>Red Dead Redemption: Undead Nightmare Paintings</b><br><span class="isl">Vice City</span></td><td>Paintings in the garage art studio show the jade mask from Red Dead Redemption: Undead Nightmare.</td></tr>
 <tr><td><b>Arthur Morgan Plushie</b><br><span class="isl">Waning Sands</span></td><td>Arthur Morgan rides again: a little plushie on the back of a dog statue at Frontier Adventure Golf.</td></tr>
+<tr><td><b>Flamingo House</b><br><span class="isl">Waning Sands</span></td><td>A pink house with lots of flamingo statues, inflatable flamingos and a pink car.</td></tr>
 <tr><td><b>Ride 'Em Chihuahua</b><br><span class="isl">Waning Sands</span></td><td>A chihuahua with a tiny cowboy on its back. Study it for a compendium entry. Approximate spot.</td></tr>
 <tr><td><b>Scam Call Center</b><br><span class="isl">Waning Sands</span></td><td>In the garage: people at desks with computers and lots of phones.</td></tr>
-<tr><td><b>Serial Killer Victim 1 (Waning Sands)</b><br><span class="isl">Waning Sands</span></td><td>First victim of the Waning Sands serial killer: "White Wash" (the walls were painted the wrong colour).</td></tr>
+<tr><td><b>Serial Killer Victim 1 (Waning Sands)</b><br><span class="isl">Waning Sands</span></td><td>First victim of the Waning Sands serial killer: "White Wash" (the walls were painted the wrong colour). A member reports you must go alone, past midnight: look at the back gate.</td></tr>
 <tr><td><b>Serial Killer Victim 2 (Waning Sands)</b><br><span class="isl">Waning Sands</span></td><td>Second victim of the Waning Sands serial killer, inside the garage: "Garden Waste" (failed to keep the garden tidy).</td></tr>
 <tr><td><b>Serial Killer Victim 3 (Waning Sands)</b><br><span class="isl">Waning Sands</span></td><td>Third victim of the Waning Sands serial killer, at the back by the side of the pool: "Filthy Fornicator".</td></tr>
 <tr><td><b>Serial Killer Victim 4 (Waning Sands)</b><br><span class="isl">Waning Sands</span></td><td>Fourth victim of the Waning Sands serial killer, inside the yellow shipping container once you break in: "Noise Pollution".</td></tr>
 <tr><td><b>Serial Killer's House (Waning Sands)</b><br><span class="isl">Waning Sands</span></td><td>Enter the garage by the side door and examine the notepad on the counter: a cutscene starts and Karen pepper-sprays you and tries to kill you.</td></tr>
 <tr><td><b>Torture Room (hammer and saw)</b><br><span class="isl">Waning Sands</span></td><td>A tiny torture room with a hammer and a saw.</td></tr>
-<tr><td><b>Usable Treadmill (garage)</b><br><span class="isl">Waning Sands</span></td><td>A treadmill you can use in the garage. The garage door is unlocked, and a door inside leads to the rest of the house.</td></tr>
-<tr><td><b>Video Recording Setup (garage)</b><br><span class="isl">Waning Sands</span></td><td>A full amateur video setup in the garage: camera, lights and a reflector umbrella. An adrenaline shot lies on the table with the protein bags.</td></tr>
 <tr><td><b>#NoFlushers QR Code Flyer</b><br><span class="isl">Washington Beach</span></td><td>In one of the toilet stalls of the men's bathroom/changing room at the Ajax Gym: scan the flyer with WAiNK to start the secret quest line.</td></tr>
 <tr><td><b>Captive Flamingo</b><br><span class="isl">Washington Beach</span></td><td>A flamingo locked in a cage on the roof, with some food and water.</td></tr>
 <tr><td><b>Dexter's Apartment</b><br><span class="isl">Washington Beach</span></td><td>The apartment from the Dexter series, with items referencing the show.</td></tr>
+<tr><td><b>Dexter's Boat (Slice of Life)</b><br><span class="isl">Washington Beach</span></td><td>A replica of Dexter's boat Slice of Life from the TV series, here named Lure Predator L35P. Near Dexter's apartment.</td></tr>
 <tr><td><b>Dog's Hidden Den</b><br><span class="isl">Washington Beach</span></td><td>Follow a dog to the den it made under the stairs: there is a luxury watch, and the dog gives you a wallet with money.</td></tr>
 <tr><td><b>Flat Earther</b><br><span class="isl">Washington Beach</span></td><td>At the far right of the hotel bar, a flat earther yells about his theories. You can pick up the hat on the globe on the desk.</td></tr>
 <tr><td><b>President Russo Memorial</b><br><span class="isl">Washington Beach</span></td><td>A placard by the pool where President Russo was killed by Cubans dressed as a rumba band. Come here drunk and everything goes quiet except for rumba music (maybe only after Jose's missions).</td></tr>
-<tr><td><b>Treatment Room 03</b><br><span class="isl">Washington Beach</span></td><td>Two women talk behind a door on the ground floor, probably a therapist and her patient.</td></tr>
+<tr><td><b>#NoFlushers QR Code</b><br><span class="isl">Watson Bay</span></td><td>Scan the barcode hanging up in the building.</td></tr>
 <tr><td><b>#SendBeer Sign</b><br><span class="isl">Watson Bay</span></td><td>Written with empty beer bottles and cans.</td></tr>
-<tr><td><b>Abandoned Semi-Submersible</b><br><span class="isl">Watson Bay</span></td><td>A corpse and drugs in a hatch.</td></tr>
-<tr><td><b>Banana Robber's Car</b><br><span class="isl">Watson Bay</span></td><td>The trunk is full of bananas.</td></tr>
+<tr><td><b>Crab Lab Puzzle</b><br><span class="isl">Watson Bay</span></td><td>Enter a dead spot and activate the power box, the same one you use when entering the house. Go to the left room, interact with the paper, and use the last word as the computer password. Access the computer to get your sentence. Then, go to the safe in the house and enter the code “0072” to collect your items. Walk to the back, where you can explore for small health items. Find the dock, keep walking, and you’ll find a pin “0212” you will find a mp5 and $10k</td></tr>
 <tr><td><b>Crab Lab Puzzle</b><br><span class="isl">Watson Bay</span></td><td>Solve a power and code puzzle in the abandoned swamp lab in Pelican Valley.</td></tr>
 <tr><td><b>Disco-Potty</b><br><span class="isl">Watson Bay</span></td><td>Mixed drinks and a disco ball. Someone partied hard here. Question is how many??</td></tr>
-<tr><td><b>Dog Town</b><br><span class="isl">Watson Bay</span></td><td>When the dog takes you here on a jet ski, the place is full of dogs.</td></tr>
-<tr><td><b>Experimental Drug (max health upgrade)</b><br><span class="isl">Watson Bay</span></td><td>An experimental drug that permanently raises your maximum health.</td></tr>
-<tr><td><b>Extra BASE Jump (Watson Bay water tower)</b><br><span class="isl">Watson Bay</span></td><td>On top of the Watson Bay water tower, next to the bird nest with a card. It has a red BASE jump light but does not count towards the BASE jumps.</td></tr>
+<tr><td><b>Dodos Rising Camp</b><br><span class="isl">Watson Bay</span></td><td>A small camp of the Dodos Rising movement in Watson Bay.</td></tr>
+<tr><td><b>Experimental Drug (max health upgrade)</b><br><span class="isl">Watson Bay</span></td><td>An experimental drug that permanently raises your maximum health. It is inside the Mill Station Radar Base.</td></tr>
 <tr><td><b>Fisherwoman Swallowed by a Python</b><br><span class="isl">Watson Bay</span></td><td>A giant python half-swallows a fisherwoman; her phone on the ground shows her last video.</td></tr>
 <tr><td><b>Fishing Spots List (garage workbench)</b><br><span class="isl">Watson Bay</span></td><td>On the workbench in the garage: a wallet and a list of fishing spots. Read it and five new fishing spots appear on the map.</td></tr>
-<tr><td><b>Giant Grab</b><br><span class="isl">Watson Bay</span></td><td>Enter a dead spot and activate the power box, the same one you use when entering the house. Go to the left room, interact with the paper, and use the last word as the computer password. Access the computer to get your sentence. Then, go to the safe in the house and enter the code “0072” to collect your items. Walk to the back, where you can explore for small health items. Find the dock, keep walking, and you’ll find a pin “0212” you will find a mp5 and $10k</td></tr>
+<tr><td><b>Gator Ritual</b><br><span class="isl">Watson Bay</span></td><td>A sacrificial alligator ritual, with a shrine and candles.</td></tr>
 <tr><td><b>Hanging Body with Alligators</b><br><span class="isl">Watson Bay</span></td><td>A hanging dead body, surrounded by two alligators.</td></tr>
-<tr><td><b>Harmless Crocodiles (riverbank)</b><br><span class="isl">Watson Bay</span></td><td>5 crocodiles that are completely harmless and docile just floating in the water near the Riverbank.</td></tr>
-<tr><td><b>Leviathan Bones</b><br><span class="isl">Watson Bay</span></td><td>Giant bones on the seabed.</td></tr>
 <tr><td><b>Marshland Gym</b><br><span class="isl">Watson Bay</span></td><td>A makeshift gym: you cannot use it, but you can hit the punching bag hanging from the tree.</td></tr>
 <tr><td><b>Mutated Giant Crab (research lab)</b><br><span class="isl">Watson Bay</span></td><td>A research facility where they experimented on crabs and created a monster one. A member looted $18,000 here.</td></tr>
-<tr><td><b>Plane With a Crocodile Mouth</b><br><span class="isl">Watson Bay</span></td><td>A white plane with a crocodile mouth painted on it.</td></tr>
-<tr><td><b>QR Code: Truth Seeker</b><br><span class="isl">Watson Bay</span></td><td>Scan the barcode hanging up in the building.</td></tr>
+<tr><td><b>Party Porta Potty</b><br><span class="isl">Watson Bay</span></td><td>A porta potty with drinks, music, a disco ball and a "death on the beach" poster.</td></tr>
 <tr><td><b>Sea Monster Graffiti</b><br><span class="isl">Watson Bay</span></td><td>Another message about a sea monster lurking in the ocean around Leonida, written on the wall.</td></tr>
+<tr><td><b>Sexy Times in Watson Bay</b><br><span class="isl">Watson Bay</span></td><td>Two men and one woman are heard inside a shed. Rush in and sit down in the chair for a surprise.</td></tr>
 <tr><td><b>Simulation Message</b><br><span class="isl">Watson Bay</span></td><td>A banner on the pier reads: "The oceans are not supposed to sound like that - The monster is real."</td></tr>
+<tr><td><b>Skunk Ape Graffiti</b><br><span class="isl">Watson Bay</span></td><td>"Skunk Ape is real" written on the wall of this building.</td></tr>
 <tr><td><b>SOS Phone Video</b><br><span class="isl">Watson Bay</span></td><td><i>No details on the pin yet.</i></td></tr>
 <tr><td><b>Tenebrae Lux: Break the Fourth Wall</b><br><span class="isl">Watson Bay</span></td><td>Climb to the top of this lighthouse to tick the optional objective "Break the fourth wall" (Activities &gt; Games &gt; Tenebrae Lux). A member reports it only works from 12 AM to 4 AM, in the rain.</td></tr>
 </tbody></table></div></div></details>
@@ -4657,6 +4666,247 @@ mark.qm{background:color-mix(in srgb,var(--sun) 35%,transparent);color:inherit;b
     </div></details></section>
    </div>
 
+   <div id="panel-eggs" class="panel" role="tabpanel" aria-labelledby="tab-eggs" hidden>
+    <section id="eg-how">
+      <details class="grp" open><summary class="gs"><h2>Easter eggs: what's worth your time</h2><span class="gc"></span></summary><div class="gb">
+      <p class="sub">Compiled Dec 19 from 27 guides and news pages (Nov 19 to Dec 13), the vicecitydb.org community list (98 entries) and the 247 Easter egg pins on GTABase's map. Rockstar has confirmed none of these; everything comes from what players found. The chapter tabs still have their own short egg lists. This tab gathers them all in one place. The small tag under each entry shows the <b>reward</b>.</p>
+      <div class="callout"><strong>The short version:</strong> about 20 secrets give you something real. Do the five that <b>raise a stat for good</b> first: <a href="#eg-q3">alien rescue</a>, <a href="#eg-q4">Satan</a>, <a href="#eg-q5">The Final Flush</a>, <a href="#eg-q6">the mushroom trip</a> and the <a href="#eg-q7">Russo bunkers</a>' Brainwasher scene for the gun. Then go for the <a href="#eg-q1">Vice City portal</a>, which gives the best vehicle. Save before every one: several can kill you or send you back to the start.</div>
+      <div class="tbl fit"><table>
+        <thead><tr><th>Secret</th><th>Reward</th></tr></thead>
+        <tbody>
+          <tr><td><b>Vice City portal</b> <span class="isl">Key Lento to T.H. Power Station</span></td><td><a href="#sv-western-malibu-zombie-bobber">Malibu Zombie Bobber</a> + Tommy's Hawaiian shirt</td></tr>
+          <tr><td><b>Mario block</b> <span class="isl">Lummox County</span></td><td>Red J cap and green L cap</td></tr>
+          <tr><td><b>Alien rescue</b> <span class="isl">Kelly County + a dream</span></td><td>Permanent health, stamina and Focus boosts</td></tr>
+          <tr><td><b>Satan</b> <span class="isl">Port Gellhorn</span></td><td><a href="#uw-hellspawn-comshot-12">Hellspawn Comshot 12</a> + permanent max health</td></tr>
+          <tr><td><b>The Final Flush</b> <span class="isl">Vice City</span></td><td>Permanent max stamina</td></tr>
+          <tr><td><b>Mushroom trip</b> <span class="isl">Lake Tallaloko</span></td><td>Permanent max stamina + Mind Maze tattoo</td></tr>
+          <tr><td><b>President Russo bunkers</b> <span class="isl">Sharktooth Island, Big Pine</span></td><td><a href="#cv-haunersrhinotank">Hauners Ridgway</a> mini tank, <a href="#uw-cold-war-556">Cold War 556</a>, <a href="#uw-russo-s-1922">Russo's 1922</a>, <a href="#uw-brainwasher-1922">Brainwasher 1922</a></td></tr>
+          <tr><td><b>Code 7304 cabin</b> <span class="isl">Lake Tallaloko</span></td><td><a href="#uw-tallaloko-knife">Tallaloko Knife</a> + a $67,200 lockbox</td></tr>
+          <tr><td><b>Haunted lighthouse</b> <span class="isl">Little Hardin Island</span></td><td><a href="#uw-cursed-knife">Cursed Knife</a></td></tr>
+          <tr><td><b>Capri police cage</b> <span class="isl">Capri</span></td><td><a href="#uw-cpd-moreland-850">CPD Moreland 850</a></td></tr>
+          <tr><td><b>Scarface motel</b> <span class="isl">Ocean Beach</span></td><td><a href="#uw-little-friend-w-10">Little Friend W-10</a></td></tr>
+          <tr><td><b>Hyde Island hunt</b> <span class="isl">Hyde Island</span></td><td><a href="#uw-island-poacher-ff-50">Island Poacher</a></td></tr>
+          <tr><td><b>Selkie Hole dive</b> <span class="isl">Kelly County</span></td><td><a href="#uw-explorer-s-knife">Explorer's Knife</a></td></tr>
+          <tr><td><b>Skunk Ape (Kirk)</b> <span class="isl">Grassrivers</span></td><td><a href="#uw-mister-mangrove-laird-350">Mister Mangrove Laird 350</a> or $10,000</td></tr>
+          <tr><td><b>Nancy's garage</b> <span class="isl">Kelly County</span></td><td><a href="#sv-canis-nancy-s-crawler">Nancy's Crawler</a></td></tr>
+          <tr><td><b>1010 murals</b> <span class="isl">Around Leonida</span></td><td><a href="#sv-cheetah-1010-murals-reward">Grotti Cheetah 1010</a></td></tr>
+          <tr><td><b>Domestobot</b> <span class="isl">Salton</span></td><td><a href="#w-29">Crowex Submerge</a> watch + cash</td></tr>
+        </tbody>
+      </table></div>
+    </div></details></section>
+
+    <section id="eg-quests">
+      <details class="grp" open><summary class="gs"><h2>Secret quests that pay</h2><span class="gc"></span></summary><div class="gb">
+      <p class="sub">The big ones. None show up as missions on your map. The five with a full walkthrough have it in the step lists under this list.</p>
+      <ul class="check">
+        <li><input type="checkbox" id="eg-q1"><label class="t" for="eg-q1"><b>The Vice City portal</b> <span class="chip c-ok">Solid</span><span class="meta">Start at the top floor of the <b>Badger R&amp;D Tower</b> in Key Lento (TV, lever and server button). Then press the button or pull the lever at <b>12 LPL power substations</b> in the right order, so their letters spell <b>LIFEISPASSINGMEBY</b>. Do it all as Jason: no dying, no fast travel and no switching characters, or you start again at the tower. A text says <b>"U-235 REACTOR2 19-06"</b>: go to Reactor 2 at the <b>T.H. Power Station</b> between 7 PM and 6 AM and pull the lever left of the door. You come out in the 2002 Club Malibu, with Kent Paul at the bar. Leave by the stairs behind the bar. Full route in <a href="#eg-t1">the step list</a>. Shacknews, Twisted Voxel, GTAside and vgtimes agree.</span><span class="isl">Key Lento, Vice City</span><span class="pay">Malibu Zombie Bobber + Tommy's shirt</span></label></li>
+        <li><input type="checkbox" id="eg-q2"><label class="t" for="eg-q2"><b>The Mario block</b> <span class="chip c-ok">Solid</span><span class="meta">Go to the ruins of the <b>Lawton Co. Paper Mill</b>, south of Moreau in Lummox County. Smoke the bong there. A floating <b>? block</b> appears above the highest wall: climb up and jump into it. Find the caps under Accessories &gt; Headwear &gt; Baseball Caps &gt; Patterns &amp; Designs. Also on the <a href="#egg-super-mario-block-tmnt-reference-jurassic-park-e">Map tab list</a>.</span><span class="isl">Lummox County</span><span class="pay">Red J cap (Jason) and green L cap (Lucia)</span></label></li>
+        <li><input type="checkbox" id="eg-q3"><label class="t" for="eg-q3"><b>Alien rescue</b> <span class="chip c-ok">Solid</span><span class="meta">From Chapter 2. First get abducted by the <a href="#e2">UFO</a> east of Port Gellhorn, near the Starlet Motel, around 2 AM. Afterwards, sleep night after night until a dream starts. Inside: a keypad, a milk puzzle and a run out. Then go to the restricted site in the south for the last part. Full route in <a href="#eg-t2">the step list</a>. The keypad code is different in every save.</span><span class="isl">Kelly County</span><span class="pay">Permanent health, stamina and Focus boosts</span></label></li>
+        <li><input type="checkbox" id="eg-q4"><label class="t" for="eg-q4"><b>Hell and Satan</b> <span class="chip c-ok">Solid</span><span class="meta">At night, find the house with the <b>"Welcome to the Hell Hole"</b> sign in north Port Gellhorn. Praise the metalheads' music, get in their van and stare into the fire. You wake in Hell: fight off the waves, then beat Satan. GTAside and vgtimes both list the max health boost; the shotgun is on the <a href="#egg-satan-defeat-satan">Map tab</a> too.</span><span class="isl">Port Gellhorn</span><span class="pay">Hellspawn Comshot 12 + permanent max health</span></label></li>
+        <li><input type="checkbox" id="eg-q5"><label class="t" for="eg-q5"><b>The Final Flush</b> <span class="chip c-ok">Solid</span><span class="meta">From Chapter 1. Scan a <b>"Stop! Don't Flush"</b> QR poster with WAiNK, then answer <b>TRUTH</b>. Meet Dr. Merle at Frank's Waffles and follow him to the sewage plant. Turn every light on the control panel green, flush Merle, then jump in after him. Counts for Strangers &amp; Freaks. Full route in <a href="#eg-t3">the step list</a>.</span><span class="isl">Vice City</span><span class="pay">Permanent max stamina</span></label></li>
+        <li><input type="checkbox" id="eg-q6"><label class="t" for="eg-q6"><b>The mushroom trip (Mind Maze)</b> <span class="chip c-ok">Solid</span><span class="meta">Open the orange container on the <b>south-east shore of Lake Tallaloko</b>, just north of Millport. It's the "???" box from older notes. Eat the mushroom and get through a maze of containers: a lever, rolling logs, pink and red corridors, then a flooded tunnel (you can't drown in it). Same egg as the <a href="#egg-mushroom-trip">Map tab entry</a>.</span><span class="isl">Lummox County</span><span class="pay">Permanent max stamina + Mind Maze Left Leg Award tattoo</span></label></li>
+        <li><input type="checkbox" id="eg-q7"><label class="t" for="eg-q7"><b>President Russo's bunkers</b> <span class="chip c-ok">Solid</span><span class="meta">From Chapter 3. Ask drunk <b>Jose Bermudez</b> at the Friends of Freedom memorial (Catalan Blvd, Downtown Vice City) what really happened. His Little Cuba apartment leads to a bunker on <b>Sharktooth Island</b>, north of Waning Sands: door <code>010317</code> (Russo's birthday, Jan 3 1917), safe <code>2975</code>. The second bunker is the IAA Black Site at Big Pine: tree keypad <code>085355</code>. Full route in <a href="#eg-t4">the step list</a>. The brainwashing room code is <b>disputed</b>; see the step list.</span><span class="isl">Vice City, North Mariana County</span><span class="pay">Hauners Ridgway, Cold War 556, Russo's 1922, Brainwasher 1922</span></label></li>
+        <li><input type="checkbox" id="eg-q8"><label class="t" for="eg-q8"><b>The horse monument and door code 7304</b> <span class="chip c-ok">Solid</span><span class="meta">The plaque on the <b>Monument of Leonidan Supremacy</b> (Manifest Canyon, Kelly County) is one of four clues to a keypad door in <b>Evergreen Cabin</b>, west shore of Lake Tallaloko. The code is <code>7304</code>, but the door only opens after Chapter 2 and after you photograph two emails. Guards are there, so go at night. Full route in <a href="#eg-t5">the step list</a>. The rest of the mystery is unsolved; see <a href="#eg-m1">Codes and mysteries</a>.</span><span class="isl">Lummox County</span><span class="pay">Tallaloko Knife + jewellery lockbox ($67,200)</span></label></li>
+        <li><input type="checkbox" id="eg-q9"><label class="t" for="eg-q9"><b>The haunted lighthouse and ghost ship</b> <span class="chip c-ok">Solid</span><span class="meta">Go to the <b>St. Lucia Lighthouse</b> on Little Hardin Island around midnight, then out to sea at about 1:30 AM. It takes five steps in all. Steps on the <a href="#egg-the-ghost-ship">Map tab</a>.</span><span class="isl">Little Hardin Island</span><span class="pay">Cursed Knife</span></label></li>
+        <li><input type="checkbox" id="eg-q10"><label class="t" for="eg-q10"><b>The Capri police cage ("By Invitation Only")</b> <span class="chip c-ok">Solid</span><span class="meta">Get arrested with 1 or 2 stars at the <b>Beacon Circle pavilion</b> in central Capri. You wake up in a cage. Break out, free the other prisoners, then open the trunk of a police car.</span><span class="isl">Capri</span><span class="pay">CPD Moreland 850</span></label></li>
+        <li><input type="checkbox" id="eg-q11"><label class="t" for="eg-q11"><b>Scarface: the Sunlite Motel</b> <span class="chip c-ok">Solid</span><span class="meta">Shore Drive, at the southern tip of Ocean Beach. Around midday, go upstairs, try the door of <b>room 3C</b>, then walk along the balcony to the front. The scene plays out and the gun is yours.</span><span class="isl">Ocean Beach</span><span class="pay">Little Friend W-10</span></label></li>
+        <li><input type="checkbox" id="eg-q12"><label class="t" for="eg-q12"><b>Hyde Island hunt</b> <span class="chip c-ok">Solid</span><span class="meta">Land on Hyde Island alone. You wake up with an explosive collar while an armoured sniper and his dog hunt you, like the Saw films. Your weapons are taken until it's over. Survive to win. Map tab: <a href="#egg-hyde-island-kidnap-challenge">Hyde Island</a>.</span><span class="isl">Hyde Island</span><span class="pay">Island Poacher</span></label></li>
+        <li><input type="checkbox" id="eg-q13"><label class="t" for="eg-q13"><b>Selkie Hole dive</b> <span class="chip c-ok">Solid</span><span class="meta">The blue pool at the west edge of Emerald Springs, Kelly County. Pick up diving gear at the shack, then follow the yellow rope north through the cave. There are meteorites and a WAiNK scan down there too.</span><span class="isl">Kelly County</span><span class="pay">Explorer's Knife</span></label></li>
+        <li><input type="checkbox" id="eg-q14"><label class="t" for="eg-q14"><b>Skunk Ape and Kirk</b> <span class="chip c-ok">Solid</span><span class="meta">Around Cottonmouth Lake and Gullet Marsh, across Gambit Bay. Breathe the gas at the effigy, then follow the flyers to Kirk. His three missions end with a choice: take $10,000 or the rifle. Start of the trail is <a href="#e1">Bigfoot in Chapter 1</a>.</span><span class="isl">Grassrivers</span><span class="pay">Mister Mangrove Laird 350 or $10,000</span></label></li>
+        <li><input type="checkbox" id="eg-q15"><label class="t" for="eg-q15"><b>Nancy's garage and the cell tower voice</b> <span class="chip c-ok">Solid</span><span class="meta">Climb the <b>Manifest Canyon cell tower</b>: a woman's voice calls and knows about Jason's army past. Sleep at least two nights, then come back. The monitor in the hut shows <code>6156</code>, the code for Nancy's lock-up on the shore north-east of Grayson, toward Moreau. There's a recording in the house. GTABase's new <i>Nancy Buchanan's House</i> pin has the same code, but members say she isn't always there.</span><span class="isl">Kelly County</span><span class="pay">Nancy's Crawler</span></label></li>
+        <li><input type="checkbox" id="eg-q16"><label class="t" for="eg-q16"><b>The Undaunted</b> <span class="chip c-ok">Solid</span><span class="meta">A small plane lies in the mud in <b>Pelican Valley</b> with its pilot dead (the mission Swamped drives right past it). His notepad names Bobcat Key and a yacht called the Undaunted. Take the yellow boat from the Bobcat Key inlet due west until you find the yacht drifting.</span><span class="isl">Grassrivers</span><span class="pay">About $650 + 3 cocaine bricks (about $1,200)</span></label></li>
+        <li><input type="checkbox" id="eg-q17"><label class="t" for="eg-q17"><b>The Domestobot</b> <span class="chip c-warn">Disputed</span><span class="meta">A back storeroom off NW 17th St, Salton, under the highway (our Watches tab names the shop Level-Headed Machining; GTAside and vicecitydb put it by Logan's Machine Shop). Holster your gun and flip off the cleaning robot. Its chest opens. Guides differ on the cash: GTAside and vicecitydb say about $1,400, others about $1,800. Full entry on the <a href="#w-29">Watches tab</a>.</span><span class="isl">Salton</span><span class="pay">Crowex Submerge + $1,400 to $1,800</span></label></li>
+        <li><input type="checkbox" id="eg-q18"><label class="t" for="eg-q18"><b>The Peewees billboard riddle (Mr Enigma)</b> <span class="chip c-risk">Unverified</span><span class="meta">Scan 4 <b>Peewees billboards</b> with WAiNK, one each in Vice-Dale, Mariana, Leonard and Lummox. In each reply photo, black chickens cover two letters of AVAILABLE. The 8 hidden letters spell <b>BELVILLE</b>: go to the Belville Peewees. Only vgtimes names the prize.</span><span class="isl">Four counties</span><span class="pay">Mr Enigma cap and T-shirt</span></label></li>
+        <li><input type="checkbox" id="eg-q19"><label class="t" for="eg-q19"><b>The backyard wrestler</b> <span class="chip c-ok">Solid</span><span class="meta">Trailer park in <b>west Hamlet</b>, as Jason. Knock on the trailer door until <b>the Gentrifier</b> comes out, then win the match by following the prompts. The mask hides your face during robberies.</span><span class="isl">Hamlet</span><span class="pay">Luchador mask + a collectible card</span></label></li>
+        <li><input type="checkbox" id="eg-q20"><label class="t" for="eg-q20"><b>The talking parrots</b> <span class="chip c-ok">Solid</span><span class="meta">Behind <b>Three Sheets Liquor</b>, Key Lento, during Shirley's rum errand in Chapter 1. Clear the yard. The red parrot keeps saying "generator": the vent in the wall hides the money. With the safe and the till you get over $2,000. Also in <a href="#s1">Chapter 1</a>.</span><span class="isl">Key Lento</span><span class="pay">About $1,300 in the vent</span></label></li>
+        <li><input type="checkbox" id="eg-q21"><label class="t" for="eg-q21"><b>Cool Dog and Dog Island</b> <span class="chip c-ok">Solid</span><span class="meta">Get stranded in Gambit Bay with no boat and wait for barking. The jet-ski dog takes you to Dog Island. Play fetch, then look for the wallet. Also in <a href="#e8">Chapter 1</a>.</span><span class="isl">Gambit Bay</span><span class="pay">Wallet with about $1,200 + sunglasses</span></label></li>
+        <li><input type="checkbox" id="eg-q22"><label class="t" for="eg-q22"><b>The Immortal Man</b> <span class="chip c-ok">Solid</span><span class="meta">A tower near Donnie's trailer, south Key Lento, has a free sniper rifle. Then a man draws a finger across his throat and follows you. Bullets don't hurt him; fists do.</span><span class="isl">Key Lento</span><span class="pay">Sniper rifle + about $2,000</span></label></li>
+        <li><input type="checkbox" id="eg-q23"><label class="t" for="eg-q23"><b>Washington Beach car park sniper rifles</b> <span class="chip c-risk">Unverified</span><span class="meta">At night, top deck of the car park by the Aichi Condominiums (Northside Ave). One guide lists three unique sniper rifles and a UFO sighting.</span><span class="isl">Washington Beach</span><span class="pay">Three sniper rifles</span></label></li>
+        <li><input type="checkbox" id="eg-q24"><label class="t" for="eg-q24"><b>Missing tourists of Port Gellhorn</b> <span class="chip c-ok">Solid</span><span class="meta">From Chapter 2. Read the missing-tourist poster, then go to the warehouse across from Moses' shop. Find the three locker photos and the three bodies. The tip line then asks to meet you.</span><span class="isl">Port Gellhorn</span><span class="pay">No reward listed</span></label></li>
+        <li><input type="checkbox" id="eg-q25"><label class="t" for="eg-q25"><b>Experimental drug</b> <span class="chip c-risk">Unverified</span><span class="meta">At the <b>Mill Station Radar Base</b>. Only GTABase lists it.</span><span class="isl">Mill Station</span><span class="pay">Permanent max health</span></label></li>
+        <li><input type="checkbox" id="eg-q26"><label class="t" for="eg-q26"><b>Red Hulk (Kyle McKittrick)</b> <span class="chip c-ok">Solid</span><span class="meta">Read the <b>Pilot Wanted</b> flyer outside the Starlet Motel office to unlock farmer Kyle, who wants giant GMO strawberries. His chemicals turn him into a huge red man, a nod to the Red Hulk of Captain America: Brave New World (one scene copies the helicopter shot). It's a Strangers &amp; Freaks story.</span><span class="isl">Kelly County</span><span class="pay">Depends on the ending</span></label></li>
+      </ul>
+
+      <h3 class="sub" style="margin-top:1.2em">Step lists</h3>
+      <details class="tip" id="eg-t1">
+        <summary><span class="lbl"><span class="num">1</span>Vice City portal: the 12 substations</span></summary>
+        <div class="body"><ul>
+          <li><b>Before you start:</b> save, have a fast car and leave a garage slot free for the bike. Start at the Badger R&amp;D Tower, Key Lento: press the server button and pull the lever in the top room.</li>
+          <li><b>Order:</b> 1 Downtown Vice City · 2 Balsero, north of Randy's · 3 Key Lento near Kenton · 4 Penmarch Isle behind the medical center · 5 by Tyrone's building (lever) · 6 Gellhorn (lever) · 7 the next box · 8 Gloriana Key · 9 West Hamlet, lever by the disabled parking · 10 Port Gellhorn, north of the race track · 11 South Hamlet (two boxes) · 12 Grassrivers power station (blue "Y"). The painted letters spell the old Vice City cheat LIFEISPASSINGMEBY.</li>
+          <li><b>Rules:</b> stay as Jason, and don't die, fast travel or switch characters. A wrong press means back to the tower.</li>
+          <li><b>The finish:</b> after the text "U-235 REACTOR2 19-06", go to Reactor 2 at the T.H. Power Station between 7 PM and 6 AM. Save, then pull the lever left of the door.</li>
+          <li><b>Club Malibu 2002:</b> Kent Paul is there. The bike and Tommy's shirt are yours when you leave by the stairs behind the bar. vgtimes calls the shirt "Teal Palms".</li>
+          <li><b>Gap in our sources:</b> none of the guides we read gives a clear spot for box 7. If you can't find it, use GTABase's LPL Substation pins.</li>
+        </ul></div>
+      </details>
+      <details class="tip" id="eg-t2">
+        <summary><span class="lbl"><span class="num">2</span>Alien rescue: the dream</span></summary>
+        <div class="body"><ul>
+          <li><b>Start:</b> the UFO abduction east of Port Gellhorn near the Starlet Motel, around 2 AM, from Chapter 2. Then sleep each night until the dream begins.</li>
+          <li><b>Keypad:</b> the code is random for each save. Count the groups of lines painted above the keypad to read it.</li>
+          <li><b>Milk puzzle:</b> take the milk from the left room to the machine in the right room. Don't enter the middle room; it kills you.</li>
+          <li><b>Last part:</b> a restricted site in the south of the map (most guides say South Point Airfield).</li>
+          <li><b>Reward:</b> permanent boosts to health, stamina and Focus.</li>
+        </ul></div>
+      </details>
+      <details class="tip" id="eg-t3">
+        <summary><span class="lbl"><span class="num">3</span>The Final Flush and No Flushers</span></summary>
+        <div class="body"><ul>
+          <li><b>Posters:</b> "Stop! Don't Flush" QR posters are in the Corsair Key men's room (GTAside, Beebom), the last stall at Nine1Nine and Dynamix Fitness. Each QR code works once: after the first, others do nothing.</li>
+          <li><b>Steps:</b> scan, reply TRUTH, meet Dr. Merle at Frank's Waffles, then the sewage plant. GTAside puts the plant on Gloriana Key and vgtimes in Hamlet: <b>disputed</b>, follow the marker. Make every control-panel light green, flush Merle, jump in.</li>
+          <li><b>Afterwards:</b> door code <code>3612</code> opens the "Water Analysis and Testing" bunker on the Frampton Islands, NE Lummox, with bodies that look like you and Merle. Fans think you play clones; nothing confirms it. See the <a href="#egg-bunker-door-code-3612">Map tab entry</a>.</li>
+          <li><b>New Dec 14 pin:</b> go back to the Nine1Nine bathroom and Dr. Merle is there again, with no memory of being flushed.</li>
+          <li><b>No Flusher tags:</b> 15 graffiti tags in Vice Beach. Scan 10 to join the NoFlush(no clone)#427 chat, which leads to a keypad HQ and a Starfish Island mansion with a Truffade Thrax. vgtimes alone gives its sale price ($23,375) and registration fee ($70,000). Also listen at the La Perle and Vice Beach drains for the sewer voice.</li>
+        </ul></div>
+      </details>
+      <details class="tip" id="eg-t4">
+        <summary><span class="lbl"><span class="num">4</span>President Russo's bunkers and the brainwashing room</span></summary>
+        <div class="body"><ul>
+          <li><b>Sharktooth Island bunker:</b> door <code>010317</code>, safe <code>2975</code>. A photo shows Russo shaking hands with an alien and mentions Mount Chiliad. Turn it over: it reads <b>OBSESS</b>.</li>
+          <li><b>IAA Black Site:</b> OBSESS on a phone keypad is <code>085355</code>. Type it on the keypad on a tree near Big Pine, North Mariana County. The vehicle bay holds the <a href="#cv-haunersrhinotank">Hauners Ridgway</a> (Beebom calls it the "Haunter's Ridgeway mini tank") and the <a href="#uw-cold-war-556">Cold War 556</a>.</li>
+          <li><b>Brainwashing:</b> sit in front of the spiral TV for an MK-Ultra nightmare, then the clock scene. vgtimes gives <code>090607</code> on the keypad right of reception and then "President Russo 0612" on the console; Beebom gives <code>030712</code>. <b>Disputed:</b> try vgtimes first.</li>
+          <li><b>Finish:</b> pick out the real Russo and shoot him for the <a href="#uw-brainwasher-1922">Brainwasher 1922</a>. It's missable if you do Project Rumba first (Chapter 3). vgtimes also mentions a tattoo.</li>
+        </ul></div>
+      </details>
+      <details class="tip" id="eg-t5">
+        <summary><span class="lbl"><span class="num">5</span>Code 7304: the Evergreen Cabin</span></summary>
+        <div class="body"><ul>
+          <li><b>Email 1:</b> get scuba gear and a boat, then dive to the sunken Burg research station off the south-west coast, past the military base. Photograph Zanda Burg's email on the laptop. Safe <code>80085</code> holds a meteorite you can sell.</li>
+          <li><b>Email 2:</b> the back door of the Poppers store in Watson Bay: photograph Marcus Fielding's email.</li>
+          <li><b>The door:</b> Evergreen Cabin, west shore of Lake Tallaloko, Lummox. Go at night because of the guards. Type <code>7304</code>.</li>
+          <li><b>Inside:</b> a summoning circle, a projector, a jewellery lockbox worth $67,200 and the <a href="#uw-tallaloko-knife">Tallaloko Knife</a>.</li>
+          <li><b>Where the digits come from:</b> 7 Blanco Memorial · 3 Big Entrance on Dalton Island · 0 the Tallaloko Amphitheater bell · 4 the horse monument. Reddit's u/akspree spotted the monument on Nov 19; xGarbett posted the code on Nov 26.</li>
+        </ul></div>
+      </details>
+    </div></details></section>
+
+    <section id="eg-mysteries">
+      <details class="grp" open><summary class="gs"><h2>Codes and unsolved mysteries</h2><span class="gc"></span></summary><div class="gb">
+      <p class="sub">Codes players have checked, and the trails nobody has finished yet. Anything marked unsolved could change with the next find.</p>
+      <ul class="check">
+        <li><input type="checkbox" id="eg-m1"><label class="t" for="eg-m1"><b>The rest of the horse monument mystery</b> <span class="chip c-warn">Disputed</span><span class="meta">Still open after the <a href="#eg-q8">7304 cabin</a>: lightning that sets the globe on fire, tunnels under Dalton Island, a bronze door, the airport murals, a "black hole" in the planet room and symbols that spell Olympus Mons and Ares. The Morse-like beeps turned out to be the WAiNK scanner. Unsolved as of Dec 13.</span><span class="pay">Unknown</span></label></li>
+        <li><input type="checkbox" id="eg-m2"><label class="t" for="eg-m2"><b>The hidden radio message</b> <span class="chip c-ok">Solid</span><span class="meta">On <b>CircoLoco Records Radio</b>, a distorted voice hides in "Rhythm of the Night" about 1:48 in. It describes a town beyond the marshes that is on no map, with a lighthouse, a buried city and runes to trace. Players have been searching since Dec 7; nobody has found the end.</span><span class="pay">Unknown</span></label></li>
+        <li><input type="checkbox" id="eg-m3"><label class="t" for="eg-m3"><b>Fire tower and the Gliding Man</b> <span class="chip c-ok">Solid</span><span class="meta">Stone Hills fire tower on Mount Kalaga. Read the diary in the room and fog rolls in. The note up in the tower gives <code>69185</code> for the shed, which holds a logbook sketch and the Gliding Man story. Draining the Kalaga Reservoir at Dawson Dam shows a sunken car.</span><span class="pay">Lore</span></label></li>
+        <li><input type="checkbox" id="eg-m4"><label class="t" for="eg-m4"><b>The haunted Marbelle Hotel</b> <span class="chip c-risk">Unverified</span><span class="meta">South Crosstown; go in from the back. Fog and red writing on the walls. Safe <code>955214</code>. Earlier notes say a luxury watch is inside. Map tab: <a href="#egg-haunted-marbelle-hotel-ghost-s-house-st-lucia-li">Marbelle Hotel</a>.</span><span class="pay">Safe loot</span></label></li>
+        <li><input type="checkbox" id="eg-m5"><label class="t" for="eg-m5"><b>The giant crab and Crab Lab</b> <span class="chip c-risk">Unverified</span><span class="meta">At the Gullet Marsh outpost, turn the power on and read the journal on the computer: a giant crab ambushes you (several guides). GTABase alone adds a Crab Lab puzzle: safe <code>0072</code>, dock pin <code>0212</code>, an MP5 and $10,000.</span><span class="pay">MP5 + $10,000 (one source)</span></label></li>
+        <li><input type="checkbox" id="eg-m6"><label class="t" for="eg-m6"><b>Jason's keypad (2314)</b> <span class="chip c-warn">Disputed</span><span class="meta">The code some players posted is random in each save, so read yours off the clue. See <a href="#e7">Chapter 1</a>.</span><span class="pay">Varies</span></label></li>
+        <li><input type="checkbox" id="eg-m7"><label class="t" for="eg-m7"><b>Platypus code 290428</b> <span class="chip c-risk">Unverified</span><span class="meta">Listed on vicecitydb with few confirmations. Nobody has posted what it opens.</span><span class="pay">Unknown</span></label></li>
+        <li><input type="checkbox" id="eg-m8"><label class="t" for="eg-m8"><b>The clone theory</b> <span class="chip c-risk">Unverified</span><span class="meta">The 3612 bunker bodies and the "no clone" chat name make some fans think you play clones of Jason and Lucia. Fan theory only.</span><span class="pay">None</span></label></li>
+      </ul>
+    </div></details></section>
+
+    <section id="eg-free">
+      <details class="grp" open><summary class="gs"><h2>Free movie cars and gear</h2><span class="gc"></span></summary><div class="gb">
+      <p class="sub">Parked or hidden, no mission needed. Register cars with Moses (from Chapter 2) or at a Pay 'n' Spray so you keep them.</p>
+      <ul class="check">
+        <li><input type="checkbox" id="eg-f1"><label class="t" for="eg-f1"><b>Brian's green Penumbra FF (Fast &amp; Furious)</b> <span class="chip c-ok">Solid</span><span class="meta">In a garage on Vespucci Island. There's a snake in the trunk. See <a href="#v1">Chapter 1</a> and <a href="#mv7">Mansions</a>.</span><span class="isl">Vespucci Island</span><span class="pay">Free car</span></label></li>
+        <li><input type="checkbox" id="eg-f2"><label class="t" for="eg-f2"><b>Dom's Charger (Fast &amp; Furious)</b> <span class="chip c-ok">Solid</span><span class="meta">Behind a house in Grayson.</span><span class="isl">Grayson</span><span class="pay">Free car</span></label></li>
+        <li><input type="checkbox" id="eg-f3"><label class="t" for="eg-f3"><b>Jurassic Park Explorer</b> <span class="chip c-ok">Solid</span><span class="meta">On a lawn in Millport, plate <code>RAWWRR</code>. Get in with a Slim Jim or by breaking the window.</span><span class="isl">Millport</span><span class="pay">Free car</span></label></li>
+        <li><input type="checkbox" id="eg-f4"><label class="t" for="eg-f4"><b>Ghosts Exposed Parkland</b> <span class="chip c-ok">Solid</span><span class="meta">Fortuna St, Capri, with a skeleton on the roof. Taking it unlocks the Spooked Out livery. See <a href="#sv-declasse-ghosts-exposed-parkland">Cars</a>.</span><span class="isl">Capri</span><span class="pay">Free car + livery</span></label></li>
+        <li><input type="checkbox" id="eg-f5"><label class="t" for="eg-f5"><b>Christine</b> <span class="chip c-ok">Solid</span><span class="meta">A garage in North Leonard County, plate <code>P05 ESD</code>.</span><span class="isl">North Leonard County</span><span class="pay">Free car</span></label></li>
+        <li><input type="checkbox" id="eg-f6"><label class="t" for="eg-f6"><b>Pixel Elegy (Pixels)</b> <span class="chip c-ok">Solid</span><span class="meta">In a yellow container at the Capri construction yard. Move things out of the way with the bulldozer, then open it with the Cut-Off Tool (Chapter 3). See <a href="#sv-annis-pixel-elegy">Cars</a>.</span><span class="isl">Capri</span><span class="pay">Free car</span></label></li>
+        <li><input type="checkbox" id="eg-f7"><label class="t" for="eg-f7"><b>Tony's Manana and red shirt (Scarface)</b> <span class="chip c-ok">Solid</span><span class="meta">A red Albany Manana on south-east Waxman Island, near The Savannah. Tony's red shirt is in the trunk. No tracker, so you can keep it.</span><span class="isl">Waxman Island</span><span class="pay">Free car + shirt</span></label></li>
+        <li><input type="checkbox" id="eg-f8"><label class="t" for="eg-f8"><b>Grotti Cheetah 1010</b> <span class="chip c-ok">Solid</span><span class="meta">Find the 1010 murals. Details on the <a href="#sv-cheetah-1010-murals-reward">Cars tab</a>.</span><span class="isl">Around Leonida</span><span class="pay">Free car</span></label></li>
+        <li><input type="checkbox" id="eg-f9"><label class="t" for="eg-f9"><b>Mile Zero Air Station</b> <span class="chip c-ok">Solid</span><span class="meta">Goose Key: use the stunt jump by the south-east entrance to get in. Rhino tanks and jets, and the Challenging Tank trophy. The vehicles have trackers, so you can't keep them.</span><span class="isl">Goose Key</span><span class="pay">Trophy</span></label></li>
+        <li><input type="checkbox" id="eg-f10"><label class="t" for="eg-f10"><b>Arthur Morgan's hat</b> <span class="chip c-ok">Solid</span><span class="meta">At a yard sale in Port Gellhorn for $35. A Red Dead Redemption 2 nod.</span><span class="isl">Port Gellhorn</span><span class="pay">Hat</span></label></li>
+        <li><input type="checkbox" id="eg-f11"><label class="t" for="eg-f11"><b>Scared Shit Coveralls</b> <span class="chip c-ok">Solid</span><span class="meta">Drink the spiked cup at Big House Storage.</span><span class="isl">Vice City</span><span class="pay">Outfit</span></label></li>
+        <li><input type="checkbox" id="eg-f12"><label class="t" for="eg-f12"><b>Outlaw's Cabin (Martha &amp; Lyle)</b> <span class="chip c-ok">Solid</span><span class=\"meta\">A caved-in shack in the woods near Moreau, a nod to Bonnie and Clyde. See <a href="#uw-martha-s-1922">Martha's 1922</a>.</span><span class="isl">Lummox County</span><span class="pay">Martha's 1922</span></label></li>
+        <li><input type="checkbox" id="eg-f13"><label class="t" for="eg-f13"><b>Let's Go Bowling</b> <span class="chip c-ok">Solid</span><span class="meta">Raid the Port Gellhorn bowling alley for the trophy and the <a href="#uw-gutterball-moreland-850">Gutterball Moreland 850</a>.</span><span class="isl">Port Gellhorn</span><span class="pay">Trophy + shotgun</span></label></li>
+        <li><input type="checkbox" id="eg-f14"><label class="t" for="eg-f14"><b>Gary the Gator</b> <span class="chip c-ok">Solid</span><span class="meta">A friendly alligator you find in Focus mode.</span><span class="pay">No reward</span></label></li>
+        <li><input type="checkbox" id="eg-f15"><label class="t" for="eg-f15"><b>Fountain of Youth</b> <span class="chip c-ok">Solid</span><span class="meta">A gazebo in south Capri near the Woodhatch Ammu-Nation, with a sign reading "FUENTE DE LA ETERNA JUVENTUD". Drink from the water fountain under it: health, stamina and Focus fill to a temporary max. It isn\'t permanent, and it takes a few in-game days to work again. A nod to Ponce de León.</span><span class="isl">Capri</span><span class="pay">Temporary boost</span></label></li>
+        <li><input type="checkbox" id="eg-f16"><label class="t" for="eg-f16"><b>Carve J+L into Old Goliath</b> <span class="chip c-ok">Solid</span><span class="meta">A relationship moment. See the <a href="#rel-f4">Relationship tab</a>.</span><span class="pay">Relationship</span></label></li>
+      </ul>
+    </div></details></section>
+
+    <section id="eg-horror">
+      <details class="grp" open><summary class="gs"><h2>Creepy encounters</h2><span class="gc"></span></summary><div class="gb">
+      <p class="sub">Night-time scares, monsters and things in the water. Most give nothing but a fright; save first anyway.</p>
+      <ul class="check">
+        <li><input type="checkbox" id="eg-h1"><label class="t" for="eg-h1"><b>The demon warehouse</b> <span class="chip c-ok">Solid</span><span class="meta">An unmarked warehouse by Tortoise Lake, north Capri, hides a pentagram. Lay a knocked-out passer-by on it and a horror sequence begins that only fire can end. Save first.</span><span class="isl">Capri</span><span class="pay">No reward</span></label></li>
+        <li><input type="checkbox" id="eg-h2"><label class="t" for="eg-h2"><b>The killer clown (IT)</b> <span class="chip c-ok">Solid</span><span class="meta">Take the right-hand elevator at the Haymarket hotel, west Ocean Beach, after midnight.</span><span class="isl">Ocean Beach</span><span class="pay">No reward</span></label></li>
+        <li><input type="checkbox" id="eg-h3"><label class="t" for="eg-h3"><b>La Llorona</b> <span class="chip c-ok">Solid</span><span class="meta">Drive alone between 1 and 4 AM on the road north of Killtelligence Provisions, Lummox. A crying woman appears.</span><span class="isl">Lummox County</span><span class="pay">No reward</span></label></li>
+        <li><input type="checkbox" id="eg-h4"><label class="t" for="eg-h4"><b>Pet cemetery and the black cat</b> <span class="chip c-ok">Solid</span><span class="meta">South of Grayson; scan it with WAiNK. GTABase's new <i>Black Cat Ritual</i> pin: read the note in the zombie deer tattoo shop, follow the black cat to the cemetery and light the candle.</span><span class="isl">Grayson</span><span class="pay">No reward listed</span></label></li>
+        <li><input type="checkbox" id="eg-h5"><label class="t" for="eg-h5"><b>Sea monsters: Kraken, Leviathan, SOS Island</b> <span class="chip c-ok">Solid</span><span class="meta">With scuba gear: giant tentacles hold a sunken boat south-east of Gloriana Key. A building-sized skeleton lies west of Bobcat Key. South of it, on SOS Island, a phone in the sand plays two influencers' last video. GTABase's new pin also has a sunken "The Wizards Ruin" arcade cabinet behind the Kraken. See the <a href="#egg-underwater-base-leviathan-bones-kraken-sculpture">Map tab</a>.</span><span class="isl">Open sea</span><span class="pay">No reward</span></label></li>
+        <li><input type="checkbox" id="eg-h6"><label class="t" for="eg-h6"><b>The exploding whale</b> <span class="chip c-ok">Solid</span><span class="meta">North tip of the beach north of Capri, south-west of Gellhorn Raceway. Shoot it. Inside: 3 cocaine packets, a wheelchair and sometimes a meteorite. See the <a href="#egg-exploding-beached-whale">Map tab</a>.</span><span class="isl">Capri</span><span class="pay">3 cocaine packets</span></label></li>
+        <li><input type="checkbox" id="eg-h7"><label class="t" for="eg-h7"><b>The edge of the map</b> <span class="chip c-ok">Solid</span><span class="meta">Sail far enough out and the boat breaks down and you die.</span><span class="pay">Death</span></label></li>
+        <li><input type="checkbox" id="eg-h9"><label class="t" for="eg-h9"><b>Flipped boat with scratch marks</b> <span class="chip c-risk">Unverified</span><span class="meta">New GTABase pin in Corsair Key: a boat almost buried in the shore, with huge claw marks.</span><span class="isl">Corsair Key</span><span class="pay">No reward</span></label></li>
+      </ul>
+    </div></details></section>
+
+    <section id="eg-nods">
+      <details class="grp" open><summary class="gs"><h2>Jokes and nods</h2><span class="gc"></span></summary><div class="gb">
+      <p class="sub">Nothing to win but the joke. Rockstar's own games first, then films and TV.</p>
+      <h3 class="sub">Rockstar and GTA</h3>
+      <ul class="check">
+        <li><input type="checkbox" id="eg-n1"><label class="t" for="eg-n1"><b>The Belville house</b> <span class="chip c-ok">Solid</span><span class="meta">The house from the 2021 San Andreas Definitive Edition "Lil' Probe'Inn" photo. A self-aware NPC hangs out in the garage.</span><span class="isl">Belville</span></label></li>
+        <li><input type="checkbox" id="eg-n2"><label class="t" for="eg-n2"><b>Michael's yacht</b> <span class="chip c-ok">Solid</span><span class="meta">Its GPS still points to Los Santos.</span></label></li>
+        <li><input type="checkbox" id="eg-n3"><label class="t" for="eg-n3"><b>Musical Road</b> <span class="chip c-ok">Solid</span><span class="meta">On I-297 near Millport. Drive against the traffic in the inner lane: the rumble strips play the GTA III pager theme.</span><span class="isl">Millport</span></label></li>
+        <li><input type="checkbox" id="eg-n4"><label class="t" for="eg-n4"><b>Carcer City signpost</b> <span class="chip c-ok">Solid</span><span class="meta">On the Shoeless Keys piano island, west of Key Lento. A Manhunt nod.</span><span class="isl">Shoeless Keys</span></label></li>
+        <li><input type="checkbox" id="eg-n5"><label class="t" for="eg-n5"><b>Undead Nightmare jade mask paintings</b> <span class="chip c-ok">Solid</span><span class="meta">In the art studio garage on the northernmost Rialto island.</span><span class="isl">Rialto Islands</span></label></li>
+        <li><input type="checkbox" id="eg-n6"><label class="t" for="eg-n6"><b>Red Dead novel at Jacob's Tavern</b> <span class="chip c-ok">Solid</span><span class="meta">A New Austin book.</span></label></li>
+        <li><input type="checkbox" id="eg-n7"><label class="t" for="eg-n7"><b>"Lethal by Design: A Liberty City Memoir"</b> <span class="chip c-ok">Solid</span><span class="meta">A book you can only see in Chapter 1.</span></label></li>
+        <li><input type="checkbox" id="eg-n8"><label class="t" for="eg-n8"><b>Mount Chiliad bar talk</b> <span class="chip c-ok">Solid</span><span class="meta">Bar regulars talk about the Chiliad mystery. See <a href="#e6">Chapter 1</a>.</span></label></li>
+        <li><input type="checkbox" id="eg-n9"><label class="t" for="eg-n9"><b>Love Fist sticker and hippo bins</b> <span class="chip c-ok">Solid</span><span class="meta">The sticker is at the Starlet Motel.</span></label></li>
+        <li><input type="checkbox" id="eg-n10"><label class="t" for="eg-n10"><b>Throwbacks at Jason's house</b> <span class="chip c-ok">Solid</span><span class="meta">See <a href="#e4">Chapter 1</a>.</span></label></li>
+        <li><input type="checkbox" id="eg-n11"><label class="t" for="eg-n11"><b>The Wind Chimes ringtone, "In the Beginning" trophy and Fabien LaRouche</b> <span class="chip c-ok">Solid</span><span class="meta">The trophy pops for a cocktail at Ocean Beach. Fabien turns up in Body Copy.</span></label></li>
+        <li><input type="checkbox" id="eg-n12"><label class="t" for="eg-n12"><b>GTA Online nods</b> <span class="chip c-risk">Unverified</span><span class="meta">New GTABase pins: a luchadora picture in a trailer and the Wizards Ruin arcade cabinet under the sea.</span></label></li>
+      </ul>
+      <h3 class="sub">Films and TV</h3>
+      <ul class="check">
+        <li><input type="checkbox" id="eg-n13"><label class="t" for="eg-n13"><b>Dexter</b> <span class="chip c-ok">Solid</span><span class="meta">Trinity Apartments, Washington Island: a kill kit on the roof and his boat (here "Lure Predator") at the dock. A kill room sits in a Key Lento garage. See <a href="#e5">Chapter 1</a>.</span><span class="isl">Washington Island</span></label></li>
+        <li><input type="checkbox" id="eg-n14"><label class="t" for="eg-n14"><b>Teenage Mutant Ninja Turtles</b> <span class="chip c-ok">Solid</span><span class="meta">A storm drain north of Millport at night: scan the ooze with WAiNK.</span><span class="isl">Millport</span></label></li>
+        <li><input type="checkbox" id="eg-n15"><label class="t" for="eg-n15"><b>The Last of Us</b> <span class="chip c-ok">Solid</span><span class="meta">"We Came Together" at Game Horde, Port Gellhorn.</span><span class="isl">Port Gellhorn</span></label></li>
+        <li><input type="checkbox" id="eg-h8"><label class="t" for="eg-h8"><b>Tenebrae Lux</b> <span class="chip c-ok">Solid</span><span class="meta">A fake art-house game you can play at Jason's house. Fans read it as a parody of Clair Obscur: Expedition 33.</span><span class="isl">Jason's house</span><span class="pay">No reward</span></label></li>
+        <li><input type="checkbox" id="eg-n16"><label class="t" for="eg-n16"><b>Breaking Bad</b> <span class="chip c-ok">Solid</span><span class="meta">A pizza on a roof in west Ambrosia, and a fumigation tent in east Capri.</span></label></li>
+        <li><input type="checkbox" id="eg-n17"><label class="t" for="eg-n17"><b>Terminator 2 shotgun</b> <span class="chip c-ok">Solid</span><span class="meta">The rose box in the Chapter 1 finale.</span></label></li>
+        <li><input type="checkbox" id="eg-n18"><label class="t" for="eg-n18"><b>ASSMAN plate (Seinfeld)</b> <span class="chip c-ok">Solid</span><span class="meta">On the Phoenix in Unwanted Attention.</span></label></li>
+        <li><input type="checkbox" id="eg-n19"><label class="t" for="eg-n19"><b>Cast Away's Wilson, Tootsie, Scarlet Sun, Sahara crash, free the orca</b> <span class="chip c-ok">Solid</span><span class="meta">Smaller nods on vicecitydb and GTAside.</span></label></li>
+        <li><input type="checkbox" id="eg-n20"><label class="t" for="eg-n20"><b>RX-Men #13 "Paging Dr. Placebo!"</b> <span class="chip c-ok">Solid</span><span class="meta">An X-Men parody comic (ED Comics, $1.25) sold in shops.</span></label></li>
+        <li><input type="checkbox" id="eg-n21"><label class="t" for="eg-n21"><b>An actual Easter egg</b> <span class="chip c-ok">Solid</span><span class="meta">A nest on the <b>Bluegrass Antenna Mast</b>, north of Hamlet: a 6 to 7 minute climb. Throw an egg for a windshield cutscene. See <a href="#e3">Chapter 1</a>.</span><span class="isl">Vice-Dale County</span></label></li>
+        <li><input type="checkbox" id="eg-n22"><label class="t" for="eg-n22"><b>Gary Plauché</b> <span class="chip c-ok">Solid</span><span class="meta">See the <a href="#egg-n8">Tips tab</a>.</span></label></li>
+      </ul>
+    </div></details></section>
+
+    <section id="eg-map">
+      <details class="grp" open><summary class="gs"><h2>Every pin on the map</h2><span class="gc"></span></summary><div class="gb">
+      <p class="sub">GTABase now has <b>247</b> Easter egg pins (Dec 19), up from 244 on Dec 14. The full list, with the closest place for each, is on the Map tab: <a href="#map-eggs161">Easter egg list</a>. New pins this week include Dr. Merle Returns, the Wall of Death (a Sanchez in a tank), the Musical Road, the Black Cat Ritual, the Toad Infestation, a garage server farm in Waning Hills and the Watchpost Log Book (fire tower code 69185). Most new pins come from a single member, so treat them as unconfirmed.</p>
+    </div></details></section>
+
+    <section id="eg-sources">
+      <details class="grp" open><summary class="gs"><h2>Sources</h2><span class="gc"></span></summary><div class="gb">
+      <ul class="sources">
+        <li><a href="https://gtaside.com/tips/gta6/easter-eggs/">All 66 Easter eggs and secrets found so far (updated Dec 13)</a> <span class="src-site">GTAside</span></li>
+        <li><a href="https://vicecitydb.org/easter-eggs">Community Easter egg database, 98 entries</a> <span class="src-site">vicecitydb</span></li>
+        <li><a href="https://fr.vgtimes.com/cheats/177334-gta-6-easter-eggs.html">200 secrets and Easter eggs (French)</a> <span class="src-site">VGTimes</span></li>
+        <li><a href="https://www.gtabase.com/gta-6/map/">Interactive map, Easter egg pins (Dec 19)</a> <span class="src-site">GTABase</span></li>
+        <li><a href="https://beebom.com/gta-6-easter-eggs/">GTA 6 Easter eggs</a> <span class="src-site">Beebom</span></li>
+        <li><a href="https://www.shacknews.com/article/151526/tommy-vercetti-shirt-bike-reactor-2-easter-egg-gta6">Tommy Vercetti shirt and bike, Reactor 2</a> <span class="src-site">Shacknews</span></li>
+        <li><a href="https://twistedvoxel.com/gta-vi-tommy-vercetti-shirt-bike-guide/">Tommy Vercetti shirt and bike guide</a> <span class="src-site">Twisted Voxel</span></li>
+        <li><a href="https://www.player.one/gta-6-super-mario-easter-egg-guide-shows-how-unlock-free-j-l-hats-jason-lucia-164692">Super Mario block: free J and L hats</a> <span class="src-site">player.one</span></li>
+        <li><a href="https://www.player.one/gta-6-hides-secret-easter-egg-radio-tower-that-unlocks-hidden-cutscene-164776">Radio tower Easter egg cutscene</a> <span class="src-site">player.one</span></li>
+        <li><a href="https://www.analyticsinsight.net/news/rockstar-has-hidden-a-special-1995-grotti-cheetah-check-how-to-unlock-the-free-vehicle">The hidden Grotti Cheetah</a> <span class="src-site">Analytics Insight</span></li>
+        <li><a href="https://vicecitytimes.com/news/gta-6-easter-eggs-found-so-far/">Easter eggs found so far (7304 update Dec 3)</a> <span class="src-site">Vice City Times</span></li>
+        <li><a href="https://rockstarintel.com/gta-vi-players-discover-a-hidden-mystery-across-leonida-how-to-access-hidden-locations/">The hidden mystery across Leonida</a> <span class="src-site">Rockstar Intel</span></li>
+        <li><a href="https://www.redbull.com/int-en/gta-6-easter-eggs">GTA 6 Easter eggs</a> <span class="src-site">Red Bull</span></li>
+        <li><a href="https://theloadout.com/gta-6-easter-eggs-23-secrets-players-have-found-in-leonida">23 secrets players have found</a> <span class="src-site">The Loadout</span></li>
+        <li><a href="https://creativebloq.com/news/the-best-gta-6-easter-eggs-from-mario-hats-to-time-travel">From Mario hats to time travel</a> <span class="src-site">Creative Bloq</span></li>
+        <li><a href="https://www.dexerto.com/wikis/gta-6/easter-eggs/">Easter eggs wiki</a> <span class="src-site">Dexerto</span></li>
+        <li><a href="https://www.dexerto.com/wikis/gta-6/easter-eggs/stranger-things-easter-egg/">Stranger Things Easter egg</a> <span class="src-site">Dexerto</span></li>
+        <li><a href="https://playday.one/2026/12/01/gta-6-easter-eggs-secrets-hidden-quests/">Secrets and hidden quests (Dec 1)</a> <span class="src-site">Playday</span></li>
+        <li><a href="https://www.aoeah.com/news/4948--top-30-gta-6-best-easter-eggs--secrets-location--loot">Top 30 Easter eggs, locations and loot</a> <span class="src-site">AOEAH</span></li>
+        <li><a href="https://gamertagmythras.com/blog/gta-6/gta-6-easter-eggs-secrets">Easter eggs and secrets</a> <span class="src-site">Gamertag Mythras</span></li>
+        <li><a href="https://boostroom.com/blog/gta-6-secrets-and-easter-eggs-guide-hidden-details-worth-finding">Secrets worth finding (bunker mystery, Dec 5)</a> <span class="src-site">Boostroom</span></li>
+        <li><a href="https://tech.yahoo.com/gaming/articles/gta-6-players-uncover-another-175846158.html">Players uncover another secret</a> <span class="src-site">Yahoo Tech</span></li>
+        <li><a href="https://gamerant.com/gta-6-easter-egg-rumors-liberty-city-dlc/">Liberty City Easter egg rumours</a> <span class="src-site">Game Rant</span></li>
+        <li><a href="https://allthings.how/gta-6-easter-eggs-past-games/">Easter eggs from past games</a> <span class="src-site">All Things How</span></li>
+        <li><a href="https://www.ibtimes.co.uk/gta-iv-hidden-easter-eggs-references-fans-found-1833722">GTA IV references fans found</a> <span class="src-site">IBTimes</span></li>
+        <li><a href="https://earlygame.com/guides/gaming/gta-6-easter-eggs-hidden-details">Hidden details</a> <span class="src-site">EarlyGame</span></li>
+        <li><a href="https://www.pushsquare.com/features/we-no-longer-accept-cash-stored-in-underwear-and-8-other-gta-6-easter-eggs-you-missed">9 Easter eggs you missed</a> <span class="src-site">Push Square</span></li>
+        <li><a href="https://outputlag.com/guides/gta-6-easter-eggs/">Easter eggs guide and FAQ</a> <span class="src-site">Output Lag</span></li>
+      </ul>
+    </div></details></section>
+   </div>
+
    <div id="panel-watch" class="panel" role="tabpanel" aria-labelledby="tab-watch" hidden>
     <section id="watch-how">
       <details class="grp" open><summary class="gs"><h2>How luxury watches work</h2><span class="gc"></span></summary><div class="gb">
@@ -4717,7 +4967,7 @@ mark.qm{background:color-mix(in srgb,var(--sun) 35%,transparent);color:inherit;b
         <li><input type="checkbox" id="w-26"><label class="t" for="w-26"><b>Crowex Ambassador</b> (Gold &amp; White) <span class="isl">Lucia</span> <span class="chip c-ok">Solid</span><span class="meta"><b>Casa Guardia, Little Cuba</b> (Guardia Brothers operation, off NW 3rd Ave). In by the side lot and roof hatch. From the office's arched doorway, the side room by the ladder: workbench next to the box of white gloves. Separate from the safe (<code>1965</code>, extra loot and the Guardia FRA).</span></label></li>
         <li><input type="checkbox" id="w-27"><label class="t" for="w-27"><b>Novak Laurent Haute Grandeur</b> (Yellow Gold &amp; Opaline White) <span class="isl">Jason</span> <span class="chip c-ok">Solid</span><span class="meta"><b>Farmacia Tu Salud building, Little Cuba</b>: blue building with a mural beside Alvaro Auto Shop (NW 3rd St and NW 4th Ave). Left apartment, bedside safe; crack it or sticky-bomb it. Outside ladder if the stairs are blocked.</span></label></li>
         <li><input type="checkbox" id="w-28"><label class="t" for="w-28"><b>B&amp;G Ark Royal Ashore</b> (White Gold &amp; Sapphire Pavé) <span class="isl">Jason</span> <span class="chip c-ok">Solid</span><span class="meta"><b>Saber Shipping Facility, Balsero</b> (Guardia Brothers operation, Westbrook Drive). Warehouse roof door into the upstairs office: sideboard by the stairs. Safe <code>1122</code> only has cash.</span></label></li>
-        <li><input type="checkbox" id="w-29"><label class="t" for="w-29"><b>Crowex Submerge</b> (Yellow Gold &amp; Green) <span class="isl">Lucia</span> <span class="chip c-ok">Solid</span><span class="meta"><b>Level-Headed Machining</b>, under the highway overpass between Salton and Balsero. In the storage room, holster your gun and <b>flip off the Domestobot cleaning robot</b> (L2 + R1 / LT + RB). Its chest opens: watch and about $1,800.</span></label></li>
+        <li><input type="checkbox" id="w-29"><label class="t" for="w-29"><b>Crowex Submerge</b> (Yellow Gold &amp; Green) <span class="isl">Lucia</span> <span class="chip c-ok">Solid</span><span class="meta"><b>Level-Headed Machining</b>, under the highway overpass between Salton and Balsero. In the storage room, holster your gun and <b>flip off the Domestobot cleaning robot</b> (L2 + R1 / LT + RB). Its chest opens: the watch and $1,400 to $1,800 in cash (guides differ). GTAside and vicecitydb place the storeroom off NW 17th St by Logan's Machine Shop.</span></label></li>
         <li><input type="checkbox" id="w-30"><label class="t" for="w-30"><b>Crowex Octane 'Midas'</b> (Gold &amp; Diamond) <span class="isl">Lucia</span> <span class="chip c-ok">Solid</span><span class="meta"><b>Leonida Carrier Warehouse, Balsero</b>, north of the airport. In by the west garage or the south-east ladder and roof hatch, clear the guards: table in the garage office next to the safe (<code>9256</code>, separate loot).</span></label></li>
       </ul>
       </div></details><details class="sg"><summary class="gs"><h3>Airport and Southside (4)</h3><span class="gc"></span></summary><div class="gb">
@@ -4935,11 +5185,11 @@ mark.qm{background:color-mix(in srgb,var(--sun) 35%,transparent);color:inherit;b
   try{ state=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ state={}; }
   var MIG={"g-w2": "uw-buntosaurus-bat", "c3x6": "uw-monty-s-1922", "g-c1": "v4", "g-c2": "v2", "g-w1": "uw-gutterball-moreland-850", "g-w3": "uw-crabshack-vf5", "g-w4": "uw-chromium-w-10", "g-w5": "uw-drug-mule-kz-59", "g-w6": "uw-donnie-s-handl-38", "g-w7": "uw-gil-s-kalinga-50", "g-c4": "sv-granforma-tsunami-zorrusso", "g-c5": "sv-buckingham-atlantic-volatus", "g-c6": "sv-progen-black-widow-emerus", "g-c7": "sv-pegassi-lustrous-toros"};for(var o in MIG){ if(state[o]){ if(!(MIG[o] in state)) state[MIG[o]]=true; delete state[o]; try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){} } }
   var boxes=[].slice.call(document.querySelectorAll('ul.check input[type=checkbox]'));
-  var links=[].slice.call(document.querySelectorAll('#toclist a, #toclist2 a, #toclist3 a, #toclist4 a, #toclist5 a, #toclist6 a, #toclist7 a, #toclist8 a, #toclist9 a, #toclist10 a, #toclist11 a, #toclist12 a, #toclist13 a, #toclist14 a, #toclist15 a, #toclist16 a, #toclist17 a, #toclist18 a'));
-  var TABKEY='field-notes-tab', current='ch1', TABS=['ch1','ch2','ch3','ch4','unl','gar','mans','hide','ult','map','tips','car','keep','rel','gym','cam','watch','cheats'];
-  var tabs={ch1:document.getElementById('tab-ch1'), ch2:document.getElementById('tab-ch2'), ch3:document.getElementById('tab-ch3'), ch4:document.getElementById('tab-ch4'), unl:document.getElementById('tab-unl'), gar:document.getElementById('tab-gar'), mans:document.getElementById('tab-mans'), hide:document.getElementById('tab-hide'), ult:document.getElementById('tab-ult'), map:document.getElementById('tab-map'), tips:document.getElementById('tab-tips'), car:document.getElementById('tab-car'), keep:document.getElementById('tab-keep'), rel:document.getElementById('tab-rel'), gym:document.getElementById('tab-gym'), cam:document.getElementById('tab-cam'), watch:document.getElementById('tab-watch'), cheats:document.getElementById('tab-cheats')};
-  var panels={ch1:document.getElementById('panel-ch1'), ch2:document.getElementById('panel-ch2'), ch3:document.getElementById('panel-ch3'), ch4:document.getElementById('panel-ch4'), unl:document.getElementById('panel-unl'), gar:document.getElementById('panel-gar'), mans:document.getElementById('panel-mans'), hide:document.getElementById('panel-hide'), ult:document.getElementById('panel-ult'), map:document.getElementById('panel-map'), tips:document.getElementById('panel-tips'), car:document.getElementById('panel-car'), keep:document.getElementById('panel-keep'), rel:document.getElementById('panel-rel'), gym:document.getElementById('panel-gym'), cam:document.getElementById('panel-cam'), watch:document.getElementById('panel-watch'), cheats:document.getElementById('panel-cheats')};
-  var lists={ch1:document.getElementById('toclist'), ch2:document.getElementById('toclist2'), ch3:document.getElementById('toclist7'), ch4:document.getElementById('toclist11'), unl:document.getElementById('toclist8'), gar:document.getElementById('toclist9'), mans:document.getElementById('toclist4'), hide:document.getElementById('toclist5'), ult:document.getElementById('toclist6'), map:document.getElementById('toclist3'), tips:document.getElementById('toclist10'), car:document.getElementById('toclist14'), keep:document.getElementById('toclist12'), rel:document.getElementById('toclist16'), gym:document.getElementById('toclist17'), cam:document.getElementById('toclist18'), watch:document.getElementById('toclist15'), cheats:document.getElementById('toclist13')};
+  var links=[].slice.call(document.querySelectorAll('#toclist a, #toclist2 a, #toclist3 a, #toclist4 a, #toclist5 a, #toclist6 a, #toclist7 a, #toclist8 a, #toclist9 a, #toclist10 a, #toclist11 a, #toclist12 a, #toclist13 a, #toclist14 a, #toclist15 a, #toclist16 a, #toclist17 a, #toclist18 a, #toclist19 a'));
+  var TABKEY='field-notes-tab', current='ch1', TABS=['ch1','ch2','ch3','ch4','unl','gar','mans','hide','ult','map','tips','car','keep','rel','gym','cam','eggs','watch','cheats'];
+  var tabs={ch1:document.getElementById('tab-ch1'), ch2:document.getElementById('tab-ch2'), ch3:document.getElementById('tab-ch3'), ch4:document.getElementById('tab-ch4'), unl:document.getElementById('tab-unl'), gar:document.getElementById('tab-gar'), mans:document.getElementById('tab-mans'), hide:document.getElementById('tab-hide'), ult:document.getElementById('tab-ult'), map:document.getElementById('tab-map'), tips:document.getElementById('tab-tips'), car:document.getElementById('tab-car'), keep:document.getElementById('tab-keep'), rel:document.getElementById('tab-rel'), gym:document.getElementById('tab-gym'), cam:document.getElementById('tab-cam'), eggs:document.getElementById('tab-eggs'), watch:document.getElementById('tab-watch'), cheats:document.getElementById('tab-cheats')};
+  var panels={ch1:document.getElementById('panel-ch1'), ch2:document.getElementById('panel-ch2'), ch3:document.getElementById('panel-ch3'), ch4:document.getElementById('panel-ch4'), unl:document.getElementById('panel-unl'), gar:document.getElementById('panel-gar'), mans:document.getElementById('panel-mans'), hide:document.getElementById('panel-hide'), ult:document.getElementById('panel-ult'), map:document.getElementById('panel-map'), tips:document.getElementById('panel-tips'), car:document.getElementById('panel-car'), keep:document.getElementById('panel-keep'), rel:document.getElementById('panel-rel'), gym:document.getElementById('panel-gym'), cam:document.getElementById('panel-cam'), eggs:document.getElementById('panel-eggs'), watch:document.getElementById('panel-watch'), cheats:document.getElementById('panel-cheats')};
+  var lists={ch1:document.getElementById('toclist'), ch2:document.getElementById('toclist2'), ch3:document.getElementById('toclist7'), ch4:document.getElementById('toclist11'), unl:document.getElementById('toclist8'), gar:document.getElementById('toclist9'), mans:document.getElementById('toclist4'), hide:document.getElementById('toclist5'), ult:document.getElementById('toclist6'), map:document.getElementById('toclist3'), tips:document.getElementById('toclist10'), car:document.getElementById('toclist14'), keep:document.getElementById('toclist12'), rel:document.getElementById('toclist16'), gym:document.getElementById('toclist17'), cam:document.getElementById('toclist18'), eggs:document.getElementById('toclist19'), watch:document.getElementById('toclist15'), cheats:document.getElementById('toclist13')};
   function showTab(t, scroll){
     current=t;
     TABS.forEach(function(k){
@@ -5154,6 +5404,4 @@ mark.qm{background:color-mix(in srgb,var(--sun) 35%,transparent);color:inherit;b
 })();
 </script>
 
-</body>
-
-</html>
+</body></html>
