@@ -269,6 +269,11 @@ footer{padding-top:4px}
 nav.toc{padding-top:14px}
 nav.toc a{font-size:13px;padding:3px 10px}
 .qhide{display:none!important}
+.tab .lk{display:none;width:12px;height:12px;vertical-align:-1px}
+.tab.locked .lk{display:inline-block}
+.tab.locked{opacity:.7}
+.lockbox .bar{margin-top:8px;max-width:320px}
+.lockbox .bar i{width:0}
 mark.qm{background:color-mix(in srgb,var(--sun) 35%,transparent);color:inherit;border-radius:2px}
 @media (min-width:861px){
   nav.toc{max-height:calc(100vh - 20px);overflow-y:auto;scrollbar-width:thin}
@@ -303,7 +308,7 @@ mark.qm{background:color-mix(in srgb,var(--sun) 35%,transparent);color:inherit;b
       <button type="button" class="tab" role="tab" id="tab-ch2" aria-controls="panel-ch2" aria-selected="false">Chapter 2 <small>Paradise Lost</small></button>
       <button type="button" class="tab" role="tab" id="tab-ch3" aria-controls="panel-ch3" aria-selected="false">Chapter 3 <small>Vice City</small></button>
       <button type="button" class="tab" role="tab" id="tab-ch4" aria-controls="panel-ch4" aria-selected="false">Chapter 4 <small>Vice City, Baby</small></button>
-      <button type="button" class="tab" role="tab" id="tab-ch5" aria-controls="panel-ch5" aria-selected="false">Chapter 5 <small>Top of the World, Ma</small></button>
+      <button type="button" class="tab" role="tab" id="tab-ch5" aria-controls="panel-ch5" aria-selected="false"><svg class="lk" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 7V5a4 4 0 0 1 8 0v2h1v8H3V7h1zm2 0h4V5a2 2 0 0 0-4 0v2z"/></svg>Chapter 5 <small>Top of the World, Ma</small></button>
       <button type="button" class="tab" role="tab" id="tab-unl" aria-controls="panel-unl" aria-selected="false">Unlocks <small>What &amp; when</small></button>
       <button type="button" class="tab" role="tab" id="tab-gar" aria-controls="panel-gar" aria-selected="false">Garages <small>Buy &amp; unlock</small></button>
       <button type="button" class="tab" role="tab" id="tab-mans" aria-controls="panel-mans" aria-selected="false">Mansions <small>Rialto &amp; Starfish</small></button>
@@ -1893,6 +1898,7 @@ mark.qm{background:color-mix(in srgb,var(--sun) 35%,transparent);color:inherit;b
    </div>
 
    <div id="panel-ch5" class="panel" role="tabpanel" aria-labelledby="tab-ch5" hidden>
+    <div id="ch5-lock" class="callout lockbox" hidden><strong>Locked until Chapter 4's story is done.</strong> This tab opens once every entry in the <a href="#ch4-route">Chapter 4 mission route</a> is ticked, so nothing here spoils the story early. <span id="ch5-lockn"></span><div class="bar"><i id="ch5-lockbar"></i></div></div>
     <section id="ch5-first">
       <details class="grp" open><summary class="gs"><h2>Chapter 5: Top of the World, Ma</h2><span class="gc"></span></summary><div class="gb">
       <p class="sub">Added Dec 19 from VGC, gtavichapter, Gamertag Mythras (which quotes PowerPyx and Output Lag), meowdb, gta6zoom and Playday, checked against what's already in this guide. Spoiler-light. GTABase's and MetaForge's Chapter 5 pages refused automated reads, so their details only come through guides that quote them. Most guides count <b>7 story missions</b>. Output Lag counts Honest Abe as an 8th, and PowerPyx lists 10 entries by adding Honest Abe, Pay Abe's Fee and Unfinished Business. It's the shortest chapter: the guides' mission times add up to roughly 3 hours. Guides call the chapter "Top of the World, Ma", which is also the name of the trophy for Chapter 4's last mission, Starting From Zero. GTABase counts Starting From Zero as Chapter 4 and Game8 counts it as the start of Chapter 5.</p>
@@ -5306,6 +5312,19 @@ mark.qm{background:color-mix(in srgb,var(--sun) 35%,transparent);color:inherit;b
   var tabs={ch1:document.getElementById('tab-ch1'), ch2:document.getElementById('tab-ch2'), ch3:document.getElementById('tab-ch3'), ch4:document.getElementById('tab-ch4'), ch5:document.getElementById('tab-ch5'), unl:document.getElementById('tab-unl'), gar:document.getElementById('tab-gar'), mans:document.getElementById('tab-mans'), hide:document.getElementById('tab-hide'), ult:document.getElementById('tab-ult'), map:document.getElementById('tab-map'), tips:document.getElementById('tab-tips'), car:document.getElementById('tab-car'), keep:document.getElementById('tab-keep'), rel:document.getElementById('tab-rel'), gym:document.getElementById('tab-gym'), cam:document.getElementById('tab-cam'), eggs:document.getElementById('tab-eggs'), watch:document.getElementById('tab-watch'), cheats:document.getElementById('tab-cheats')};
   var panels={ch1:document.getElementById('panel-ch1'), ch2:document.getElementById('panel-ch2'), ch3:document.getElementById('panel-ch3'), ch4:document.getElementById('panel-ch4'), ch5:document.getElementById('panel-ch5'), unl:document.getElementById('panel-unl'), gar:document.getElementById('panel-gar'), mans:document.getElementById('panel-mans'), hide:document.getElementById('panel-hide'), ult:document.getElementById('panel-ult'), map:document.getElementById('panel-map'), tips:document.getElementById('panel-tips'), car:document.getElementById('panel-car'), keep:document.getElementById('panel-keep'), rel:document.getElementById('panel-rel'), gym:document.getElementById('panel-gym'), cam:document.getElementById('panel-cam'), eggs:document.getElementById('panel-eggs'), watch:document.getElementById('panel-watch'), cheats:document.getElementById('panel-cheats')};
   var lists={ch1:document.getElementById('toclist'), ch2:document.getElementById('toclist2'), ch3:document.getElementById('toclist7'), ch4:document.getElementById('toclist11'), ch5:document.getElementById('toclist20'), unl:document.getElementById('toclist8'), gar:document.getElementById('toclist9'), mans:document.getElementById('toclist4'), hide:document.getElementById('toclist5'), ult:document.getElementById('toclist6'), map:document.getElementById('toclist3'), tips:document.getElementById('toclist10'), car:document.getElementById('toclist14'), keep:document.getElementById('toclist12'), rel:document.getElementById('toclist16'), gym:document.getElementById('toclist17'), cam:document.getElementById('toclist18'), eggs:document.getElementById('toclist19'), watch:document.getElementById('toclist15'), cheats:document.getElementById('toclist13')};
+  var C4REQ=[].slice.call(document.querySelectorAll('#ch4-route ul.check input[type=checkbox]'));
+  function ch5Locked(){ for(var i=0;i<C4REQ.length;i++){ if(!C4REQ[i].checked) return true; } return false; }
+  window.__ch5Locked=ch5Locked;
+  function applyLock(){
+    var lk=ch5Locked(), p=panels.ch5, box=document.getElementById('ch5-lock');
+    [].slice.call(p.querySelectorAll(':scope>section')).forEach(function(s){ s.hidden=lk; });
+    [].slice.call(lists.ch5.querySelectorAll('li')).forEach(function(li){ li.hidden=lk; });
+    box.hidden=!lk; tabs.ch5.classList.toggle('locked',lk);
+    tabs.ch5.setAttribute('title', lk?"Locked: finish Chapter 4's story first":'');
+    var d=C4REQ.filter(function(b){return b.checked;}).length;
+    document.getElementById('ch5-lockn').textContent=d+' of '+C4REQ.length+' ticked so far.';
+    document.getElementById('ch5-lockbar').style.width=(C4REQ.length?d/C4REQ.length*100:0)+'%';
+  }
   function showTab(t, scroll){
     current=t;
     TABS.forEach(function(k){
@@ -5315,6 +5334,7 @@ mark.qm{background:color-mix(in srgb,var(--sun) 35%,transparent);color:inherit;b
     });
     try{ localStorage.setItem(TABKEY,t); }catch(e){}
     if(typeof paint==='function') paint();
+    applyLock();
     if(scroll){ var top=document.querySelector('.tabs').getBoundingClientRect().top+window.scrollY-12; if(window.scrollY>top) window.scrollTo(0,top); }
   }
   function tabForHash(){
@@ -5421,13 +5441,14 @@ mark.qm{background:color-mix(in srgb,var(--sun) 35%,transparent);color:inherit;b
   function save(){ try{ localStorage.setItem(KEY,JSON.stringify(state)); }catch(e){} }
   boxes.forEach(function(b){
     b.checked=!!state[b.id];
-    b.addEventListener('change',function(){ state[b.id]=b.checked; save(); paint(); });
+    b.addEventListener('change',function(){ state[b.id]=b.checked; save(); paint(); applyLock(); });
   });
   document.getElementById('reset').addEventListener('click',function(){
-    boxes.forEach(function(b){ if(panels[current].contains(b)){ b.checked=false; delete state[b.id]; } }); save(); paint();
+    boxes.forEach(function(b){ if(panels[current].contains(b)){ b.checked=false; delete state[b.id]; } }); save(); paint(); applyLock();
   });
   var startTab=tabForHash();
   if(!startTab){ try{ startTab=localStorage.getItem(TABKEY); }catch(e){} }
+  applyLock();
   showTab(TABS.indexOf(startTab)>=0?startTab:'ch1');
   if(location.hash){ var hel=document.getElementById(location.hash.slice(1)); if(hel){ if(hel.tagName==='DETAILS') hel.open=true; setTimeout(function(){ hel.scrollIntoView(); },0); } }
 })();
@@ -5493,7 +5514,8 @@ mark.qm{background:color-mix(in srgb,var(--sun) 35%,transparent);color:inherit;b
       info.textContent=''; return;
     }
     var hit=new Set();
-    units.forEach(function(u){ if(words.every(function(w){ return u._t.indexOf(w)>=0; })) hit.add(u); });
+    var c5p=document.getElementById('panel-ch5'), c5lk=window.__ch5Locked&&window.__ch5Locked();
+    units.forEach(function(u){ if(c5lk&&c5p.contains(u)) return; if(words.every(function(w){ return u._t.indexOf(w)>=0; })) hit.add(u); });
     units.forEach(function(u){
       var show=hit.has(u), p=u.parentElement;
       while(!show&&p&&!p.classList.contains('panel')){ if(hit.has(p)) show=true; p=p.parentElement; }
