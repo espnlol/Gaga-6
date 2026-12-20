@@ -295,6 +295,21 @@ mark.qm{background:color-mix(in srgb,var(--sun) 35%,transparent);color:inherit;b
   ul.check li{padding:7px 10px}
 }
 @media (prefers-reduced-motion:reduce){summary.gs::before{transition:none}}
+/* Visible scroll bars on every scrolling strip, at any aspect ratio */
+html{scrollbar-color:var(--accent) var(--bg)}
+.tabs,nav.toc,nav.toc ol,.tbl{scrollbar-width:thin;scrollbar-color:var(--accent) var(--line)}
+.tabs::-webkit-scrollbar,nav.toc::-webkit-scrollbar,nav.toc ol::-webkit-scrollbar,.tbl::-webkit-scrollbar{display:block;width:6px;height:6px}
+.tabs::-webkit-scrollbar-track,nav.toc::-webkit-scrollbar-track,nav.toc ol::-webkit-scrollbar-track,.tbl::-webkit-scrollbar-track{background:var(--line);border-radius:3px}
+.tabs::-webkit-scrollbar-thumb,nav.toc::-webkit-scrollbar-thumb,nav.toc ol::-webkit-scrollbar-thumb,.tbl::-webkit-scrollbar-thumb{background:var(--accent);border-radius:3px}
+@media (max-width:860px){
+  .tabs{scrollbar-width:thin;padding-bottom:8px}
+  .tabs::-webkit-scrollbar{display:block;height:6px}
+  nav.toc ol{scrollbar-width:thin;padding-bottom:6px}
+  nav.toc ol::-webkit-scrollbar{display:block;height:6px}
+}
+@media (max-height:520px) and (min-width:861px){
+  nav.toc{max-height:calc(100vh - 10px)}
+}
 </style>
 
 <div class="wrap">
