@@ -307,11 +307,15 @@ html{scrollbar-color:var(--accent) var(--bg)}
   nav.toc ol{scrollbar-width:thin;padding-bottom:6px}
   nav.toc ol::-webkit-scrollbar{display:block;height:6px}
 }
+@media (max-width:860px){
+  html.wk .tabs{flex-wrap:wrap;overflow-x:visible;padding-bottom:10px;margin-inline:0;padding-inline:0}
+}
 @media (max-height:520px) and (min-width:861px){
   nav.toc{max-height:calc(100vh - 10px)}
 }
 </style>
 
+<script>(function(){try{var u=navigator.userAgent,ios=/iPad|iPhone|iPod/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),saf=/^((?!chrome|chromium|android|crios|fxios|edg|opr).)*safari/i.test(u);if(ios||saf)document.documentElement.classList.add('wk');}catch(e){}})();</script>
 <div class="wrap">
   <header class="top">
     <div class="eyebrow">Story mode · Chapters 1–5 · compiled Nov 21, Chapter 4 rechecked, GTABase map pins, Gym and Cameos tabs added Dec 14, Easter Eggs and Chapter 5 tabs added Dec 19, 2026</div>
