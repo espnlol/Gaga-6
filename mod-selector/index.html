@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Leonida Mod Selector</title>
+<meta name="claude:search" content="Leonida Mod Selector is a fan-made GTA VI car builder for planning mods on registerable vehicles. Pick a car or bike, choose paint, wheels, performance parts and Pro Build kits, and see an estimated parts total and which mod shop sells each part. A stylised low-poly 3D stand-in shows the paint and wheel choices. Builds can be saved, or exported and imported as a copyable build code.">
 <meta name="description" content="Pick a registerable GTA 6 vehicle, spin it in 3D, plan its mods and see exactly which mod shop sells each part.">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -33,7 +34,6 @@
     <button id="btn-save" class="btn" type="button">Save build</button>
     <button id="btn-export" class="btn ghost" type="button">Export</button>
     <button id="btn-import" class="btn ghost" type="button">Import</button>
-    <input id="import-file" type="file" accept="application/json,.json" hidden>
   </nav>
 </header>
 
@@ -110,6 +110,7 @@
         <div class="hud-ctrl">
           <button class="chip" id="btn-spin" type="button" aria-pressed="true">Auto-spin</button>
           <button class="chip" id="btn-reset" type="button">Reset view</button>
+          <label class="chip paint-chip" title="Paint colour for the 3D stand-in"><span>Paint</span><input id="paint" type="color" value="#b0122e" aria-label="Paint colour"></label>
           <button class="chip" id="btn-pv-clear" type="button" hidden>Clear previews</button>
         </div>
       </div>
@@ -159,8 +160,38 @@
   </aside>
 </main>
 
+<div class="dlg" id="dlg-export" role="dialog" aria-modal="true" aria-labelledby="ex-title" hidden>
+  <div class="dlg-box">
+    <div class="dlg-head"><h3 id="ex-title">Export this build</h3><button class="chip" type="button" data-close aria-label="Close">Close</button></div>
+    <p class="dlg-hint">Copy the build code to share or keep it. Paste it into Import to load the build again.</p>
+    <label class="dlg-lab" for="ex-code">Build code</label>
+    <textarea id="ex-code" class="dlg-text code" rows="3" readonly spellcheck="false"></textarea>
+    <div class="dlg-row"><button class="btn" id="btn-copy-code" type="button" data-autofocus>Copy build code</button></div>
+    <details class="dlg-more">
+      <summary>Full build as JSON (parts, prices, shops)</summary>
+      <textarea id="ex-json" class="dlg-text" rows="10" readonly spellcheck="false" aria-label="Build as JSON"></textarea>
+      <div class="dlg-row"><button class="btn ghost" id="btn-copy-json" type="button">Copy JSON</button></div>
+    </details>
+    <p class="dlg-msg" id="ex-msg" role="status"></p>
+  </div>
+</div>
+
+<div class="dlg" id="dlg-import" role="dialog" aria-modal="true" aria-labelledby="im-title" hidden>
+  <div class="dlg-box">
+    <div class="dlg-head"><h3 id="im-title">Import a build</h3><button class="chip" type="button" data-close aria-label="Close">Close</button></div>
+    <label class="dlg-lab" for="im-text">Paste a build code or exported JSON</label>
+    <textarea id="im-text" class="dlg-text" rows="6" spellcheck="false" placeholder="LMS1.…" data-autofocus></textarea>
+    <div class="dlg-row">
+      <button class="btn" id="btn-im-go" type="button">Import</button>
+      <label class="dlg-file">or open a .json file <input id="import-file" type="file" accept="application/json,.json,.txt"></label>
+    </div>
+    <p class="dlg-msg" id="im-msg" role="status"></p>
+  </div>
+</div>
+
 <footer class="foot">
-  <p>Game data: LeonidaPedia downloads (build 1.0.2.1). Shop and price claims cite their guide in each card. Fan-made planning tool; not affiliated with Rockstar Games. Data checked 13 Dec 2026.</p>
+  <p>Game data: LeonidaPedia downloads (build 1.0.2.1). Shop and price claims cite their guide in each card; prices marked unconfirmed have no source. Vehicle checks and shop prices re-checked 26 Dec 2026. Fan-made planning tool; not affiliated with Rockstar Games.</p>
+  <p>Planning the rest of the game? <a href="https://claude.ai/artifact/NDZ1zKya8LrkB1F8cgQrfV">Leonida Field Notes guide</a></p>
 </footer>
 
 <script type="module" src="js/app.js"></script>

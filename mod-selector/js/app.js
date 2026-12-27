@@ -1,6 +1,6 @@
 import { loadData, appliesTo } from './data.js';
 import { STAT_KEYS, collectEffects, estimate, validation } from './stats.js';
-import { emptyBuild, listSaved, saveBuild, rememberLast, recallLast, sanitize, downloadJSON } from './build.js';
+import { emptyBuild, listSaved, saveBuild, rememberLast, recallLast, sanitize, buildCode, parseBuildText, DEFAULT_PAINT } from './build.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -43,8 +43,9 @@ async function boot() {
 
   try {
     const { Viewer } = await import('./viewer.js');
-    viewer = new Viewer($('#viewer'));
+    viewer = new Viewer($('#viewer'), { localModels: D.localModels });
     window.__modSelector = { viewer }; // handy for debugging in the console
+    $('#btn-spin').setAttribute('aria-pressed', String(viewer.autoSpin)); // off under prefers-reduced-motion
   } catch (err) {
     const note = $('#model-note');
     note.hidden = false;
@@ -56,7 +57,7 @@ async function boot() {
   wireActions();
   refreshSaved();
 
-  const fromHash = new URLSearchParams(location.hash.slice(1)).get('v');
+  const fromHash = hashVehicle();
   const last = recallLast();
   const startId = (fromHash && D.vehicleById.has(fromHash) && fromHash)
     || (last && D.vehicleById.has(last.vehicleId) && last.vehicleId)
@@ -67,9 +68,22 @@ async function boot() {
   renderEstimateAbout();
 
   window.addEventListener('hashchange', () => {
-    const id = new URLSearchParams(location.hash.slice(1)).get('v');
+    const id = hashVehicle();
     if (id && id !== V?.id && D.vehicleById.has(id)) selectVehicle(id);
   });
+}
+
+/** Vehicle id from the URL hash: plain #<id>, or the older #v=<id>. */
+function hashVehicle() {
+  let h = location.hash.slice(1);
+  if (h.startsWith('v=')) h = h.slice(2);
+  try { h = decodeURIComponent(h); } catch { return null; }
+  return D.vehicleById.has(h) ? h : null;
+}
+
+function setHash(id) {
+  // Only a plain #name survives in some embeds, so the hash holds just the vehicle id.
+  try { history.replaceState(null, '', '#' + id); } catch { /* sandboxed: leave the URL alone */ }
 }
 
 /* ---------------- browser ---------------- */
@@ -162,7 +176,7 @@ function renderList() {
     return `${head}
     <li class="vitem" role="option" data-id="${esc(v.id)}" aria-selected="${v.id === V?.id}" tabindex="0">
       <span class="vn">${v.standout ? '<span class="star" title="Standout">★</span> ' : ''}${esc(v.name)}</span>
-      <span class="vm">${esc(v.class)}${v.standout_set ? ' · ' + esc(v.standout_set) : ''}${v.registration.status === 'confirmed' ? ' · reg. confirmed' : ''}</span>
+      <span class="vm">${esc(v.class)}${v.standout_set ? ' · ' + esc(v.standout_set) : ''}${v.registration.status === 'confirmed' ? ' · reg. confirmed' : v.registration.status === 'disputed' ? ' · reg. disputed' : ''}${v.verified ? ' · checked' : ''}</span>
       <span class="vs">${val != null ? esc(show.fmt(val)) : '–'}<small>${esc(show.cap)}</small></span>
     </li>`;
   }).join('') || '<li class="count" style="padding:12px">No vehicles match.</li>';
@@ -182,12 +196,15 @@ function selectVehicle(id, build = null) {
       // Full Kits are per vehicle style, so they never carry over; wheel kits carry over car to car
       const prevV = D.vehicleById.get(prev.vehicleId);
       B.wheelKit = V.type === 'car' && prevV?.type === 'car' ? prev.wheelKit : null;
+      B.paint = prev.paint || DEFAULT_PAINT;
     }
   }
   B.vehicleId = id;
   PV = { sel: {}, status: {} }; // the viewer drops shown parts when it loads the next model
   $('#build-name').value = B.name || '';
-  history.replaceState(null, '', '#v=' + encodeURIComponent(id));
+  if (!B.paint) B.paint = DEFAULT_PAINT;
+  $('#paint').value = B.paint;
+  setHash(id);
   for (const li of document.querySelectorAll('.vitem')) li.setAttribute('aria-selected', String(li.dataset.id === id));
   renderHud();
   renderStats();
@@ -204,16 +221,32 @@ async function loadModel() {
   modelResult = null;
   renderBadges();
   const v = V;
-  const res = await viewer.show(v);
+  const res = await viewer.show(v, lookFor());
   if (res.stale || v !== V) return;
   modelResult = res;
   renderBadges();
   refreshPreviews();
   if (res.ok) { note.hidden = true; return; }
+  if (!D.localModels) {
+    note.hidden = false;
+    note.innerHTML = `<b>Stylised 3D stand-in</b>, not the real ${esc(V.type === 'car' ? 'car' : 'vehicle')}: a low-poly ${esc(res.info?.label || 'body')} shape for its class. Paint colour, finish, rims, rim size, tyres, wheel kit, calipers, spoiler and underglow follow your build. No game models or images are used.`;
+    return;
+  }
   const pack = v.model.pack ? `LeonidaPedia pack <b>${esc(v.model.pack)}</b>` : 'a LeonidaPedia model pack';
   const extra = v.model.status === 'base-model-fallback' ? ' This standout has no GLB of its own in the standout pack, so it maps to its base model.' : '';
   note.hidden = false;
   note.innerHTML = `Placeholder shown: no model at <code>${esc(v.model.file)}</code>. Unzip ${pack} into <code>models/</code>, or drop any GLB at <code>${esc(v.model.alt)}</code>.${extra} See models/README.md.`;
+}
+
+/** What the 3D stand-in should show for the current build. */
+function lookFor() {
+  const s = B.selections;
+  return {
+    paint: B.paint || DEFAULT_PAINT,
+    finish: s['respray'], rim: s['rim-style'], rimSize: s['rim-size'], tyre: s['tyre-style'],
+    rimColour: s['rim-colour'], calipers: s['calipers'], spoiler: s['spoiler'], underglow: s['underglow'],
+    wheelKit: V.type === 'car' ? B.wheelKit : null,
+  };
 }
 
 /* ---------------- HUD ---------------- */
@@ -229,12 +262,22 @@ function renderBadges() {
   const b = [];
   b.push(r.status === 'confirmed'
     ? `<span class="badge ok" title="${esc(r.detail)}">✓ Registerable${r.fee ? ' · ' + esc(money(r.fee)) : ''}</span>`
-    : `<span class="badge warn" title="${esc(r.detail)}">Registration expected, not confirmed</span>`);
+    : r.status === 'disputed'
+      ? `<span class="badge bad" title="${esc(r.detail)}">Registration disputed</span>`
+      : `<span class="badge warn" title="${esc(r.detail)}">Registration expected, not confirmed</span>`);
   if (V.standout) b.push(`<span class="badge sun">★ Standout · ${esc(V.standout_set)}</span>`);
-  if (modelResult) b.push(modelResult.ok ? '<span class="badge cyan">3D model loaded</span>' : '<span class="badge bad">Placeholder model</span>');
-  else if (viewer) b.push('<span class="badge">Loading model…</span>');
+  b.push(V.verified
+    ? `<span class="badge ok" title="Checked against ${esc(D.sources[V.verified.source]?.site || V.verified.source)} on ${esc(V.verified.checked)}: ${esc(V.verified.fields.join(', '))}">Data checked ${esc(shortDate(V.verified.checked))}</span>`
+    : '<span class="badge" title="Decoded from the game files; not re-checked against a guide one by one">Game-file data, not re-checked</span>');
+  if (modelResult) b.push(modelResult.ok ? '<span class="badge cyan">3D model loaded</span>' : `<span class="badge cyan" title="A stylised low-poly shape for the class, not the real vehicle">Stand-in: ${esc(modelResult.info?.label || 'stylised')}</span>`);
+  else if (viewer) b.push('<span class="badge">Loading 3D…</span>');
   $('#v-badges').innerHTML = b.join('');
 }
+
+const shortDate = (iso) => {
+  const d = new Date(iso + 'T00:00:00Z');
+  return isNaN(d) ? iso : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+};
 
 /* ---------------- stats ---------------- */
 function renderStats() {
@@ -282,14 +325,20 @@ function renderEstimateAbout() {
 function renderFacts() {
   const h = V.handling || {};
   const facts = [
-    ['List price', V.price?.list_cash ? money(V.price.list_cash) : 'Not in data'],
+    ['List price (game files)', V.price?.list_cash ? money(V.price.list_cash) : 'Not in data'],
+    ['Registration fee', V.registration.fee ? money(V.registration.fee) : V.registration.status === 'disputed' ? 'Disputed' : 'Unconfirmed'],
     ['Gearbox top speed', h.gearbox_top_mph ? `${Math.round(h.gearbox_top_mph)} mph` : '—'],
     ['Peak power (inferred)', h.peak_power_hp ? `${h.peak_power_hp} hp` : '—'],
     ['Mass', h.mass_kg ? `${Math.round(h.mass_kg).toLocaleString('en-US')} kg` : '—'],
-    ['Drive', [h.drivetrain, h.gears ? h.gears + '-speed' : null].filter(Boolean).join(' · ') || '—'],
+    ['Drive', [h.drivetrain || 'drivetrain unconfirmed', h.gears ? h.gears + '-speed' : null].filter(Boolean).join(' · ')],
     ['How to get it', V.unlock?.detail || V.unlock?.how || '—'],
+    ['Checked', V.verified
+      ? `${shortDate(V.verified.checked)} against ${D.sources[V.verified.source]?.site || V.verified.source}: ${V.verified.fields.join(', ')}`
+      : `Not re-checked one by one; decoded from the game files${D.generated ? ' on ' + shortDate(D.generated) : ''}`],
   ];
-  $('#facts').innerHTML = facts.map(([t, d]) => `<div><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join('');
+  $('#facts').innerHTML = facts.map(([t, d]) => `<div><dt>${esc(t)}</dt><dd>${esc(d)}</dd></div>`).join('')
+    + (V.verified?.url ? `<div class="fact-wide"><dt>Source</dt><dd><a href="${esc(V.verified.url)}" target="_blank" rel="noopener">${esc(V.name)} on GTABase</a></dd></div>` : '')
+    + (V.registration.status === 'disputed' ? `<div class="fact-wide"><dt>Registration</dt><dd>${esc(V.registration.detail)}</dd></div>` : '');
 }
 
 /* ---------------- tabs ---------------- */
@@ -389,6 +438,12 @@ function optionPrice(o) {
   return null;
 }
 
+function priceTitle(o, p) {
+  if (!p) return 'No source confirms a price';
+  const st = o.status || '';
+  return st === 'game-data' ? 'Price from the game files' : st === 'reported' ? 'Price reported by a guide' : 'Price from a guide';
+}
+
 function categoryHTML(c) {
   const sel = B.selections[c.id] || c.options[0].id;
   const chosen = sel !== c.options[0].id;
@@ -398,7 +453,7 @@ function categoryHTML(c) {
     return `<label class="opt${o.id === sel ? ' on' : ''}">
       <input type="radio" name="c-${esc(c.id)}" value="${esc(o.id)}" ${o.id === sel ? 'checked' : ''} data-cat="${esc(c.id)}">
       <span>${esc(o.name)}${o.status === 'incomplete' ? ' <span class="st incomplete">names vary</span>' : ''}</span>
-      <span class="p${p ? '' : ' na'}">${p || 'price n/c'}</span></label>`;
+      <span class="p${p ? '' : ' na'}" title="${esc(priceTitle(o, p))}">${p || 'unconfirmed'}</span></label>`;
   }).join('');
   const a = (chosen && selOpt?.availability) || c.availability;
   const optNote = chosen && selOpt?.note ? `<p class="note">${esc(selOpt.note)}</p>` : '';
@@ -481,7 +536,7 @@ function previewStatusHTML(cid, items) {
 }
 
 function previewHTML(c) {
-  if (!viewer) return '';
+  if (!viewer || !D.localModels) return '';
   const items = previewItems(c.id);
   if (!items.length) return '';
   const cur = PV.sel[c.id] || '';
@@ -547,7 +602,7 @@ function proBuildsHTML() {
     return `<article class="card${on ? ' chosen' : ''}${k.status === 'not-confirmed' ? '' : ' special'}">
       <div class="card-head"><h4>${esc(k.name)}</h4><span class="st ${esc(k.status)}">${k.status === 'reported' ? 'Reported' : 'Not confirmed'}</span></div>
       <p class="path">Pro Builds > Full Kits · ${esc(k.style)}${k.edition === 'ultimate' ? ' · Ultimate Edition' : ''}</p>
-      ${k.price_range ? `<p class="price-big">${esc(moneyRange(k.price_range))}</p><p class="note">Range across vehicles and tiers; the exact price shows in the shop.</p>` : ''}
+      ${k.price_range ? `<p class="price-big">${esc(moneyRange(k.price_range))}</p><p class="note">Range across vehicles and tiers; the exact price shows in the shop.</p>` : '<p class="price-big na">Price unconfirmed</p>'}
       ${tiers ? `<div class="kit-tiers" aria-label="Tier">${tiers}${on ? `<button type="button" data-kit-clear="1">Remove</button>` : ''}</div>` : ''}
       ${k.note ? `<p class="note">${esc(k.note)}</p>` : ''}${k.shop_note ? `<p class="note">${esc(k.shop_note)}</p>` : ''}
       <div class="where"><b>Where to get it</b>${kitShopsHTML(k)}</div>
@@ -559,7 +614,7 @@ function proBuildsHTML() {
     return `<article class="card${on ? ' chosen' : ''}">
       <div class="card-head"><h4>${esc(k.name)}</h4><span class="st ${esc(k.status)}">${k.status === 'reported' ? 'Reported' : 'Shop not confirmed'}</span></div>
       <p class="path">Pro Builds > Wheel Kits · ${esc(k.use)}</p>
-      <p class="price-big">${esc(moneyRange(k.price_range) || 'Price n/c')}</p>
+      <p class="price-big">${esc(moneyRange(k.price_range) || 'Price unconfirmed')}</p>
       <label class="opt${on ? ' on' : ''}"><input type="checkbox" data-wheelkit="${esc(k.id)}" ${on ? 'checked' : ''} ${isCar ? '' : 'disabled'}><span>${isCar ? 'Fit this wheel kit' : 'Car wheel kit'}</span><span></span></label>
       ${k.note ? `<p class="note">${esc(k.note)}</p>` : ''}
       <div class="where"><b>Where to get it</b>${kitShopsHTML(k)}</div>
@@ -672,7 +727,7 @@ function renderReceipt() {
     else unknown++;
   }
   $('#r-list').innerHTML = items.length ? items.map((i) => `<li><span class="rn">${esc(i.label)}</span>
-    <span class="rp">${esc(i.price != null ? money(i.price) : i.range ? moneyRange(i.range) : 'n/c')}</span>
+    <span class="rp">${esc(i.price != null ? money(i.price) : i.range ? moneyRange(i.range) : 'unconfirmed')}</span>
     <button class="rx" type="button" data-remove="${esc(i.key)}" aria-label="Remove ${esc(i.label)}">×</button></li>`).join('')
     : '<li class="empty">Stock. Pick parts in the tabs below.</li>';
   $('#r-total').textContent = lo === hi ? money(lo) : `${money(lo)}–${money(hi)}`;
@@ -686,6 +741,7 @@ function renderReceipt() {
 /* ---------------- actions ---------------- */
 function changed() {
   renderStats(); renderTabs(); renderTab(); renderReceipt(); rememberLast(B);
+  viewer?.setLook(lookFor());
 }
 
 function flash(msg, ok = true) {
@@ -709,9 +765,46 @@ function exportBuild() {
     parts: items.map((i) => ({ part: i.label, price: i.price ?? null, price_range: i.range ?? null,
       where: i.avail?.scope === 'shops' ? i.avail.shops.map((id) => D.shopById.get(id)?.name) : i.avail?.scope || 'not-confirmed' })),
   };
-  const name = (B.name || V.name).replace(/[^\w\- ']+/g, '').trim() || 'build';
-  downloadJSON(`${name}.json`, out);
-  flash('Exported as a JSON file.');
+  $('#ex-code').value = buildCode(B);
+  $('#ex-json').value = JSON.stringify(out, null, 2);
+  $('#ex-msg').textContent = '';
+  openDialog('#dlg-export');
+}
+
+/* ---------------- in-page dialogs (no alert/confirm/prompt, no downloads) ---------------- */
+let lastFocus = null;
+function openDialog(sel) {
+  const d = $(sel);
+  lastFocus = document.activeElement;
+  for (const o of document.querySelectorAll('.dlg:not([hidden])')) if (o !== d) o.hidden = true;
+  d.hidden = false;
+  (d.querySelector('[data-autofocus]') || d.querySelector('textarea, input, button'))?.focus();
+}
+function closeDialog(d) {
+  if (!d || d.hidden) return;
+  d.hidden = true;
+  if (lastFocus?.isConnected) lastFocus.focus();
+}
+
+/** Copy a textarea or input. writeText must run inside the click handler; when the page may not
+ * write to the clipboard, the text is selected so the user can copy it themselves. */
+async function copyField(field, msgEl) {
+  const text = field.value;
+  try {
+    if (!navigator.clipboard?.writeText) throw new Error('no clipboard');
+    await navigator.clipboard.writeText(text);
+    msgEl.textContent = 'Copied.';
+  } catch {
+    field.focus();
+    field.select();
+    msgEl.textContent = "This page isn't allowed to copy. The text is selected: press Ctrl+C (Cmd+C on a Mac), or long-press and choose Copy.";
+  }
+}
+
+function importText(text) {
+  const b = parseBuildText(text, D);
+  selectVehicle(b.vehicleId, b); renderList(); rememberLast(B);
+  flash(`Imported "${b.name || 'build'}" for ${V.name}.`);
 }
 
 function wireActions() {
@@ -767,7 +860,7 @@ function wireActions() {
     $('#build-name').value = B.name;
     const rec = saveBuild(B);
     if (rec) { refreshSaved(); flash(`Saved "${rec.name}" in this browser.`); }
-    else flash('This browser blocked local storage, so the build could not be saved. Use Export instead.', false);
+    else flash('This page can\'t use browser storage here, so the build was not saved. Use Export and keep the build code instead.', false);
   });
   $('#saved-builds').addEventListener('change', (e) => {
     const i = e.target.value;
@@ -778,17 +871,31 @@ function wireActions() {
     selectVehicle(b.vehicleId, b); renderList(); rememberLast(B); flash(`Loaded "${b.name}".`);
   });
   $('#btn-export').addEventListener('click', exportBuild);
-  $('#btn-import').addEventListener('click', () => $('#import-file').click());
+  $('#btn-import').addEventListener('click', () => {
+    $('#im-text').value = ''; $('#im-msg').textContent = '';
+    openDialog('#dlg-import');
+  });
+  $('#btn-copy-code').addEventListener('click', () => copyField($('#ex-code'), $('#ex-msg')));
+  $('#btn-copy-json').addEventListener('click', () => copyField($('#ex-json'), $('#ex-msg')));
+  $('#im-text').addEventListener('input', () => { $('#im-msg').textContent = ''; });
+  $('#btn-im-go').addEventListener('click', () => {
+    try { importText($('#im-text').value); closeDialog($('#dlg-import')); }
+    catch (err) { $('#im-msg').textContent = `Couldn't import: ${err.message}.`; }
+  });
   $('#import-file').addEventListener('change', async (e) => {
     const f = e.target.files?.[0];
     e.target.value = '';
     if (!f) return;
     try {
-      const obj = JSON.parse(await f.text());
-      const b = sanitize(obj.build || obj, D);
-      if (!b) throw new Error('not a build file');
-      selectVehicle(b.vehicleId, b); renderList(); rememberLast(B); flash(`Imported "${b.name || 'build'}".`);
-    } catch (err) { flash(`Couldn't import: ${err.message}.`, false); }
+      if (f.size > 2e6) throw new Error('that file is too big to be a build');
+      importText(await f.text()); closeDialog($('#dlg-import'));
+    } catch (err) { $('#im-msg').textContent = `Couldn't import: ${err.message}.`; }
+  });
+  for (const d of document.querySelectorAll('.dlg')) {
+    d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('[data-close]')) closeDialog(d); });
+  }
+  $('#paint').addEventListener('input', (e) => {
+    B.paint = e.target.value; rememberLast(B); viewer?.setLook(lookFor());
   });
 
   $('#btn-spin').addEventListener('click', (e) => {
@@ -809,7 +916,11 @@ function wireActions() {
     $('#btn-vehicles').setAttribute('aria-expanded', String(open));
     if (open) $('#q').focus();
   });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeDrawer(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const open = document.querySelector('.dlg:not([hidden])');
+    if (open) closeDialog(open); else closeDrawer();
+  });
 }
 
 function closeDrawer() {

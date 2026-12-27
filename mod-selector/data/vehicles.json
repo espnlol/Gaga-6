@@ -2692,10 +2692,11 @@
     "peak_power_kw": 174.1,
     "peak_power_hp": 233,
     "gears": 3,
-    "drivetrain": null,
+    "drivetrain": "RWD",
     "electric": false,
     "source": "lp-handling",
-    "note": "Peak power is LeonidaPedia's inference from the torque curve."
+    "note": "Peak power is LeonidaPedia's inference from the torque curve.",
+    "drivetrain_source": "gtabase-vehicles"
    },
    "price": {
     "list_cash": 37500,
@@ -2707,13 +2708,13 @@
     "where": null
    },
    "registration": {
-    "status": "expected",
-    "label": "Expected: civilian road vehicle",
-    "detail": "The game files hold no per-vehicle registration flag. Guides report that stolen civilian vehicles can be registered at Pay 'n' Spray (Moses from Chapter 2 for cars with no tracker); tracker level decides when. Not individually confirmed for this vehicle.",
+    "status": "confirmed",
+    "label": "Registerable (confirmed)",
+    "detail": "Listed as \"Can be registered: Yes\" on its GTABase vehicle page (checked 2026-12-26).",
     "sources": [
-     "gtabase-register",
-     "slashgear-register"
-    ]
+     "gtabase-vehicles"
+    ],
+    "fee": 9400
    },
    "model": {
     "game_model": "buccaneer",
@@ -2726,7 +2727,20 @@
     "lp-menu",
     "lp-handling",
     "lp-shops"
-   ]
+   ],
+   "verified": {
+    "checked": "2026-12-26",
+    "source": "gtabase-vehicles",
+    "url": "https://www.gtabase.com/gta-6/vehicles/buccaneer",
+    "fields": [
+     "name",
+     "class",
+     "manufacturer",
+     "menu ratings",
+     "registration",
+     "drivetrain"
+    ]
+   }
   },
   {
    "id": "chino",
@@ -3618,10 +3632,11 @@
     "peak_power_kw": 218.4,
     "peak_power_hp": 293,
     "gears": 5,
-    "drivetrain": null,
+    "drivetrain": "RWD",
     "electric": false,
     "source": "lp-handling",
-    "note": "Peak power is LeonidaPedia's inference from the torque curve."
+    "note": "Peak power is LeonidaPedia's inference from the torque curve.",
+    "drivetrain_source": "gtabase-vehicles"
    },
    "price": {
     "list_cash": 39500,
@@ -3633,13 +3648,13 @@
     "where": null
    },
    "registration": {
-    "status": "expected",
-    "label": "Expected: civilian road vehicle",
-    "detail": "The game files hold no per-vehicle registration flag. Guides report that stolen civilian vehicles can be registered at Pay 'n' Spray (Moses from Chapter 2 for cars with no tracker); tracker level decides when. Not individually confirmed for this vehicle.",
+    "status": "confirmed",
+    "label": "Registerable (confirmed)",
+    "detail": "Listed as \"Can be registered: Yes\" on its GTABase vehicle page (checked 2026-12-26).",
     "sources": [
-     "gtabase-register",
-     "slashgear-register"
-    ]
+     "gtabase-vehicles"
+    ],
+    "fee": 9900
    },
    "model": {
     "game_model": "dominator",
@@ -3652,7 +3667,20 @@
     "lp-menu",
     "lp-handling",
     "lp-shops"
-   ]
+   ],
+   "verified": {
+    "checked": "2026-12-26",
+    "source": "gtabase-vehicles",
+    "url": "https://www.gtabase.com/gta-6/vehicles/dominator",
+    "fields": [
+     "name",
+     "class",
+     "manufacturer",
+     "menu ratings",
+     "registration",
+     "drivetrain"
+    ]
+   }
   },
   {
    "id": "dominator7",
@@ -4176,10 +4204,11 @@
     "peak_power_kw": 84.0,
     "peak_power_hp": 113,
     "gears": 1,
-    "drivetrain": null,
+    "drivetrain": "AWD",
     "electric": false,
     "source": "lp-handling",
-    "note": "Peak power is LeonidaPedia's inference from the torque curve."
+    "note": "Peak power is LeonidaPedia's inference from the torque curve.",
+    "drivetrain_source": "gtabase-vehicles"
    },
    "price": {
     "list_cash": 32500,
@@ -4191,13 +4220,13 @@
     "where": null
    },
    "registration": {
-    "status": "expected",
-    "label": "Expected: civilian road vehicle",
-    "detail": "The game files hold no per-vehicle registration flag. Guides report that stolen civilian vehicles can be registered at Pay 'n' Spray (Moses from Chapter 2 for cars with no tracker); tracker level decides when. Not individually confirmed for this vehicle.",
+    "status": "confirmed",
+    "label": "Registerable (confirmed)",
+    "detail": "Listed as \"Can be registered: Yes\" on its GTABase vehicle page (checked 2026-12-26).",
     "sources": [
-     "gtabase-register",
-     "slashgear-register"
-    ]
+     "gtabase-vehicles"
+    ],
+    "fee": 8150
    },
    "model": {
     "game_model": "outlaw",
@@ -4210,7 +4239,20 @@
     "lp-menu",
     "lp-handling",
     "lp-shops"
-   ]
+   ],
+   "verified": {
+    "checked": "2026-12-26",
+    "source": "gtabase-vehicles",
+    "url": "https://www.gtabase.com/gta-6/vehicles/outlaw",
+    "fields": [
+     "name",
+     "class",
+     "manufacturer",
+     "menu ratings",
+     "registration",
+     "drivetrain"
+    ]
+   }
   },
   {
    "id": "marshall",
@@ -5102,10 +5144,11 @@
     "peak_power_kw": 204.4,
     "peak_power_hp": 274,
     "gears": 7,
-    "drivetrain": null,
+    "drivetrain": "AWD",
     "electric": false,
     "source": "lp-handling",
-    "note": "Peak power is LeonidaPedia's inference from the torque curve."
+    "note": "Peak power is LeonidaPedia's inference from the torque curve.",
+    "drivetrain_source": "gtabase-vehicles"
    },
    "price": {
     "list_cash": 43000,
@@ -5117,13 +5160,13 @@
     "where": null
    },
    "registration": {
-    "status": "expected",
-    "label": "Expected: civilian road vehicle",
-    "detail": "The game files hold no per-vehicle registration flag. Guides report that stolen civilian vehicles can be registered at Pay 'n' Spray (Moses from Chapter 2 for cars with no tracker); tracker level decides when. Not individually confirmed for this vehicle.",
+    "status": "confirmed",
+    "label": "Registerable (confirmed)",
+    "detail": "Listed as \"Can be registered: Yes\" on its GTABase vehicle page (checked 2026-12-26).",
     "sources": [
-     "gtabase-register",
-     "slashgear-register"
-    ]
+     "gtabase-vehicles"
+    ],
+    "fee": 10750
    },
    "model": {
     "game_model": "reclaimer",
@@ -5136,7 +5179,20 @@
     "lp-menu",
     "lp-handling",
     "lp-shops"
-   ]
+   ],
+   "verified": {
+    "checked": "2026-12-26",
+    "source": "gtabase-vehicles",
+    "url": "https://www.gtabase.com/gta-6/vehicles/reclaimer",
+    "fields": [
+     "name",
+     "class",
+     "manufacturer",
+     "menu ratings",
+     "registration",
+     "drivetrain"
+    ]
+   }
   },
   {
    "id": "riata",
@@ -6338,10 +6394,11 @@
     "peak_power_kw": 359.3,
     "peak_power_hp": 482,
     "gears": 8,
-    "drivetrain": null,
+    "drivetrain": "AWD",
     "electric": false,
     "source": "lp-handling",
-    "note": "Peak power is LeonidaPedia's inference from the torque curve."
+    "note": "Peak power is LeonidaPedia's inference from the torque curve.",
+    "drivetrain_source": "gtabase-vehicles"
    },
    "price": {
     "list_cash": 195000,
@@ -6353,13 +6410,13 @@
     "where": null
    },
    "registration": {
-    "status": "expected",
-    "label": "Expected: civilian road vehicle",
-    "detail": "The game files hold no per-vehicle registration flag. Guides report that stolen civilian vehicles can be registered at Pay 'n' Spray (Moses from Chapter 2 for cars with no tracker); tracker level decides when. Not individually confirmed for this vehicle.",
+    "status": "confirmed",
+    "label": "Registerable (confirmed)",
+    "detail": "Listed as \"Can be registered: Yes\" on its GTABase vehicle page (checked 2026-12-26).",
     "sources": [
-     "gtabase-register",
-     "slashgear-register"
-    ]
+     "gtabase-vehicles"
+    ],
+    "fee": 29900
    },
    "model": {
     "game_model": "toros",
@@ -6372,7 +6429,20 @@
     "lp-menu",
     "lp-handling",
     "lp-shops"
-   ]
+   ],
+   "verified": {
+    "checked": "2026-12-26",
+    "source": "gtabase-vehicles",
+    "url": "https://www.gtabase.com/gta-6/vehicles/toros",
+    "fields": [
+     "name",
+     "class",
+     "manufacturer",
+     "menu ratings",
+     "registration",
+     "drivetrain"
+    ]
+   }
   },
   {
    "id": "astron",
@@ -7392,10 +7462,11 @@
     "peak_power_kw": 175.4,
     "peak_power_hp": 235,
     "gears": 4,
-    "drivetrain": null,
+    "drivetrain": "RWD",
     "electric": false,
     "source": "lp-handling",
-    "note": "Peak power is LeonidaPedia's inference from the torque curve."
+    "note": "Peak power is LeonidaPedia's inference from the torque curve.",
+    "drivetrain_source": "gtabase-vehicles"
    },
    "price": {
     "list_cash": 13500,
@@ -7407,13 +7478,13 @@
     "where": null
    },
    "registration": {
-    "status": "expected",
-    "label": "Expected: civilian road vehicle",
-    "detail": "The game files hold no per-vehicle registration flag. Guides report that stolen civilian vehicles can be registered at Pay 'n' Spray (Moses from Chapter 2 for cars with no tracker); tracker level decides when. Not individually confirmed for this vehicle.",
+    "status": "confirmed",
+    "label": "Registerable (confirmed)",
+    "detail": "Listed as \"Can be registered: Yes\" on its GTABase vehicle page (checked 2026-12-26).",
     "sources": [
-     "gtabase-register",
-     "slashgear-register"
-    ]
+     "gtabase-vehicles"
+    ],
+    "fee": 3400
    },
    "model": {
     "game_model": "stanier",
@@ -7426,7 +7497,20 @@
     "lp-menu",
     "lp-handling",
     "lp-shops"
-   ]
+   ],
+   "verified": {
+    "checked": "2026-12-26",
+    "source": "gtabase-vehicles",
+    "url": "https://www.gtabase.com/gta-6/vehicles/stanier",
+    "fields": [
+     "name",
+     "class",
+     "manufacturer",
+     "menu ratings",
+     "registration",
+     "drivetrain"
+    ]
+   }
   },
   {
    "id": "primo",
@@ -7454,10 +7538,11 @@
     "peak_power_kw": 157.4,
     "peak_power_hp": 211,
     "gears": 4,
-    "drivetrain": null,
+    "drivetrain": "FWD",
     "electric": false,
     "source": "lp-handling",
-    "note": "Peak power is LeonidaPedia's inference from the torque curve."
+    "note": "Peak power is LeonidaPedia's inference from the torque curve.",
+    "drivetrain_source": "gtabase-vehicles"
    },
    "price": {
     "list_cash": 9000,
@@ -7469,13 +7554,13 @@
     "where": null
    },
    "registration": {
-    "status": "expected",
-    "label": "Expected: civilian road vehicle",
-    "detail": "The game files hold no per-vehicle registration flag. Guides report that stolen civilian vehicles can be registered at Pay 'n' Spray (Moses from Chapter 2 for cars with no tracker); tracker level decides when. Not individually confirmed for this vehicle.",
+    "status": "confirmed",
+    "label": "Registerable (confirmed)",
+    "detail": "Listed as \"Can be registered: Yes\" on its GTABase vehicle page (checked 2026-12-26).",
     "sources": [
-     "gtabase-register",
-     "slashgear-register"
-    ]
+     "gtabase-vehicles"
+    ],
+    "fee": 2250
    },
    "model": {
     "game_model": "primo",
@@ -7488,7 +7573,20 @@
     "lp-menu",
     "lp-handling",
     "lp-shops"
-   ]
+   ],
+   "verified": {
+    "checked": "2026-12-26",
+    "source": "gtabase-vehicles",
+    "url": "https://www.gtabase.com/gta-6/vehicles/primo",
+    "fields": [
+     "name",
+     "class",
+     "manufacturer",
+     "menu ratings",
+     "registration",
+     "drivetrain"
+    ]
+   }
   },
   {
    "id": "vstr",
@@ -8756,10 +8854,11 @@
     "peak_power_kw": 242.5,
     "peak_power_hp": 325,
     "gears": 6,
-    "drivetrain": null,
+    "drivetrain": "RWD",
     "electric": false,
     "source": "lp-handling",
-    "note": "Peak power is LeonidaPedia's inference from the torque curve."
+    "note": "Peak power is LeonidaPedia's inference from the torque curve.",
+    "drivetrain_source": "gtabase-vehicles"
    },
    "price": {
     "list_cash": 98000,
@@ -8771,13 +8870,13 @@
     "where": null
    },
    "registration": {
-    "status": "expected",
-    "label": "Expected: civilian road vehicle",
-    "detail": "The game files hold no per-vehicle registration flag. Guides report that stolen civilian vehicles can be registered at Pay 'n' Spray (Moses from Chapter 2 for cars with no tracker); tracker level decides when. Not individually confirmed for this vehicle.",
+    "status": "confirmed",
+    "label": "Registerable (confirmed)",
+    "detail": "Listed as \"Can be registered: Yes\" on its GTABase vehicle page (checked 2026-12-26).",
     "sources": [
-     "gtabase-register",
-     "slashgear-register"
-    ]
+     "gtabase-vehicles"
+    ],
+    "fee": 24500
    },
    "model": {
     "game_model": "banshee",
@@ -8790,7 +8889,20 @@
     "lp-menu",
     "lp-handling",
     "lp-shops"
-   ]
+   ],
+   "verified": {
+    "checked": "2026-12-26",
+    "source": "gtabase-vehicles",
+    "url": "https://www.gtabase.com/gta-6/vehicles/banshee",
+    "fields": [
+     "name",
+     "class",
+     "manufacturer",
+     "menu ratings",
+     "registration",
+     "drivetrain"
+    ]
+   }
   },
   {
    "id": "sultan",
@@ -8818,10 +8930,11 @@
     "peak_power_kw": 197.4,
     "peak_power_hp": 265,
     "gears": 5,
-    "drivetrain": null,
+    "drivetrain": "AWD",
     "electric": false,
     "source": "lp-handling",
-    "note": "Peak power is LeonidaPedia's inference from the torque curve."
+    "note": "Peak power is LeonidaPedia's inference from the torque curve.",
+    "drivetrain_source": "gtabase-vehicles"
    },
    "price": {
     "list_cash": 21500,
@@ -8833,13 +8946,13 @@
     "where": null
    },
    "registration": {
-    "status": "expected",
-    "label": "Expected: civilian road vehicle",
-    "detail": "The game files hold no per-vehicle registration flag. Guides report that stolen civilian vehicles can be registered at Pay 'n' Spray (Moses from Chapter 2 for cars with no tracker); tracker level decides when. Not individually confirmed for this vehicle.",
+    "status": "confirmed",
+    "label": "Registerable (confirmed)",
+    "detail": "Listed as \"Can be registered: Yes\" on its GTABase vehicle page (checked 2026-12-26).",
     "sources": [
-     "gtabase-register",
-     "slashgear-register"
-    ]
+     "gtabase-vehicles"
+    ],
+    "fee": 5400
    },
    "model": {
     "game_model": "sultan",
@@ -8852,7 +8965,20 @@
     "lp-menu",
     "lp-handling",
     "lp-shops"
-   ]
+   ],
+   "verified": {
+    "checked": "2026-12-26",
+    "source": "gtabase-vehicles",
+    "url": "https://www.gtabase.com/gta-6/vehicles/sultan",
+    "fields": [
+     "name",
+     "class",
+     "manufacturer",
+     "menu ratings",
+     "registration",
+     "drivetrain"
+    ]
+   }
   },
   {
    "id": "carbonizzare",
@@ -10001,10 +10127,11 @@
     "peak_power_kw": 35.7,
     "peak_power_hp": 48,
     "gears": 3,
-    "drivetrain": null,
+    "drivetrain": "RWD",
     "electric": false,
     "source": "lp-handling",
-    "note": "Peak power is LeonidaPedia's inference from the torque curve."
+    "note": "Peak power is LeonidaPedia's inference from the torque curve.",
+    "drivetrain_source": "gtabase-vehicles"
    },
    "handling_note": "Handling figures are the base LCC Avarus's; the standout may differ.",
    "price": null,
@@ -10017,7 +10144,7 @@
     "status": "confirmed",
     "label": "Registerable (confirmed)",
     "fee": null,
-    "detail": "Listed as \"Can be registered: Yes\" on its GTABase vehicle page.",
+    "detail": "Listed as \"Can be registered: Yes\" on its GTABase vehicle page (checked 2026-12-26).",
     "sources": [
      "gtabase-vehicles"
     ]
@@ -10034,7 +10161,20 @@
    "sources": [
     "lp-menu",
     "gtabase-vehicles"
-   ]
+   ],
+   "verified": {
+    "checked": "2026-12-26",
+    "source": "gtabase-vehicles",
+    "url": "https://www.gtabase.com/gta-6/vehicles/final-chapter-avarus",
+    "fields": [
+     "name",
+     "class",
+     "manufacturer",
+     "menu ratings",
+     "registration",
+     "drivetrain"
+    ]
+   }
   },
   {
    "id": "standout-lcc-hellraiser-avarus",
@@ -11513,10 +11653,11 @@
     "peak_power_kw": 34.7,
     "peak_power_hp": 47,
     "gears": 6,
-    "drivetrain": null,
+    "drivetrain": "RWD",
     "electric": false,
     "source": "lp-handling",
-    "note": "Peak power is LeonidaPedia's inference from the torque curve."
+    "note": "Peak power is LeonidaPedia's inference from the torque curve.",
+    "drivetrain_source": "gtabase-vehicles"
    },
    "handling_note": "Handling figures are the base Western Zombie Bobber's; the standout may differ.",
    "price": null,
@@ -11529,7 +11670,7 @@
     "status": "confirmed",
     "label": "Registerable (confirmed)",
     "fee": null,
-    "detail": "Listed as \"Can be registered: Yes\" on its GTABase vehicle page.",
+    "detail": "Listed as \"Can be registered: Yes\" on its GTABase vehicle page (checked 2026-12-26).",
     "sources": [
      "gtabase-vehicles"
     ]
@@ -11546,7 +11687,20 @@
    "sources": [
     "lp-menu",
     "gtabase-vehicles"
-   ]
+   ],
+   "verified": {
+    "checked": "2026-12-26",
+    "source": "gtabase-vehicles",
+    "url": "https://www.gtabase.com/gta-6/vehicles/emerald-zombie-bobber",
+    "fields": [
+     "name",
+     "class",
+     "manufacturer",
+     "menu ratings",
+     "registration",
+     "drivetrain"
+    ]
+   }
   },
   {
    "id": "standout-western-magma-cliffhanger",
@@ -11576,10 +11730,11 @@
     "peak_power_kw": 47.4,
     "peak_power_hp": 64,
     "gears": 4,
-    "drivetrain": null,
+    "drivetrain": "RWD",
     "electric": false,
     "source": "lp-handling",
-    "note": "Peak power is LeonidaPedia's inference from the torque curve."
+    "note": "Peak power is LeonidaPedia's inference from the torque curve.",
+    "drivetrain_source": "gtabase-vehicles"
    },
    "handling_note": "Handling figures are the base '72 Western Cliffhanger's; the standout may differ.",
    "price": null,
@@ -11592,7 +11747,7 @@
     "status": "confirmed",
     "label": "Registerable (confirmed)",
     "fee": 9400,
-    "detail": "Listed as \"Can be registered: Yes\" on its GTABase vehicle page, registration $9,400.",
+    "detail": "Listed as \"Can be registered: Yes\" on its GTABase vehicle page (checked 2026-12-26).",
     "sources": [
      "gtabase-vehicles"
     ]
@@ -11609,7 +11764,20 @@
    "sources": [
     "lp-menu",
     "gtabase-vehicles"
-   ]
+   ],
+   "verified": {
+    "checked": "2026-12-26",
+    "source": "gtabase-vehicles",
+    "url": "https://www.gtabase.com/gta-6/vehicles/magma-cliffhanger",
+    "fields": [
+     "name",
+     "class",
+     "manufacturer",
+     "menu ratings",
+     "registration",
+     "drivetrain"
+    ]
+   }
   },
   {
    "id": "standout-western-malibu-zombie-bobber",
@@ -11765,10 +11933,11 @@
     "peak_power_kw": 47.4,
     "peak_power_hp": 64,
     "gears": 4,
-    "drivetrain": null,
+    "drivetrain": "RWD",
     "electric": false,
     "source": "lp-handling",
-    "note": "Peak power is LeonidaPedia's inference from the torque curve."
+    "note": "Peak power is LeonidaPedia's inference from the torque curve.",
+    "drivetrain_source": "gtabase-vehicles"
    },
    "handling_note": "Handling figures are the base '72 Western Cliffhanger's; the standout may differ.",
    "price": null,
@@ -11781,7 +11950,7 @@
     "status": "confirmed",
     "label": "Registerable (confirmed)",
     "fee": null,
-    "detail": "Listed as \"Can be registered: Yes\" on its GTABase vehicle page.",
+    "detail": "Listed as \"Can be registered: Yes\" on its GTABase vehicle page (checked 2026-12-26).",
     "sources": [
      "gtabase-vehicles"
     ]
@@ -11798,7 +11967,20 @@
    "sources": [
     "lp-menu",
     "gtabase-vehicles"
-   ]
+   ],
+   "verified": {
+    "checked": "2026-12-26",
+    "source": "gtabase-vehicles",
+    "url": "https://www.gtabase.com/gta-6/vehicles/sandblasted-cliffhanger",
+    "fields": [
+     "name",
+     "class",
+     "manufacturer",
+     "menu ratings",
+     "registration",
+     "drivetrain"
+    ]
+   }
   },
   {
    "id": "standout-western-searing-zombie-bobber",
@@ -12017,10 +12199,11 @@
     "peak_power_kw": 203.8,
     "peak_power_hp": 273,
     "gears": 6,
-    "drivetrain": null,
+    "drivetrain": "AWD",
     "electric": false,
     "source": "lp-handling",
-    "note": "Peak power is LeonidaPedia's inference from the torque curve."
+    "note": "Peak power is LeonidaPedia's inference from the torque curve.",
+    "drivetrain_source": "gtabase-vehicles"
    },
    "handling_note": "Handling figures are the base '90 Annis Elegy's; the standout may differ.",
    "price": null,
@@ -12033,7 +12216,7 @@
     "status": "confirmed",
     "label": "Registerable (confirmed)",
     "fee": 14250,
-    "detail": "Listed as \"Can be registered: Yes\" on its GTABase vehicle page, registration $14,250.",
+    "detail": "Listed as \"Can be registered: Yes\" on its GTABase vehicle page (checked 2026-12-26).",
     "sources": [
      "gtabase-vehicles"
     ]
@@ -12050,7 +12233,20 @@
    "sources": [
     "lp-menu",
     "gtabase-vehicles"
-   ]
+   ],
+   "verified": {
+    "checked": "2026-12-26",
+    "source": "gtabase-vehicles",
+    "url": "https://www.gtabase.com/gta-6/vehicles/drifter-elegy",
+    "fields": [
+     "name",
+     "class",
+     "manufacturer",
+     "menu ratings",
+     "registration",
+     "drivetrain"
+    ]
+   }
   },
   {
    "id": "standout-annis-pixel-elegy",
@@ -12143,10 +12339,11 @@
     "peak_power_kw": 203.8,
     "peak_power_hp": 273,
     "gears": 6,
-    "drivetrain": null,
+    "drivetrain": "AWD",
     "electric": false,
     "source": "lp-handling",
-    "note": "Peak power is LeonidaPedia's inference from the torque curve."
+    "note": "Peak power is LeonidaPedia's inference from the torque curve.",
+    "drivetrain_source": "gtabase-vehicles"
    },
    "handling_note": "Handling figures are the base '90 Annis Elegy's; the standout may differ.",
    "price": null,
@@ -12159,7 +12356,7 @@
     "status": "confirmed",
     "label": "Registerable (confirmed)",
     "fee": null,
-    "detail": "Listed as \"Can be registered: Yes\" on its GTABase vehicle page.",
+    "detail": "Listed as \"Can be registered: Yes\" on its GTABase vehicle page (checked 2026-12-26).",
     "sources": [
      "gtabase-vehicles"
     ]
@@ -12176,7 +12373,20 @@
    "sources": [
     "lp-menu",
     "gtabase-vehicles"
-   ]
+   ],
+   "verified": {
+    "checked": "2026-12-26",
+    "source": "gtabase-vehicles",
+    "url": "https://www.gtabase.com/gta-6/vehicles/yagos-elegy",
+    "fields": [
+     "name",
+     "class",
+     "manufacturer",
+     "menu ratings",
+     "registration",
+     "drivetrain"
+    ]
+   }
   },
   {
    "id": "standout-ascot-queen-bee-paragon",
@@ -12962,10 +13172,11 @@
     "peak_power_kw": 306.5,
     "peak_power_hp": 411,
     "gears": 6,
-    "drivetrain": null,
+    "drivetrain": "RWD",
     "electric": false,
     "source": "lp-handling",
-    "note": "Peak power is LeonidaPedia's inference from the torque curve."
+    "note": "Peak power is LeonidaPedia's inference from the torque curve.",
+    "drivetrain_source": "gtabase-vehicles"
    },
    "handling_note": "Handling figures are the base Übermacht Cypher's; the standout may differ.",
    "price": null,
@@ -12978,7 +13189,7 @@
     "status": "confirmed",
     "label": "Registerable (confirmed)",
     "fee": null,
-    "detail": "Listed as \"Can be registered: Yes\" on its GTABase vehicle page.",
+    "detail": "Listed as \"Can be registered: Yes\" on its GTABase vehicle page (checked 2026-12-26).",
     "sources": [
      "gtabase-vehicles"
     ]
@@ -12995,7 +13206,20 @@
    "sources": [
     "lp-menu",
     "gtabase-vehicles"
-   ]
+   ],
+   "verified": {
+    "checked": "2026-12-26",
+    "source": "gtabase-vehicles",
+    "url": "https://www.gtabase.com/gta-6/vehicles/burning-cypher",
+    "fields": [
+     "name",
+     "class",
+     "manufacturer",
+     "menu ratings",
+     "registration",
+     "drivetrain"
+    ]
+   }
   },
   {
    "id": "standout-ubermacht-glitterbomb-apoc",
@@ -13573,7 +13797,7 @@
    "type": "car",
    "bike_style": null,
    "standout": true,
-   "standout_set": "Ripped &amp; Shredded",
+   "standout_set": "Ripped & Shredded",
    "base_vehicle": "stallion",
    "description": "'68 Classique Stallion with a unique, eye-catching makeover. Found in a garage near Ambrosia.",
    "stats": {
@@ -13888,7 +14112,7 @@
    "type": "car",
    "bike_style": null,
    "standout": true,
-   "standout_set": "Ripped &amp; Shredded",
+   "standout_set": "Ripped & Shredded",
    "base_vehicle": "vamos",
    "description": "Rusted '74 Declasse Vamos once owned by outlaws Martha and Lyle. Found in an abandoned shed in Bonanza.",
    "stats": {
@@ -14096,10 +14320,11 @@
     "peak_power_kw": 205.8,
     "peak_power_hp": 276,
     "gears": 3,
-    "drivetrain": null,
+    "drivetrain": "RWD",
     "electric": false,
     "source": "lp-handling",
-    "note": "Peak power is LeonidaPedia's inference from the torque curve."
+    "note": "Peak power is LeonidaPedia's inference from the torque curve.",
+    "drivetrain_source": "gtabase-vehicles"
    },
    "handling_note": "Handling figures are the base '72 Declasse Picador's; the standout may differ.",
    "price": null,
@@ -14112,7 +14337,7 @@
     "status": "confirmed",
     "label": "Registerable (confirmed)",
     "fee": null,
-    "detail": "Listed as \"Can be registered: Yes\" on its GTABase vehicle page.",
+    "detail": "Listed as \"Can be registered: Yes\" on its GTABase vehicle page (checked 2026-12-26).",
     "sources": [
      "gtabase-vehicles"
     ]
@@ -14129,7 +14354,20 @@
    "sources": [
     "lp-menu",
     "gtabase-vehicles"
-   ]
+   ],
+   "verified": {
+    "checked": "2026-12-26",
+    "source": "gtabase-vehicles",
+    "url": "https://www.gtabase.com/gta-6/vehicles/seafoam-picador",
+    "fields": [
+     "name",
+     "class",
+     "manufacturer",
+     "menu ratings",
+     "registration",
+     "drivetrain"
+    ]
+   }
   },
   {
    "id": "standout-declasse-trippin-picador",
@@ -14266,7 +14504,7 @@
    "type": "car",
    "bike_style": null,
    "standout": true,
-   "standout_set": "Ripped &amp; Shredded",
+   "standout_set": "Ripped & Shredded",
    "base_vehicle": "chino",
    "description": "'65 Dundreary Chino with a modern muscle overhaul. Kept at a Little Cuba boatyard by the Guardia Brothers.",
    "stats": {
@@ -14392,7 +14630,7 @@
    "type": "car",
    "bike_style": null,
    "standout": true,
-   "standout_set": "Ripped &amp; Shredded",
+   "standout_set": "Ripped & Shredded",
    "base_vehicle": "phoenix",
    "description": "'77 Imponte Phoenix belonging to a weed dealer, stolen from a police impound by Jason and Cal.",
    "stats": {
@@ -14455,7 +14693,7 @@
    "type": "car",
    "bike_style": null,
    "standout": true,
-   "standout_set": "Ripped &amp; Shredded",
+   "standout_set": "Ripped & Shredded",
    "base_vehicle": "phoenix",
    "description": "'77 Imponte Phoenix found at an illegal chop shop in Salton. Comes with a custom design and supercharger.",
    "stats": {
@@ -14518,7 +14756,7 @@
    "type": "car",
    "bike_style": null,
    "standout": true,
-   "standout_set": "Ripped &amp; Shredded",
+   "standout_set": "Ripped & Shredded",
    "base_vehicle": "phoenix",
    "description": "'77 Imponte Phoenix, modified with a large supercharger and a custom finish. Discovered in a Watson Bay garage.",
    "stats": {
@@ -14581,7 +14819,7 @@
    "type": "car",
    "bike_style": null,
    "standout": true,
-   "standout_set": "Law &amp; Order",
+   "standout_set": "Law & Order",
    "base_vehicle": "coquette2",
    "description": "Promotional Invetero Coquette, found on display outside the police HQ in Capri.",
    "stats": {
@@ -14833,7 +15071,7 @@
    "type": "car",
    "bike_style": null,
    "standout": true,
-   "standout_set": "Ripped &amp; Shredded",
+   "standout_set": "Ripped & Shredded",
    "base_vehicle": "dominator",
    "description": "'65 Vapid Dominator with modern upgrades and a matte finish. Discovered in a Balsero parking garage.",
    "stats": {
@@ -14852,10 +15090,11 @@
     "peak_power_kw": 218.4,
     "peak_power_hp": 293,
     "gears": 5,
-    "drivetrain": null,
+    "drivetrain": "RWD",
     "electric": false,
     "source": "lp-handling",
-    "note": "Peak power is LeonidaPedia's inference from the torque curve."
+    "note": "Peak power is LeonidaPedia's inference from the torque curve.",
+    "drivetrain_source": "gtabase-vehicles"
    },
    "handling_note": "Handling figures are the base Vapid Dominator's; the standout may differ.",
    "price": null,
@@ -14868,7 +15107,7 @@
     "status": "confirmed",
     "label": "Registerable (confirmed)",
     "fee": null,
-    "detail": "Listed as \"Can be registered: Yes\" on its GTABase vehicle page.",
+    "detail": "Listed as \"Can be registered: Yes\" on its GTABase vehicle page (checked 2026-12-26).",
     "sources": [
      "gtabase-vehicles"
     ]
@@ -14885,7 +15124,20 @@
    "sources": [
     "lp-menu",
     "gtabase-vehicles"
-   ]
+   ],
+   "verified": {
+    "checked": "2026-12-26",
+    "source": "gtabase-vehicles",
+    "url": "https://www.gtabase.com/gta-6/vehicles/anarchist-dominator",
+    "fields": [
+     "name",
+     "class",
+     "manufacturer",
+     "menu ratings",
+     "registration",
+     "drivetrain"
+    ]
+   }
   },
   {
    "id": "standout-vapid-citrus-ganado",
@@ -14896,7 +15148,7 @@
    "type": "car",
    "bike_style": null,
    "standout": true,
-   "standout_set": "Ripped &amp; Shredded",
+   "standout_set": "Ripped & Shredded",
    "base_vehicle": "ganado",
    "description": "Modded '70 Vapid Ganado with a distinctive livery and exposed air filters. Found at a residence near Capri.",
    "stats": {
@@ -15022,7 +15274,7 @@
    "type": "car",
    "bike_style": null,
    "standout": true,
-   "standout_set": "Ripped &amp; Shredded",
+   "standout_set": "Ripped & Shredded",
    "base_vehicle": "dominator",
    "description": "Custom Vapid Dominator found at an abandoned hotel overrun by Kolt & Associates. Supercharged for added thrust.",
    "stats": {
@@ -15608,10 +15860,11 @@
     "peak_power_kw": 145.3,
     "peak_power_hp": 195,
     "gears": 4,
-    "drivetrain": null,
+    "drivetrain": "RWD",
     "electric": false,
     "source": "lp-handling",
-    "note": "Peak power is LeonidaPedia's inference from the torque curve."
+    "note": "Peak power is LeonidaPedia's inference from the torque curve.",
+    "drivetrain_source": "gtabase-vehicles"
    },
    "handling_note": "Handling figures are the base '73 BF Injection's; the standout may differ.",
    "price": null,
@@ -15624,7 +15877,7 @@
     "status": "confirmed",
     "label": "Registerable (confirmed)",
     "fee": 4650,
-    "detail": "Listed as \"Can be registered: Yes\" on its GTABase vehicle page, registration $4,650.",
+    "detail": "Listed as \"Can be registered: Yes\" on its GTABase vehicle page (checked 2026-12-26).",
     "sources": [
      "gtabase-vehicles"
     ]
@@ -15641,7 +15894,20 @@
    "sources": [
     "lp-menu",
     "gtabase-vehicles"
-   ]
+   ],
+   "verified": {
+    "checked": "2026-12-26",
+    "source": "gtabase-vehicles",
+    "url": "https://www.gtabase.com/gta-6/vehicles/sludge-wraith-injection",
+    "fields": [
+     "name",
+     "class",
+     "manufacturer",
+     "menu ratings",
+     "registration",
+     "drivetrain"
+    ]
+   }
   },
   {
    "id": "standout-mer-can-love-buggy-outlaw",
@@ -15797,10 +16063,11 @@
     "peak_power_kw": 394.9,
     "peak_power_hp": 530,
     "gears": 4,
-    "drivetrain": null,
+    "drivetrain": "AWD",
     "electric": false,
     "source": "lp-handling",
-    "note": "Peak power is LeonidaPedia's inference from the torque curve."
+    "note": "Peak power is LeonidaPedia's inference from the torque curve.",
+    "drivetrain_source": "gtabase-vehicles"
    },
    "handling_note": "Handling figures are the base Vapid Marshall's; the standout may differ.",
    "price": null,
@@ -15810,10 +16077,10 @@
     "where": null
    },
    "registration": {
-    "status": "confirmed",
-    "label": "Registerable (confirmed)",
+    "status": "disputed",
+    "label": "Registration disputed",
     "fee": null,
-    "detail": "Listed as \"Can be registered: Yes\" on its GTABase vehicle page.",
+    "detail": "GTABase's English page (checked 2026-12-26) says it can't be registered, so you can't keep it; some of GTABase's translated pages still say yes. Treat as not registerable until checked in game.",
     "sources": [
      "gtabase-vehicles"
     ]
@@ -15830,7 +16097,20 @@
    "sources": [
     "lp-menu",
     "gtabase-vehicles"
-   ]
+   ],
+   "verified": {
+    "checked": "2026-12-26",
+    "source": "gtabase-vehicles",
+    "url": "https://www.gtabase.com/gta-6/vehicles/driveshaft-marshall",
+    "fields": [
+     "name",
+     "class",
+     "manufacturer",
+     "menu ratings",
+     "registration",
+     "drivetrain"
+    ]
+   }
   },
   {
    "id": "standout-vapid-venomous-marshall",
@@ -15904,7 +16184,7 @@
    "type": "car",
    "bike_style": null,
    "standout": true,
-   "standout_set": "Law &amp; Order",
+   "standout_set": "Law & Order",
    "base_vehicle": "bison",
    "description": "Extra-rugged Bravado Bison 1800, modified for extreme cross-country pursuits. Found at a highway patrol station in Moreau.",
    "stats": {
@@ -16049,10 +16329,11 @@
     "peak_power_kw": 103.7,
     "peak_power_hp": 139,
     "gears": 5,
-    "drivetrain": null,
+    "drivetrain": "RWD",
     "electric": false,
     "source": "lp-handling",
-    "note": "Peak power is LeonidaPedia's inference from the torque curve."
+    "note": "Peak power is LeonidaPedia's inference from the torque curve.",
+    "drivetrain_source": "gtabase-vehicles"
    },
    "handling_note": "Handling figures are the base '81 Declasse Walton's; the standout may differ.",
    "price": null,
@@ -16065,7 +16346,7 @@
     "status": "confirmed",
     "label": "Registerable (confirmed)",
     "fee": null,
-    "detail": "Listed as \"Can be registered: Yes\" on its GTABase vehicle page.",
+    "detail": "Listed as \"Can be registered: Yes\" on its GTABase vehicle page (checked 2026-12-26).",
     "sources": [
      "gtabase-vehicles"
     ]
@@ -16082,7 +16363,20 @@
    "sources": [
     "lp-menu",
     "gtabase-vehicles"
-   ]
+   ],
+   "verified": {
+    "checked": "2026-12-26",
+    "source": "gtabase-vehicles",
+    "url": "https://www.gtabase.com/gta-6/vehicles/blue-silk-walton",
+    "fields": [
+     "name",
+     "class",
+     "manufacturer",
+     "menu ratings",
+     "registration",
+     "drivetrain"
+    ]
+   }
   },
   {
    "id": "standout-declasse-flower-powered-rancher",
@@ -16742,10 +17036,11 @@
     "peak_power_kw": 204.4,
     "peak_power_hp": 274,
     "gears": 7,
-    "drivetrain": null,
+    "drivetrain": "AWD",
     "electric": false,
     "source": "lp-handling",
-    "note": "Peak power is LeonidaPedia's inference from the torque curve."
+    "note": "Peak power is LeonidaPedia's inference from the torque curve.",
+    "drivetrain_source": "gtabase-vehicles"
    },
    "handling_note": "Handling figures are the base Vapid Reclaimer's; the standout may differ.",
    "price": null,
@@ -16758,7 +17053,7 @@
     "status": "confirmed",
     "label": "Registerable (confirmed)",
     "fee": 7500,
-    "detail": "Listed as \"Can be registered: Yes\" on its GTABase vehicle page, registration $7,500.",
+    "detail": "Listed as \"Can be registered: Yes\" on its GTABase vehicle page (checked 2026-12-26).",
     "sources": [
      "gtabase-vehicles"
     ]
@@ -16775,7 +17070,20 @@
    "sources": [
     "lp-menu",
     "gtabase-vehicles"
-   ]
+   ],
+   "verified": {
+    "checked": "2026-12-26",
+    "source": "gtabase-vehicles",
+    "url": "https://www.gtabase.com/gta-6/vehicles/finns-reclaimer",
+    "fields": [
+     "name",
+     "class",
+     "manufacturer",
+     "menu ratings",
+     "registration",
+     "drivetrain"
+    ]
+   }
   },
   {
    "id": "standout-benefactor-fatstaks-dubsta",
@@ -17246,10 +17554,11 @@
     "peak_power_kw": 272.9,
     "peak_power_hp": 366,
     "gears": 6,
-    "drivetrain": null,
+    "drivetrain": "AWD",
     "electric": false,
     "source": "lp-handling",
-    "note": "Peak power is LeonidaPedia's inference from the torque curve."
+    "note": "Peak power is LeonidaPedia's inference from the torque curve.",
+    "drivetrain_source": "gtabase-vehicles"
    },
    "handling_note": "Handling figures are the base Canis Kamacho's; the standout may differ.",
    "price": null,
@@ -17262,7 +17571,7 @@
     "status": "confirmed",
     "label": "Registerable (confirmed)",
     "fee": 6700,
-    "detail": "Listed as \"Can be registered: Yes\" on its GTABase vehicle page, registration $6,700.",
+    "detail": "Listed as \"Can be registered: Yes\" on its GTABase vehicle page (checked 2026-12-26).",
     "sources": [
      "gtabase-vehicles"
     ]
@@ -17279,7 +17588,20 @@
    "sources": [
     "lp-menu",
     "gtabase-vehicles"
-   ]
+   ],
+   "verified": {
+    "checked": "2026-12-26",
+    "source": "gtabase-vehicles",
+    "url": "https://www.gtabase.com/gta-6/vehicles/black-moth-kamacho",
+    "fields": [
+     "name",
+     "class",
+     "manufacturer",
+     "menu ratings",
+     "registration",
+     "drivetrain"
+    ]
+   }
   },
   {
    "id": "standout-canis-gunrunner-kamacho",
@@ -17561,10 +17883,11 @@
     "peak_power_kw": 359.3,
     "peak_power_hp": 482,
     "gears": 8,
-    "drivetrain": null,
+    "drivetrain": "AWD",
     "electric": false,
     "source": "lp-handling",
-    "note": "Peak power is LeonidaPedia's inference from the torque curve."
+    "note": "Peak power is LeonidaPedia's inference from the torque curve.",
+    "drivetrain_source": "gtabase-vehicles"
    },
    "handling_note": "Handling figures are the base Pegassi Toros's; the standout may differ.",
    "price": null,
@@ -17577,7 +17900,7 @@
     "status": "confirmed",
     "label": "Registerable (confirmed)",
     "fee": 29900,
-    "detail": "Listed as \"Can be registered: Yes\" on its GTABase vehicle page, registration $29,900.",
+    "detail": "Listed as \"Can be registered: Yes\" on its GTABase vehicle page (checked 2026-12-26).",
     "sources": [
      "gtabase-vehicles"
     ]
@@ -17594,7 +17917,20 @@
    "sources": [
     "lp-menu",
     "gtabase-vehicles"
-   ]
+   ],
+   "verified": {
+    "checked": "2026-12-26",
+    "source": "gtabase-vehicles",
+    "url": "https://www.gtabase.com/gta-6/vehicles/lustrous-toros",
+    "fields": [
+     "name",
+     "class",
+     "manufacturer",
+     "menu ratings",
+     "registration",
+     "drivetrain"
+    ]
+   }
   },
   {
    "id": "standout-pfister-pink-licorice-astron",
@@ -17687,10 +18023,11 @@
     "peak_power_kw": 99.3,
     "peak_power_hp": 133,
     "gears": 4,
-    "drivetrain": null,
+    "drivetrain": "RWD",
     "electric": false,
     "source": "lp-handling",
-    "note": "Peak power is LeonidaPedia's inference from the torque curve."
+    "note": "Peak power is LeonidaPedia's inference from the torque curve.",
+    "drivetrain_source": "gtabase-vehicles"
    },
    "handling_note": "Handling figures are the base '85 Albany Emperor's; the standout may differ.",
    "price": null,
@@ -17703,7 +18040,7 @@
     "status": "confirmed",
     "label": "Registerable (confirmed)",
     "fee": null,
-    "detail": "Listed as \"Can be registered: Yes\" on its GTABase vehicle page.",
+    "detail": "Listed as \"Can be registered: Yes\" on its GTABase vehicle page (checked 2026-12-26).",
     "sources": [
      "gtabase-vehicles"
     ]
@@ -17720,7 +18057,20 @@
    "sources": [
     "lp-menu",
     "gtabase-vehicles"
-   ]
+   ],
+   "verified": {
+    "checked": "2026-12-26",
+    "source": "gtabase-vehicles",
+    "url": "https://www.gtabase.com/gta-6/vehicles/sunrise-emperor",
+    "fields": [
+     "name",
+     "class",
+     "manufacturer",
+     "menu ratings",
+     "registration",
+     "drivetrain"
+    ]
+   }
   },
   {
    "id": "standout-declasse-ghosts-exposed-parkland",
@@ -17876,10 +18226,11 @@
     "peak_power_kw": 94.8,
     "peak_power_hp": 127,
     "gears": 3,
-    "drivetrain": null,
+    "drivetrain": "FWD",
     "electric": false,
     "source": "lp-handling",
-    "note": "Peak power is LeonidaPedia's inference from the torque curve."
+    "note": "Peak power is LeonidaPedia's inference from the torque curve.",
+    "drivetrain_source": "gtabase-vehicles"
    },
    "handling_note": "Handling figures are the base '85 Schyster Woodland's; the standout may differ.",
    "price": null,
@@ -17892,7 +18243,7 @@
     "status": "confirmed",
     "label": "Registerable (confirmed)",
     "fee": null,
-    "detail": "Listed as \"Can be registered: Yes\" on its GTABase vehicle page.",
+    "detail": "Listed as \"Can be registered: Yes\" on its GTABase vehicle page (checked 2026-12-26).",
     "sources": [
      "gtabase-vehicles"
     ]
@@ -17909,7 +18260,20 @@
    "sources": [
     "lp-menu",
     "gtabase-vehicles"
-   ]
+   ],
+   "verified": {
+    "checked": "2026-12-26",
+    "source": "gtabase-vehicles",
+    "url": "https://www.gtabase.com/gta-6/vehicles/flower-child-woodland",
+    "fields": [
+     "name",
+     "class",
+     "manufacturer",
+     "menu ratings",
+     "registration",
+     "drivetrain"
+    ]
+   }
   },
   {
    "id": "standout-sirius-holdout-sungrazer",
@@ -18506,10 +18870,11 @@
     "peak_power_kw": 235.3,
     "peak_power_hp": 316,
     "gears": 4,
-    "drivetrain": null,
+    "drivetrain": "RWD",
     "electric": false,
     "source": "lp-handling",
-    "note": "Peak power is LeonidaPedia's inference from the torque curve."
+    "note": "Peak power is LeonidaPedia's inference from the torque curve.",
+    "drivetrain_source": "gtabase-vehicles"
    },
    "handling_note": "Handling figures are the base '88 Pfister Comet's; the standout may differ.",
    "price": null,
@@ -18522,7 +18887,7 @@
     "status": "confirmed",
     "label": "Registerable (confirmed)",
     "fee": null,
-    "detail": "Listed as \"Can be registered: Yes\" on its GTABase vehicle page.",
+    "detail": "Listed as \"Can be registered: Yes\" on its GTABase vehicle page (checked 2026-12-26).",
     "sources": [
      "gtabase-vehicles"
     ]
@@ -18539,7 +18904,20 @@
    "sources": [
     "lp-menu",
     "gtabase-vehicles"
-   ]
+   ],
+   "verified": {
+    "checked": "2026-12-26",
+    "source": "gtabase-vehicles",
+    "url": "https://www.gtabase.com/gta-6/vehicles/gentrifier-comet",
+    "fields": [
+     "name",
+     "class",
+     "manufacturer",
+     "menu ratings",
+     "registration",
+     "drivetrain"
+    ]
+   }
   },
   {
    "id": "standout-pfister-hornet-growler",
@@ -18632,10 +19010,11 @@
     "peak_power_kw": 201.5,
     "peak_power_hp": 270,
     "gears": 6,
-    "drivetrain": null,
+    "drivetrain": "RWD",
     "electric": false,
     "source": "lp-handling",
-    "note": "Peak power is LeonidaPedia's inference from the torque curve."
+    "note": "Peak power is LeonidaPedia's inference from the torque curve.",
+    "drivetrain_source": "gtabase-vehicles"
    },
    "handling_note": "Handling figures are the base Pfister Growler's; the standout may differ.",
    "price": null,
@@ -18648,7 +19027,7 @@
     "status": "confirmed",
     "label": "Registerable (confirmed)",
     "fee": null,
-    "detail": "Listed as \"Can be registered: Yes\" on its GTABase vehicle page.",
+    "detail": "Listed as \"Can be registered: Yes\" on its GTABase vehicle page (checked 2026-12-26).",
     "sources": [
      "gtabase-vehicles"
     ]
@@ -18665,7 +19044,20 @@
    "sources": [
     "lp-menu",
     "gtabase-vehicles"
-   ]
+   ],
+   "verified": {
+    "checked": "2026-12-26",
+    "source": "gtabase-vehicles",
+    "url": "https://www.gtabase.com/gta-6/vehicles/vanessas-growler",
+    "fields": [
+     "name",
+     "class",
+     "manufacturer",
+     "menu ratings",
+     "registration",
+     "drivetrain"
+    ]
+   }
   },
   {
    "id": "standout-granforma-tsunami-zorrusso",
@@ -18758,10 +19150,11 @@
     "peak_power_kw": 451.2,
     "peak_power_hp": 605,
     "gears": 7,
-    "drivetrain": null,
+    "drivetrain": "AWD",
     "electric": false,
     "source": "lp-handling",
-    "note": "Peak power is LeonidaPedia's inference from the torque curve."
+    "note": "Peak power is LeonidaPedia's inference from the torque curve.",
+    "drivetrain_source": "gtabase-vehicles"
    },
    "handling_note": "Handling figures are the base Grotti Itali RSX's; the standout may differ.",
    "price": null,
@@ -18774,7 +19167,7 @@
     "status": "confirmed",
     "label": "Registerable (confirmed)",
     "fee": 40650,
-    "detail": "Listed as \"Can be registered: Yes\" on its GTABase vehicle page, registration $40,650.",
+    "detail": "Listed as \"Can be registered: Yes\" on its GTABase vehicle page (checked 2026-12-26).",
     "sources": [
      "gtabase-vehicles"
     ]
@@ -18791,7 +19184,20 @@
    "sources": [
     "lp-menu",
     "gtabase-vehicles"
-   ]
+   ],
+   "verified": {
+    "checked": "2026-12-26",
+    "source": "gtabase-vehicles",
+    "url": "https://www.gtabase.com/gta-6/vehicles/dolce-vita-rsx",
+    "fields": [
+     "name",
+     "class",
+     "manufacturer",
+     "menu ratings",
+     "registration",
+     "drivetrain"
+    ]
+   }
   },
   {
    "id": "standout-grotti-status-rsx",
@@ -19703,10 +20109,11 @@
     "peak_power_kw": 427.6,
     "peak_power_hp": 573,
     "gears": 7,
-    "drivetrain": null,
+    "drivetrain": "RWD",
     "electric": false,
     "source": "lp-handling",
-    "note": "Peak power is LeonidaPedia's inference from the torque curve."
+    "note": "Peak power is LeonidaPedia's inference from the torque curve.",
+    "drivetrain_source": "gtabase-vehicles"
    },
    "handling_note": "Handling figures are the base Progen Emerus's; the standout may differ.",
    "price": null,
@@ -19719,7 +20126,7 @@
     "status": "confirmed",
     "label": "Registerable (confirmed)",
     "fee": 59900,
-    "detail": "Listed as \"Can be registered: Yes\" on its GTABase vehicle page, registration $59,900.",
+    "detail": "Listed as \"Can be registered: Yes\" on its GTABase vehicle page (checked 2026-12-26).",
     "sources": [
      "gtabase-vehicles"
     ]
@@ -19736,7 +20143,20 @@
    "sources": [
     "lp-menu",
     "gtabase-vehicles"
-   ]
+   ],
+   "verified": {
+    "checked": "2026-12-26",
+    "source": "gtabase-vehicles",
+    "url": "https://www.gtabase.com/gta-6/vehicles/seaspray-emerus",
+    "fields": [
+     "name",
+     "class",
+     "manufacturer",
+     "menu ratings",
+     "registration",
+     "drivetrain"
+    ]
+   }
   },
   {
    "id": "standout-truffade-andrew-node-s-thrax",
@@ -19801,5 +20221,9 @@
     "gtabase-vehicles"
    ]
   }
- ]
+ ],
+ "vehicle_checks": {
+  "checked": "2026-12-26",
+  "note": "30 of 317 vehicles were spot-checked against their GTABase pages on 2026-12-26 (name, class, maker, menu ratings, registration, drivetrain). The rest are as decoded from the game files on 2026-12-13 and were not re-checked one by one."
+ }
 }

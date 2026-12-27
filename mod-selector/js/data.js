@@ -20,7 +20,11 @@ export async function loadData() {
   const optional = async (url) => {
     try { const r = await fetch(url, { cache: 'no-cache' }); return r.ok ? await r.json() : null; } catch { return null; }
   };
-  const [parts, have] = await Promise.all([optional('data/parts.json'), optional('models/parts/have.json')]);
+  // Only with "local_models": true in data/models.json; the published page has no models, so it skips them.
+  const localModels = out.models.local_models === true;
+  const [parts, have] = localModels
+    ? await Promise.all([optional('data/parts.json'), optional('models/parts/have.json')])
+    : [null, null];
   const haveSet = have?.present ? new Set(Object.entries(have.present).flatMap(([f, keys]) => keys.map((k) => `${f}/${k}`))) : null;
 
   const shops = out.shops.shops;
@@ -41,6 +45,9 @@ export async function loadData() {
     shopById: new Map(shops.map((s) => [s.id, s])),
     sources: out.sources.sources,
     statModel: out['stat-model'],
+    localModels,    // true only when data/models.json opts in to GLB files in /models
+    vehicleChecks: out.vehicles.vehicle_checks || null,
+    generated: out.vehicles.generated || null,
     parts,          // null if data/parts.json is missing
     partsHave: haveSet, // null if models/parts/have.json is missing (nothing downloaded yet, or an old downloader)
   };
